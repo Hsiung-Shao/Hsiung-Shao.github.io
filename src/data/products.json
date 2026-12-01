@@ -253,6 +253,14 @@
     ],
     "sections": [
       {
+        "id": "price",
+        "kicker": "PoE1 · PoE2 · 查價面板",
+        "title": "詞綴自己勾，\n掛單直接列出來",
+        "body": "面板列出物品的詞綴和數值範圍，勾掉不重要的詞綴、改最小值就重查。下面是交易站的掛單價格和上架時間；傳奇另外算出拆成粉塵的數量。",
+        "image": "exile-appraiser/price-panel.webp",
+        "imageAlt": "傳奇鞋子的查價面板，左側列出可勾選的詞綴與交易站掛單價格，底部顯示分解成粉塵的數量"
+      },
+      {
         "id": "runeshape",
         "kicker": "PoE2 · 符文塑形",
         "title": "符文塑形面板直接標上參考價",
@@ -269,12 +277,27 @@
         "imageAlt": "拆粉排行清單"
       },
       {
+        "id": "stash",
+        "kicker": "PoE1 · 倉庫價格",
+        "title": "倉庫每一格標價，\n整頁總值一起算",
+        "body": "打開碎片頁的子頁，每格標上價格，再讀堆疊數量算出整頁總值。數量讀不到的格子標「?」，不算進總值。",
+        "image": "exile-appraiser/stash-prices.webp",
+        "imageAlt": "碎片倉庫每格右下角標著價格，下方顯示本頁價值 5,876 混沌石"
+      },
+      {
+        "id": "timer",
+        "kicker": "計時器",
+        "title": "三種計時模式：\nspeedrun、一般、倒數",
+        "body": "speedrun 可以分段、記個人最佳，讀遊戲記錄自動分段；一般計時器和倒數計時可以設提醒音效，也能換成自己的音檔。在設定 › 計時器切換。",
+        "image": "exile-appraiser/timer.webp",
+        "imageAlt": "遊戲畫面上的倒數計時器，顯示 4:54.74"
+      },
+      {
         "id": "features",
         "title": "查價之外的功能",
         "cards": [
           { "tag": "Shift + Space", "title": "懸浮選單", "body": "匯率、倉庫本頁價值、自動辨識開關、正則書籤和速查表都收在這一個選單。" },
           { "tag": "PoE1 · PoE2", "title": "通貨價格區", "body": "查通貨時頂端顯示 poe.ninja 兌換價、7 天走勢和每小時成交量，堆疊直接算總值。" },
-          { "tag": "PoE1", "title": "倉庫價格與本頁價值", "body": "打開碎片頁的子頁，每格標上價格，再讀堆疊數量算出整頁總價。" },
           { "tag": "PoE1 · PoE2", "title": "相關物品與未鑑定傳奇", "body": "查 Boss 碎片會列出同組物品；未鑑定傳奇先列可能的傳奇讓你選。" },
           { "tag": "PoE2", "title": "褻瀆詞綴 Tier", "body": "查價時直接顯示遊戲給的 Tier，只有一般複製文字時標「推定」。" },
           { "tag": "PoE1 · PoE2", "title": "Poe Regex 與書籤", "body": "書籤可分資料夾、設熱鍵、一鍵貼進遊戲，分享碼和 PobTools 互通。" },
