@@ -53,20 +53,12 @@
         "imageAlt": "軍團珠寶計算器，左側詞綴清單，中間天賦樹"
       },
       {
-        "id": "regex",
-        "kicker": "Poe Regex",
-        "title": "勾選詞綴，產生遊戲內搜尋字串",
-        "body": "PoE1、PoE2 都可以，輸出繁中或英文的字串。可以多頁合併、存書籤資料夾、用分享碼互傳，商店頁還能篩連結數和彩色石配方。書籤包可以直接送到 ExileAppraiser。",
-        "image": "pobtools/regex.png",
-        "imageAlt": "Poe Regex 頁面，勾選詞綴後右側產生搜尋字串"
-      },
-      {
         "id": "atlas",
         "kicker": "輿圖策略",
-        "title": "輿圖配點、星盤和聖甲蟲，一頁排好",
+        "title": "輿圖配點、星盤和綱帶，一頁排好",
         "body": "存多個方案、用分享碼互傳，新賽季會自動更新。",
         "image": "pobtools/atlas.png",
-        "imageAlt": "輿圖策略配點頁，左側輿圖天賦樹，右側星盤與地圖格"
+        "imageAlt": "輿圖策略配點頁，左側輿圖天賦樹，右側主力地圖、星盤與綱帶"
       },
       {
         "id": "safety",
