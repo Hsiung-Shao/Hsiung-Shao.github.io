@@ -1023,5 +1023,29 @@
     "summary": "完成 51 分 27 秒的アニメロック 8 曲合輯 Vol.3 與上架包，標題還在確認；上架流程加入依曲風分類的 YouTube 播放清單規則，合輯長片也比照單曲歸檔，Vol.1、Vol.2 一併補齊。",
     "tags": ["compilation", "youtube", "workflow"],
     "commits": []
+  },
+  {
+    "date": "2026-11-06",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "歌回資料加入合唱成員與觀眾剪輯來源：每首歌可標站內或站外的合唱者，個人頁多一個「合唱」分頁；剪輯頻道網址限定 YouTube 帳號格式，解碼後擋控制字元，後台修改紀錄也看得到這兩項的變動。",
+    "tags": ["feature", "database", "validation"],
+    "commits": ["0214eb5", "9989347", "dcba6ea", "5972251", "fa64215", "35a20a0"]
+  },
+  {
+    "date": "2026-11-06",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "VTuber 個人頁的社群連結新增 Threads 與 Discord，資料庫加上網址格式檢查；新欄位還沒套用時會退回舊的查詢，不會讓 X 等既有連結跟著消失。",
+    "tags": ["feature", "database"],
+    "commits": ["c97e71c", "fa05cb2"]
+  },
+  {
+    "date": "2026-11-06",
+    "project": "個人網站",
+    "tier": "personal",
+    "summary": "贊助頁加上「怎麼贊助」教學：單次用 Buy Me a Coffee、每月可選會員或 Patreon，每份附平台實際畫面截圖並說明金額以美元標示；導覽列補上贊助，順便修好清單編號全顯示 0 的問題。",
+    "tags": ["content", "ui"],
+    "commits": ["c238255", "6e22a38"]
   }
 ]
