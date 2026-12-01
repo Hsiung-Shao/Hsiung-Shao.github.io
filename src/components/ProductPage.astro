@@ -29,7 +29,7 @@ let featureIndex = 0;
 let blockIndex = 0;
 const sections = product.sections.map(section => {
   const picture = imageFor(section.image);
-  const kind = picture ? 'feature' : section.cards ? 'cards' : section.table ? 'table' : section.steps ? 'steps' : 'bullets';
+  const kind = picture ? 'feature' : section.cards ? 'cards' : section.table ? 'table' : section.faq ? 'faq' : section.steps ? 'steps' : 'bullets';
   return { ...section, picture, kind, flip: picture ? featureIndex++ % 2 === 1 : false, alt: !picture && blockIndex++ % 2 === 0 };
 });
 // 連續的圖文段落放在同一個 section 裡,分隔線才不會重複
@@ -157,6 +157,19 @@ const withVersion = (cta: { href: string; primary?: boolean }) => (cta.primary &
                   <thead><tr>{section.table!.columns.map(column => <th scope="col">{column}</th>)}</tr></thead>
                   <tbody>{section.table!.rows.map(row => <tr>{row.map(cell => <td>{cell}</td>)}</tr>)}</tbody>
                 </table>
+              </div>
+            )}
+            {section.kind === 'faq' && (
+              <div class="faq">
+                {section.faq!.map(item => (
+                  <details class="release">
+                    <summary class="release-head faq-q">{item.q}</summary>
+                    <div class="release-body">
+                      <ol class="faq-a">{item.a.map(line => <li>{line}</li>)}</ol>
+                      {item.links?.map(link => <a class="more" href={link.href} {...linkAttrs(link.href)}>{link.label}</a>)}
+                    </div>
+                  </details>
+                ))}
               </div>
             )}
           </div>

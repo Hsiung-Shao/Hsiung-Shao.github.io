@@ -86,6 +86,30 @@
           "把你的 Path of Building 資料夾放在 pob-zh.exe 旁邊",
           "雙擊 pob-zh.exe，翻譯資料之後會自動更新"
         ]
+      },
+      {
+        "id": "faq",
+        "title": "常見問題",
+        "faq": [
+          {
+            "q": "裝好打不開、被防毒或 Windows 擋下來",
+            "a": [
+              "資料夾不要放在 OneDrive 同步的位置，也不要放在 C 槽",
+              "下載 PobTools.zip 後先不要解壓：對壓縮檔按右鍵 → 內容 → 勾「解除封鎖」→ 確定，再解壓",
+              "還是被擋：Windows 安全性 → 應用程式與瀏覽器控制 → 智慧型應用程式控制 → 關閉"
+            ]
+          },
+          {
+            "q": "開啟時跳「freetype.dll 並非設計為在 Windows 上執行」（錯誤狀態 0xc0e90002）",
+            "a": [
+              "通常是把舊的原版 POB 整個複製過來造成的",
+              "到官方 GitHub 下載最新版 Path of Building，放到 pob-zh.exe 旁邊取代舊的",
+              "舊的 build 存檔：把舊 POB 的 Builds 資料夾複製到新的 POB 資料夾裡",
+              "還是打不開，照上一題關閉智慧型應用程式控制"
+            ],
+            "links": [{ "label": "Path of Building 官方下載", "href": "https://github.com/PathOfBuildingCommunity/PathOfBuilding/releases/latest" }]
+          }
+        ]
       }
     ],
     "limits": ["沒有程式碼簽章憑證，防毒軟體可能誤判。", "這是非官方的粉絲工具，使用風險自負。"],
@@ -187,6 +211,21 @@
           { "title": "不收集任何資料", "body": "書籤和搜尋紀錄只存在你的瀏覽器，隨時可以清除或匯出。" },
           { "title": "Prefer English?", "body": "Pick English on first install. Bookmarks, history, +/− buttons and PoB import still work." }
         ]
+      },
+      {
+        "id": "faq",
+        "title": "常見問題",
+        "faq": [
+          {
+            "q": "Edge 漢化失敗，主控台出現「has been blocked by CORS policy」",
+            "a": [
+              "先還原英文 → 重新整理 → 清除快取 → 重新整理後關閉瀏覽器 → 重開瀏覽器 → 再漢化一次",
+              "還是不行就看錯誤：edge://extensions → Poe Market zh 的「詳細資料」→ 點「檢查檢視」旁的「服務程式」，會開出 DevTools，再做一次第 1 步；主控台出現 CORS 錯誤就往下做",
+              "同一頁把「自動允許下列網站存取」關掉，再手動打開下面 4 個網址（pathofexile.com、pathofexile.tw、raw.githubusercontent.com、www.pathofexile.com），重做第 1 步",
+              "還是一樣：開 cmd 輸入 reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\" /f，存取被拒就用系統管理員身分執行 cmd，跑完重開 Edge。⚠ 這會清掉這台電腦所有 Edge 原則設定，公司或學校管理的電腦先問管理員"
+            ]
+          }
+        ]
       }
     ],
     "limits": ["PoE2 目前沒有 PoB 匯入和物價查詢。", "Firefox 版請用 GitHub 的手動安裝包。"],
@@ -268,6 +307,19 @@
         "steps": [
           "安裝版（建議）：ExileAppraiser-Setup-<版本>.exe，不用管理員權限，會在背景自動更新",
           "免安裝版：ExileAppraiser-<版本>-portable.exe，不會自動更新，新版要自己下載"
+        ]
+      },
+      {
+        "id": "faq",
+        "title": "常見問題",
+        "faq": [
+          {
+            "q": "查價視窗固定不住，要一直按著 Ctrl 才不會消失",
+            "a": [
+              "改用「鎖定查價熱鍵」觸發查價，價格視窗會留在畫面上",
+              "設定 → 熱鍵 → 查價 →「鎖定查價熱鍵」，可以改成自己習慣的組合（例如 Ctrl + Alt + D）"
+            ]
+          }
         ]
       }
     ],

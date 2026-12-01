@@ -15,6 +15,7 @@ export interface ProductSection {
   bullets?: string[];
   steps?: string[];
   table?: { columns: string[]; rows: string[][] };
+  faq?: { q: string; a: string[]; links?: { label: string; href: string }[] }[];
 }
 
 export interface ProductStatSource {

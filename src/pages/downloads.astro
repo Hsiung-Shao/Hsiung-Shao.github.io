@@ -5,6 +5,8 @@ import poeTools from '../data/poe-tools.json';
 import downloadHistory from '../data/download-history.json';
 import { products, formatCount, snapshotFor, releaseDate } from '../data/products';
 import { buildDailyBars } from '../../scripts/lib/download-chart.mjs';
+import { splitReleaseSections } from '../../scripts/lib/release-notes.mjs';
+import { RECENT_RELEASE_COUNT } from '../../scripts/lib/releases.mjs';
 import { latestDelta, taipeiDate, type HistoryEntry } from '../../scripts/lib/download-history.mjs';
 
 // JSON 匯入推斷出的是逐筆的聯集型別,先轉 unknown 再收斂成歷史結構(驗證器負責擋格式錯誤)。
@@ -95,13 +97,17 @@ const tools = await Promise.all(poeTools.tools.map(async tool => {
       chart: isManual ? valueChart(history, stat.key) : dailyChart(history, stat.key),
     };
   });
-  const releases = await Promise.all((snapshot?.recent ?? []).map(async release => ({
-    ...release,
-    date: releaseDate(release.publishedAt),
-    html: await marked.parse(release.body),
-  })));
+  const releases = await Promise.all((snapshot?.recent ?? []).map(async release => {
+    const items = splitReleaseSections(release.body).flatMap(section => section.items);
+    return { ...release, date: releaseDate(release.publishedAt), html: await marked.parse(release.body), headline: (items[0] ?? '').split(/[:：]/)[0], more: Math.max(items.length - 1, 0) };
+  }));
   return { ...tool, product, series, releases, releaseCount: snapshot?.releaseCount ?? 0 };
 }));
+
+// 三個工具的近期版本合成一條時間軸,新的在上
+const timeline = tools
+  .flatMap(tool => tool.releases.map(release => ({ ...release, product: tool.product })))
+  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
 const fetchedTimes = tools.map(tool => snapshotFor(tool.projectId)?.fetchedAt).filter(Boolean).sort() as string[];
 const oldestFetch = fetchedTimes[0] ? releaseDate(fetchedTimes[0]) : null;
@@ -173,19 +179,33 @@ const rules = [
           <a class="more" href={tool.primaryUrl} target="_blank" rel="noopener noreferrer" style="color: var(--ink)">{tool.primaryLabel}</a>
           <a class="more" href={`https://github.com/${tool.repo}/releases`} target="_blank" rel="noopener noreferrer" style="color: var(--ink)">所有版本</a>
         </div>
-        {tool.releases.length > 0 && (
-          <div class="release-list">
-            {tool.releases.map((release, index) => (
-              <details class="release" open={index === 0}>
-                <summary class="release-head" style="cursor: pointer; border-bottom: 0"><span>{release.tag}</span><span>{release.date}</span></summary>
-                <div class="release-body release-md" style="border-top: 1px solid var(--line)" set:html={release.html}></div>
-              </details>
-            ))}
-          </div>
-        )}
       </div>
     </section>
   ))}
+
+  {timeline.length > 0 && (
+    <section class="sec" id="releases">
+      <div class="wrap">
+        <h2 class="h2" style="font-size: 30px">最近的版本</h2>
+        <p class="sub" style="margin-bottom: 28px">三個工具各取最近 {RECENT_RELEASE_COUNT} 版，依發布時間排列，點開看完整更新說明。</p>
+        <ol class="timeline">
+          {timeline.map(release => (
+            <li style={`--p-accent: ${release.product.accent}`}>
+              <details>
+                <summary class="tl-row">
+                  <span class="mono tl-date">{release.date.slice(5)}</span>
+                  <span class="tl-name">{release.product.name}</span>
+                  <span class="mono tl-tag">{release.tag}</span>
+                  <span class="tl-text">{release.headline}{release.more > 0 && <span class="note"> 等 {release.more + 1} 項</span>}</span>
+                </summary>
+                <div class="release-md tl-body" set:html={release.html}></div>
+              </details>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
 
   <section class="sec alt">
     <div class="wrap">

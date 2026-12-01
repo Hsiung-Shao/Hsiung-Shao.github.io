@@ -175,6 +175,13 @@ a.card:hover { transform: translateY(-2px); border-color: #5a554b; color: inheri
 .release-md p { margin: 10px 0 0; color: var(--quiet); }
 .release-md strong { color: var(--ink); }
 summary.release-head::-webkit-details-marker { display: none; }
+.faq { display: grid; gap: 12px; max-width: 860px; }
+.faq-q { cursor: pointer; border-bottom: 0; font-family: inherit; font-size: 16px; font-weight: 700; color: var(--ink); }
+.faq-q::after { content: "+"; color: var(--p-accent); }
+.faq details[open] .faq-q { border-bottom: 1px solid var(--line); }
+.faq details[open] .faq-q::after { content: "−"; }
+.faq-a { margin: 0 0 4px; padding-left: 20px; }
+.faq-a li { margin: 6px 0; }
 .release-foot { border-top: 1px solid var(--line); background: #171613; color: var(--quiet); }
 
 /* 歌曲格 */
@@ -218,7 +225,22 @@ summary.release-head::-webkit-details-marker { display: none; }
 .chart-axis { display: flex; justify-content: space-between; margin-top: 8px; font-family: var(--mono-font); font-size: 11px; color: var(--faint); }
 .chart-total { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
 /* align-items: start:收合的卡片不跟著同列展開的那張被拉高成空殼 */
-.release-list { display: grid; gap: 16px; align-items: start; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 32px; }
+.timeline { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.timeline > li { border-bottom: 1px solid var(--line); }
+.tl-row { display: grid; grid-template-columns: 52px 150px 96px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 4px; cursor: pointer; list-style: none; font-size: 14px; }
+.tl-row::-webkit-details-marker { display: none; }
+.tl-row:hover .tl-text { color: var(--ink); }
+.tl-date { font-size: 12px; color: var(--faint); }
+.tl-name { font-weight: 700; color: var(--p-accent); }
+.tl-tag { font-size: 13px; color: var(--ink); }
+.tl-text { color: var(--body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+details[open] > .tl-row .tl-text { white-space: normal; }
+.tl-body { padding: 4px 4px 22px 52px; font-size: 14px; line-height: 1.75; color: var(--body); }
+@media (max-width: 720px) {
+  .tl-row { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 12px; }
+  .tl-text { grid-column: 1 / -1; white-space: normal; }
+  .tl-body { padding-left: 4px; }
+}
 
 /* 第二階段:一般頁面 */
 .page-head { padding-block: 80px 48px; }
