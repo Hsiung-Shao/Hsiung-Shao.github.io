@@ -84,11 +84,29 @@
         "title": "常見問題",
         "faq": [
           {
-            "q": "裝好打不開、被防毒或 Windows 擋下來",
+            "q": "裝好打不開、部分功能沒反應，或被防毒、Windows 擋下來",
             "a": [
               "資料夾不要放在 OneDrive 同步的位置，也不要放在 C 槽",
               "下載 PobTools.zip 後先不要解壓：對壓縮檔按右鍵 → 內容 → 勾「解除封鎖」→ 確定，再解壓",
+              "防毒軟體可能把部分檔案擋掉或刪掉，造成部分功能不能用：把 PobTools 資料夾加進防毒的排除清單",
               "還是被擋：Windows 安全性 → 應用程式與瀏覽器控制 → 智慧型應用程式控制 → 關閉。⚠ 部分 Windows 版本關掉後不能再自己打開，要重設系統才會恢復"
+            ]
+          },
+          {
+            "q": "資料夾要怎麼擺",
+            "a": [
+              "原版 POB 的資料夾（例如 PathOfBuildingCommunity-Portable）放進 PobTools 資料夾，和 pob-zh.exe 放在一起",
+              "不要反過來把 PobTools 放進原版 POB 的資料夾，PobTools 會讀不到原版的啟動器"
+            ],
+            "image": "pobtools/folder-layout.png",
+            "imageAlt": "正確的 PobTools 資料夾：Data、engine、Fonts、PathOfBuildingCommunity-Portable、PobTools 資料夾與 pob-zh.exe 放在同一層"
+          },
+          {
+            "q": "開 POB 跳「SCRIPT ERROR」，例如 attempt to call global 'GetVirtualScreenSize'",
+            "a": [
+              "路徑裡有中文：例如放在「新建文件夹」裡，改到全英文路徑",
+              "放在 C 槽：移到其他磁碟",
+              "被防毒擋掉：照第一題把資料夾加進防毒的排除清單"
             ]
           },
           {
@@ -333,6 +351,27 @@
             "a": [
               "改用「鎖定查價熱鍵」觸發查價，價格視窗會留在畫面上",
               "設定 → 熱鍵 → 查價 →「鎖定查價熱鍵」，可以改成自己習慣的組合（例如 Ctrl + Alt + D）"
+            ]
+          },
+          {
+            "q": "按了查價熱鍵沒有反應",
+            "a": [
+              "遊戲要在前景：先點一下遊戲畫面再按熱鍵",
+              "熱鍵被別的程式搶走：例如 ASUS DisplayWidget 的「熱鍵 → 狙擊手」預設是 Ctrl + Alt + D，和鎖定查價熱鍵一樣；把 DisplayWidget 那組改掉，或在 ExileAppraiser 換一組熱鍵"
+            ]
+          },
+          {
+            "q": "倉庫價格沒有出現，或標錯格子",
+            "a": [
+              "設定 → 倉庫 →「搜尋區域」要框住倉庫格子的大概範圍，不用框得很準",
+              "切換子頁後會先收起再出現，大約要等 3 秒"
+            ]
+          },
+          {
+            "q": "部分功能沒反應，或程式被防毒刪掉",
+            "a": [
+              "沒有程式碼簽章，防毒軟體可能擋掉部分功能或刪掉檔案",
+              "把 ExileAppraiser 的資料夾加進防毒的排除清單；安裝版在 %LOCALAPPDATA%\\Programs\\ExileAppraiser"
             ]
           }
         ]

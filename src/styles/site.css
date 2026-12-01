@@ -182,6 +182,7 @@ summary.release-head::-webkit-details-marker { display: none; }
 .faq details[open] .faq-q::after { content: "−"; }
 .faq-a { margin: 0 0 4px; padding-left: 20px; }
 .faq-a li { margin: 6px 0; }
+.faq-img { display: block; max-width: 100%; height: auto; margin: 12px 0 8px; border: 1px solid var(--line); border-radius: 8px; }
 .release-foot { border-top: 1px solid var(--line); background: #171613; color: var(--quiet); }
 
 /* 歌曲格 */
@@ -224,22 +225,27 @@ summary.release-head::-webkit-details-marker { display: none; }
 .chart .base { stroke: var(--line-strong); }
 .chart-axis { display: flex; justify-content: space-between; margin-top: 8px; font-family: var(--mono-font); font-size: 11px; color: var(--faint); }
 .chart-total { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
-/* align-items: start:收合的卡片不跟著同列展開的那張被拉高成空殼 */
-.timeline { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.timeline > li { border-bottom: 1px solid var(--line); }
-.tl-row { display: grid; grid-template-columns: 52px 150px 96px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 14px 4px; cursor: pointer; list-style: none; font-size: 14px; }
-.tl-row::-webkit-details-marker { display: none; }
-.tl-row:hover .tl-text { color: var(--ink); }
-.tl-date { font-size: 12px; color: var(--faint); }
-.tl-name { font-weight: 700; color: var(--p-accent); }
-.tl-tag { font-size: 13px; color: var(--ink); }
-.tl-text { color: var(--body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-details[open] > .tl-row .tl-text { white-space: normal; }
-.tl-body { padding: 4px 4px 22px 52px; font-size: 14px; line-height: 1.75; color: var(--body); }
+/* 版本紀錄:仿 PobTools 啟動器的「版本資訊」頁,左邊版本清單、右邊內容 */
+.rel-viewer { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 32px; }
+.rel-list { display: flex; flex-direction: column; gap: 2px; }
+.rel-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: inherit; font-size: 15px; text-align: left; cursor: pointer; transition: background .15s, color .15s; }
+.rel-item:hover { color: var(--ink); background: var(--surface); }
+.rel-item[aria-pressed="true"] { background: color-mix(in srgb, var(--p-accent) 18%, transparent); color: var(--ink); }
+.rel-current { font-size: 12px; color: var(--p-accent); }
+.rel-current::before { content: "● "; font-size: 9px; vertical-align: 2px; }
+.rel-date { font-size: 12px; color: var(--faint); }
+.rel-detail { padding: 22px 26px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 15px; line-height: 1.75; color: var(--body); }
+.rel-detail header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.rel-tag { font-size: 24px; font-weight: 600; color: var(--p-accent); }
+.rel-detail .release-md h2 { margin-top: 20px; color: var(--faint); font-weight: 400; }
+.rel-detail .release-md h2:first-child, .rel-detail .release-md h1 + h2 { margin-top: 0; }
+.rel-detail .release-md h1 { display: none; } /* 部分版本說明開頭自帶「# 工具名 版號」,和上方版號重複 */
 @media (max-width: 720px) {
-  .tl-row { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 12px; }
-  .tl-text { grid-column: 1 / -1; white-space: normal; }
-  .tl-body { padding-left: 4px; }
+  .rel-viewer { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .rel-list { flex-direction: row; overflow-x: auto; }
+  .rel-item { flex: none; }
+  .rel-item .rel-date, .rel-item .rel-current { display: none; }
+  .rel-detail { padding: 18px; }
 }
 
 /* 第二階段:一般頁面 */

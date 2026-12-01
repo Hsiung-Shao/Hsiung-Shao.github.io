@@ -166,6 +166,7 @@ const withVersion = (cta: { href: string; primary?: boolean }) => (cta.primary &
                     <summary class="release-head faq-q">{item.q}</summary>
                     <div class="release-body">
                       <ol class="faq-a">{item.a.map(line => <li>{line}</li>)}</ol>
+                      {item.image && <Image class="faq-img" src={imageFor(item.image)!} alt={item.imageAlt ?? item.q} />}
                       {item.links?.map(link => <a class="more" href={link.href} {...linkAttrs(link.href)}>{link.label}</a>)}
                     </div>
                   </details>
