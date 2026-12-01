@@ -357,7 +357,7 @@
             "q": "按了查價熱鍵沒有反應",
             "a": [
               "遊戲要在前景：先點一下遊戲畫面再按熱鍵",
-              "熱鍵被別的程式搶走：例如 ASUS DisplayWidget 的「熱鍵 → 狙擊手」預設是 Ctrl + Alt + D，和鎖定查價熱鍵一樣；把 DisplayWidget 那組改掉，或在 ExileAppraiser 換一組熱鍵"
+              "熱鍵被別的程式搶走：例如 ASUS DisplayWidget 的「熱鍵 → 狙擊手」可能設成 Ctrl + Alt + D，和鎖定查價熱鍵一樣；把 DisplayWidget 那組改掉，或在 ExileAppraiser 換一組熱鍵"
             ]
           },
           {
@@ -371,7 +371,7 @@
             "q": "部分功能沒反應，或程式被防毒刪掉",
             "a": [
               "沒有程式碼簽章，防毒軟體可能擋掉部分功能或刪掉檔案",
-              "把 ExileAppraiser 的資料夾加進防毒的排除清單；安裝版在 %LOCALAPPDATA%\\Programs\\ExileAppraiser"
+              "把 ExileAppraiser 的資料夾加進防毒的排除清單；安裝版預設在 %LOCALAPPDATA%\\Programs\\ExileAppraiser，免安裝版就是你放 exe 的資料夾"
             ]
           }
         ]
