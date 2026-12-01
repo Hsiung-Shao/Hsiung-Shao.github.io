@@ -124,7 +124,7 @@
       "lede": "篩選器、詞綴和搜尋結果換成繁體中文，滑鼠停一下就看得到英文原文。常用的搜尋存成書籤，分資料夾管理，換季也打得開。",
       "chips": ["PoE1 /trade", "PoE2 /trade2", "國際服 · 台服", "Chrome · Firefox 140+"],
       "image": "poe-market-zh/results.jpg",
-      "imageAlt": "交易站搜尋結果的詞綴顯示為繁體中文"
+      "imageAlt": "交易站搜尋結果的詞綴顯示為繁體中文，下方附英文原文，旁邊有 +/− 按鈕"
     },
     "ctas": [
       { "label": "到 Chrome 商店安裝", "href": "https://chromewebstore.google.com/detail/poe-market-zh/ipnmbepaghlkapopikbpcchblhfkieed", "primary": true },
@@ -143,7 +143,7 @@
         "title": "打中文、打英文、打縮寫，都找得到",
         "body": "下拉選單用「中文 (English)」對照顯示，兩種語言都能搜。多個關鍵字可以中英混打，「移速」「火抗」「mvspd」這種簡稱也認得。不想用了，一鍵切回英文。",
         "image": "poe-market-zh/filters.jpg",
-        "imageAlt": "交易站篩選器顯示中文與英文對照"
+        "imageAlt": "在交易站篩選器輸入「最大生命」，下拉選單列出中英對照的詞綴"
       },
       {
         "id": "results",
