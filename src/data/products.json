@@ -351,7 +351,9 @@
             "a": [
               "改用「鎖定查價熱鍵」觸發查價，價格視窗會留在畫面上",
               "設定 → 熱鍵 → 查價 →「鎖定查價熱鍵」，可以改成自己習慣的組合（例如 Ctrl + Alt + D）"
-            ]
+            ],
+            "image": "exile-appraiser/hotkeys.webp",
+            "imageAlt": "ExileAppraiser 設定的熱鍵頁，查價區有快速查價熱鍵 Ctrl + D 與鎖定查價熱鍵 Ctrl + Alt + D"
           },
           {
             "q": "按了查價熱鍵沒有反應",
