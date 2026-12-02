@@ -1,31 +1,31 @@
 {
-  "updated": "2026-11-06T08:00:00+08:00",
-  "focus": "目前主線是 PobTools 改以 GGPK 官方資料為準的翻譯，以及 MultiStream Hub 的歌回播放清單、嵌入小工具與多語網址。",
+  "updated": "2026-12-02T08:00:00+08:00",
+  "focus": "目前主線是 PoE 工具跟上 3.30 賽季的資料與翻譯，以及 MultiStream Hub 的載入效能與搜尋收錄調整。",
   "projects": [
     {
       "name": "AI Music / Kumori Music",
       "tier": "personal",
-      "status": "試做先寫故事再作詞的新流程，並製作依曲風分類的合輯長片與播放清單"
+      "status": "主力引擎改為 YuE2，依規格書改版封面與 MV 工具，準備每週合輯"
     },
     {
       "name": "Poe Market zh",
       "tier": "personal",
-      "status": "跟上官方交易站改用 Vue 3 的變動，poe.ninja 改成只附中英對照，設定收進側邊欄"
+      "status": "翻譯資料跟上 3.30，書籤可用官方物品圖示，大量賣家面板加小計與合併密語"
     },
     {
       "name": "PobTools",
       "tier": "personal",
-      "status": "翻譯改依 GGPK stat id 與官方譯文，新介面 F2 切語言不再重掛"
+      "status": "新增 AI 串接（MCP），輿圖策略跟上 3.30，軍團珠寶加入深淵珠寶模式"
     },
     {
       "name": "MultiStream Hub",
       "tier": "personal",
-      "status": "新增歌回播放清單與直播班表嵌入小工具，繁中網址改成 /zh-TW/ 並加上 VTuber 名錄"
+      "status": "降低首屏載入量、個人週表頁不再收錄，新增台灣 VTuber 開台時段報告"
     },
     {
       "name": "個人網站",
       "tier": "personal",
-      "status": "全站改成深色設計，新增五個專案介紹頁，下載數頁可看 30 天每日新增"
+      "status": "PoE 工具介紹頁補常見問題與截圖，下載數頁改成版本資訊樣式"
     }
   ]
 }

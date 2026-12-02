@@ -1047,5 +1047,109 @@
     "summary": "贊助頁加上「怎麼贊助」教學：單次用 Buy Me a Coffee、每月可選會員或 Patreon，每份附平台實際畫面截圖並說明金額以美元標示；導覽列補上贊助，順便修好清單編號全顯示 0 的問題。",
     "tags": ["content", "ui"],
     "commits": ["c238255", "6e22a38"]
+  },
+  {
+    "date": "2026-11-06",
+    "project": "PobTools",
+    "tier": "personal",
+    "summary": "新增 MCP 伺服器（pob-zh.exe --mcp），讓 AI 透過背景的無頭 POB 讀取、檢查與試算 PoE1 建置，提供 23 個工具並能判讀基石、免疫等流派意圖；程式或環境錯誤會寫進記錄檔並提示 AI 回報。",
+    "tags": ["Path of Building", "MCP", "headless"],
+    "commits": ["a77099d", "674a4dd", "58ce513", "5bbee4f"]
+  },
+  {
+    "date": "2026-11-26",
+    "project": "PobTools",
+    "tier": "personal",
+    "summary": "輿圖策略匯入 3.30 輿圖樹，支援多選節點與跨群弧線；搜尋框可找整棵樹的節點並在圖上畫圈，節點與機制改用遊戲檔官方繁中；更新器也能偵測官方沒打 tag 的 3.30.0c 修訂。",
+    "tags": ["Path of Exile", "atlas", "translation"],
+    "commits": ["a2a1010", "f7b17b1", "d8dbb13", "d0e11f4"]
+  },
+  {
+    "date": "2026-11-27",
+    "project": "PobTools",
+    "tier": "personal",
+    "summary": "軍團珠寶計算器分成永恆與深淵兩種模式，深淵照 POB 2.68 計分，並借無頭 POB 在天賦樹展開流派的星團珠寶；激進的信仰可保護大點不被替換，不選詞綴時也能列出符合條件的全部種子。",
+    "tags": ["Path of Exile", "timeless jewel", "headless"],
+    "commits": ["98b311c", "65092f7", "30efa92", "1984884"]
+  },
+  {
+    "date": "2026-11-25",
+    "project": "Poe Market zh",
+    "tier": "personal",
+    "summary": "書籤資料夾可選官方物品圖當圖示，收錄從遊戲檔抽出的全部 PoE1 裝備基底約 500 張並可搜尋；書籤列中鍵或 Ctrl+點改在新分頁開啟，頂部三列併成一列，另加全部收合鈕。",
+    "tags": ["bookmarks", "UI"],
+    "commits": ["53b5d33", "68571cb", "3df000c", "ba7b192"]
+  },
+  {
+    "date": "2026-11-28",
+    "project": "Poe Market zh",
+    "tier": "personal",
+    "summary": "大量賣家面板加上同通貨標價小計、最少筆數篩選與合併密語複製，結果卡標出「同賣家 N 件」可跳到該組；載入中名單改為即時更新，購買鈕移到每筆右側。",
+    "tags": ["feature", "UX"],
+    "commits": ["f6ba9ce", "1edcc24", "2f39dbe", "f975ad1"]
+  },
+  {
+    "date": "2026-11-28",
+    "project": "Poe Market zh",
+    "tier": "personal",
+    "summary": "翻譯資料跟上 3.30：物品名與詞綴種子由遊戲檔重產（新增 242 個物品名），台服還沒有中文的星團、插槽輔助等詞綴依交易站編號從遊戲檔組出整句，補上 255 條；之後再更新到 3.30.0d。",
+    "tags": ["translation", "data", "Path of Exile"],
+    "commits": ["6c1c3ae", "836e6eb", "6fb0df4"]
+  },
+  {
+    "date": "2026-11-13",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "預渲染頁改成等首次繪製後才載入主程式，翻譯檔依目前語言動態載入，首屏 entry 從 694KB 降到 292KB；本機模擬 PSI 的手機 LCP 由 2.66 秒降到 1.35 秒，全站 Lighthouse 無障礙也修到 100。",
+    "tags": ["performance", "i18n", "a11y"],
+    "commits": ["5c49109", "9b2caad", "19e2ab0"]
+  },
+  {
+    "date": "2026-11-25",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "個人週表頁改為一律 noindex 並移除專屬 sitemap；依搜尋查詢補強 Twitch multiview 與繁中「多視窗」關鍵字，新增 YouTube 多開教學；不良 CLS／INP 改用不帶識別碼的匿名回報。",
+    "tags": ["seo", "privacy"],
+    "commits": ["07d89a6", "672aadd", "2b0eafe"]
+  },
+  {
+    "date": "2026-11-26",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "新增台灣 VTuber 開台時段資料報告，以正式庫快照統計 33,670 場、1,572 位實況主的時段、星期與時長分布，並比較企業勢與個人勢；圖表都是可讀表格並預渲染輸出。",
+    "tags": ["feature", "VTuber", "data"],
+    "commits": ["4294647", "c63cfc1", "66eaaad"]
+  },
+  {
+    "date": "2026-12-02",
+    "project": "個人網站",
+    "tier": "personal",
+    "summary": "三個 PoE 工具介紹頁加上常見問題，可附圖說明安裝被擋、防毒排除與熱鍵衝突；/downloads 的版本紀錄改成啟動器版本資訊的樣式，ExileAppraiser 介紹頁補上查價面板等三段截圖。",
+    "tags": ["content", "ui"],
+    "commits": ["0709fd5", "718527f", "7651b6b"]
+  },
+  {
+    "date": "2026-11-26",
+    "project": "AI Music / Kumori Music",
+    "tier": "personal",
+    "summary": "YouTube 上架規則改成曲風欄位使用查證過的搜尋詞，合輯標題以「情境＋曲風＋用途」組成，封面與 MV 也要看得出曲風；另排定每週合輯，第一波是和風熱血與熱血アニメロック。",
+    "tags": ["AI Music", "YouTube", "SEO"],
+    "commits": []
+  },
+  {
+    "date": "2026-11-28",
+    "project": "AI Music / Kumori Music",
+    "tier": "personal",
+    "summary": "主力生成引擎改為 YuE2、ACE-Step 為輔，製作手冊、作詞與上架文案規則同步更新，已上架的文案保留當時實際引擎；YuE2 推論碼更新後實跑驗證，曲庫可刪的 158 個版本約 13 GB 移到資源回收筒。",
+    "tags": ["AI Music", "workflow", "generation"],
+    "commits": []
+  },
+  {
+    "date": "2026-12-02",
+    "project": "AI Music / Kumori Music",
+    "tier": "personal",
+    "summary": "依封面與 MV 規格書改版製作工具：MV 與 Shorts 改採規格書版本，歌詞用透明字幕層，人物與背景分開生成，封面補上 1:1 與標題位置規則；試做影片還在等確認。",
+    "tags": ["AI Music", "MV", "YouTube"],
+    "commits": []
   }
 ]
