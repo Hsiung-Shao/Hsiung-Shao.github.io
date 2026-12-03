@@ -1151,5 +1151,13 @@
     "summary": "依封面與 MV 規格書改版製作工具：MV 與 Shorts 改採規格書版本，歌詞用透明字幕層，人物與背景分開生成，封面補上 1:1 與標題位置規則；試做影片還在等確認。",
     "tags": ["AI Music", "MV", "YouTube"],
     "commits": []
+  },
+  {
+    "date": "2026-12-03",
+    "project": "AI Music / Kumori Music",
+    "tier": "personal",
+    "summary": "新增歌曲後製工具：先把人聲、鼓、貝斯分開再調整，產生三個一樣大聲的版本供試聽，下一首歌起選好版本才進影片初剪；只用 CPU，預設值目前只在〈紅焔ノ誓い〉OP 版驗證過。",
+    "tags": ["AI Music", "audio", "workflow"],
+    "commits": []
   }
 ]
