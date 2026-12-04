@@ -1,0 +1,133 @@
+{
+  "gameserver-control-panel": {
+    "description": "A self-hosted game server panel covering installation, start and stop, a live console and remote control.",
+    "longDescription": "A local-first management tool built as a TypeScript monorepo. The backend agent owns the game processes, install jobs and persisted state. The frontend provides a server setup wizard, a live console and job progress. It is moving from a working first phase toward automated install and update flows.",
+    "highlights": [
+      "Process lifecycle: start, stop, unexpected exits and a Windows termination fallback are handled in one place",
+      "Live interaction: WebSocket connects the game console and remote commands",
+      "Install workflow: Minecraft and SteamCMD installers run as trackable background jobs"
+    ]
+  },
+  "local-task-manager": {
+    "description": "A project-centred Electron workbench that brings tasks, Git, terminals and local services together.",
+    "longDescription": "It pulls a daily development routine scattered across terminals, Git tools and notes into one desktop workspace. An explicit IPC contract separates the main process from the renderer, and SQLite stores projects, tasks and sessions. I am still improving the terminal and the project workspace.",
+    "highlights": [
+      "One IPC contract: the boundary between the main process and the frontend is managed in one place",
+      "Local workspace: Kanban, Git diff, file tree, editor and service control together",
+      "Terminal lifecycle: PTY creation, restore and session management"
+    ]
+  },
+  "multistream-hub": {
+    "description": "A free multi-platform stream viewer for watching Twitch and YouTube live streams at the same time.",
+    "longDescription": "It offers a multi-window canvas, drag to swap, chat integration, favorites and multiple languages, with controls adjusted for desktop, phone and landscape. The service is live, and current work is mainly stability, platform compatibility and data sync.",
+    "highlights": [
+      "Multi-platform canvas: several Twitch and YouTube windows with chat",
+      "Across devices: control density tuned separately for desktop, phone and landscape",
+      "Edge services: Cloudflare Pages Functions with Supabase scheduling and data sync"
+    ]
+  },
+  "pobtools": {
+    "description": "A Traditional Chinese launcher for Path of Building, for both PoE1 and PoE2. Your original POB stays untouched and keeps updating.",
+    "longDescription": "A C++ launcher injects translations and fonts into POB at runtime. The Lua patches exist only in memory and are never written back to POB files. Translation data follows the official game client, about 100,000 English–Chinese pairs, and ships on a release line separate from the program, with signatures verified for every update. The launcher also includes a translation editor, an item filter editor, atlas strategy, a timeless jewel calculator and a search string generator.",
+    "highlights": [
+      "Non-invasive injection: POB files stay as they are, so POB's own updates do not break the translation",
+      "CJK support: Chinese item search, pasting items from the Traditional Chinese client and font switching",
+      "Two release lines: translation data and the program update separately, with ECDSA signatures checked before install"
+    ]
+  },
+  "discord-bot": {
+    "title": "Discord Bot",
+    "description": "A long-running modular Discord bot that handles notifications, translation and game service automation.",
+    "longDescription": "A Cog architecture separates news tracking, scheduled notifications, game server control, cross-channel forwarding and live translation. The design goal is that each feature can be disabled, retried and maintained on its own, while private settings and the deployment environment stay protected.",
+    "highlights": [
+      "Modular services: Cogs and scheduled jobs load and are maintained independently",
+      "Reliable notifications: retries, deduplication and cross-channel delivery",
+      "Local inference: live translation on the GPU, keeping deployment flexible"
+    ]
+  },
+  "minecraft-translate": {
+    "title": "Minecraft Mod Translator",
+    "description": "Turns Minecraft mod language files into Traditional Chinese resource packs using a local language model or a translation service.",
+    "longDescription": "It extracts mod language files, translates incrementally, protects formatting codes, caches in SQLite and outputs a resource pack, with a Windows GUI and a single-file build. The features are complete and I now maintain compatibility and tune the translation engines.",
+    "highlights": [
+      "Incremental translation: only new or changed strings are processed and the cache is reused",
+      "Format protection: game color codes, variables and special markers are kept",
+      "Local models: inference on your own GPU through LM Studio"
+    ]
+  },
+  "poe-market-translate": {
+    "description": "A browser extension for the Path of Exile trade sites: Traditional Chinese for the international PoE1 / PoE2 sites, a bookmark sidebar and Chinese support on poe.ninja and pobb.in.",
+    "longDescription": "Chrome and Firefox share one Manifest V3 codebase with no build step. Translation data is matched between the US and Taiwan trade APIs by official ids, with gaps filled from game files, and dictionaries update online without reinstalling the extension. The sidebar has two-level folder bookmarks, search history, PoB import and bookmark import from other extensions, and works on both the international and Taiwan sites. All data stays in your browser.",
+    "highlights": [
+      "Two realms, two games: PoE1 or PoE2 and international or Taiwan are detected from the URL, each with its own data",
+      "Verifiable names: matched by official id between the US and Taiwan APIs, and anything that cannot be confirmed stays in English",
+      "Layered permissions: poe.ninja and pobb.in use optional permissions, so new features never disable the extension for existing users"
+    ]
+  },
+  "exile-appraiser": {
+    "description": "An in-game price checker for Path of Exile 1 and 2. Hover an item, press the hotkey and trade results appear next to your cursor.",
+    "longDescription": "PoE1 parsing and search come from my Traditional Chinese build of Awakened PoE Trade, and PoE2 from my Traditional Chinese build of Exiled Exchange 2. Both are now maintained in this one tool. An Electron overlay sits on top of the game and switches between PoE1 and PoE2 based on the foreground window. It parses both the international and Taiwan realms with Traditional Chinese or English clients. For PoE2 it also uses OCR on the Well of Souls choices and the runeshaping panel to mark mod tiers and reference prices. The installed version updates in the background with differential downloads.",
+    "highlights": [
+      "Both games, both realms: switches between PoE1 and PoE2 by game window, on international and Taiwan servers",
+      "Screen recognition: OCR reads the Well of Souls and runeshaping panels and labels tiers and prices beside them",
+      "Reportable errors: a failed price check is turned into an issue draft that is only sent after you confirm"
+    ]
+  },
+  "awakened-poe-trade-zh-tw": {
+    "description": "A Traditional Chinese fix-up build of Awakened PoE Trade, now merged into ExileAppraiser.",
+    "longDescription": "This build is archived, and the Traditional Chinese fixes were merged into ExileAppraiser. It kept the original price check, overlay and hotkey experience while fixing separator lines, full-width punctuation, magic item names, mod tags, area names and trade categories from the Traditional Chinese client. It shipped as installer and portable builds and only downloads an update after you confirm.",
+    "highlights": [
+      "Chinese client parsing: fixes variable-length separators, full-width colons, blank lines and untagged mods",
+      "Trade search: fixes query conditions for chart areas, mercenary styles and items sharing a name",
+      "Controlled updates: it only checks the version and downloads after you press Install now"
+    ]
+  },
+  "ai-music": {
+    "description": "An AI music production flow from planning, lyrics and generation to cover art and video export.",
+    "longDescription": "Python tools and local generation models connect song planning, audio analysis, lyrics, visuals and video export, with a traceable workflow that tracks each song's assets and release stage. I keep producing anime-inspired original music under the name Kumori Music.",
+    "highlights": [
+      "Full production chain: planning, generation and quality checks lead straight into brand visuals and final video",
+      "Engine isolation: music models and large weights are kept apart from the song data",
+      "Release flow: Remotion and FFmpeg export the landscape video and vertical Shorts"
+    ]
+  },
+  "poe-build": {
+    "description": "A web experiment that parses Path of Building share codes and shows the character's gear and setup.",
+    "longDescription": "Built with Next.js: PoB code decompression, XML parsing, gear display and multilingual data mapping. I am no longer developing this direction. It stays as a record of what I learned about data parsing and game tool design.",
+    "highlights": [
+      "Share code parsing: decompresses and converts Path of Building XML",
+      "Game data mapping: turns gear and mods into readable content",
+      "Closing the stage: records why I stopped and what can be reused"
+    ]
+  },
+  "tingyi": {
+    "title": "tingyi",
+    "description": "Live speech subtitles and translation on Windows: English, Japanese and Korean audio playing on your computer is recognized locally and shown as floating Traditional Chinese subtitles.",
+    "longDescription": "It captures system audio or a single program through WASAPI, segments speech, runs recognition and translation models locally and shows subtitles. It is fully offline by default and needs no API key. A companion Chrome extension uses the same local model for bilingual page translation and YouTube subtitles.",
+    "highlights": [
+      "Runs locally: recognition and translation both happen on your own computer",
+      "Single window capture: it can listen to just the program you pick",
+      "Page translation: the extension shares the same local translation model"
+    ]
+  },
+  "protected-management-platform": {
+    "title": "Data management platform case study",
+    "description": "A client project case study. Only the React, PostgreSQL and permission design work is shared.",
+    "longDescription": "To protect the client and its operations, this case study does not disclose the brand, data structures or actual processes. It only covers general engineering practice in frontend type safety, data permissions, state modelling, report output and third-party integration.",
+    "highlights": [
+      "Permission boundaries: data access is restricted by rules on both frontend and backend",
+      "Type safety: forms, validation and data access share explicit structures",
+      "State modelling: complex operations are broken into verifiable state transitions"
+    ]
+  },
+  "protected-commerce-site": {
+    "title": "Brand website case study",
+    "description": "A client project case study. Only the frontend migration, content management and deployment architecture are shared.",
+    "longDescription": "This case study only describes reusable technical decisions: migrating from an existing framework to React and Vite, managing content and permissions with Supabase, handling SPA deployment, image compression and the basics search engines need. No brand or business details are disclosed.",
+    "highlights": [
+      "Framework migration: same features with a simpler frontend deployment",
+      "Content and permissions: public pages and admin features are clearly separated",
+      "Static deployment: handles SPA fallback, SEO and image output"
+    ]
+  }
+}

@@ -1,42 +1,63 @@
 ---
-import { products } from '../data/products';
-import projectsData from '../data/projects.json';
+import { productsFor } from '../data/products';
+import { projectsFor } from '../data/projects';
+import { localePath, siteName, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  /** 同一頁的另一個語系 */
+  switchHref: string;
+}
+
+const { lang, switchHref } = Astro.props;
+const zh = {
+  home: '熊少愆首頁', mainNav: '主要導覽', mobileNav: '行動版導覽', projects: '專案',
+  seeAll: (count: number) => `看全部 ${count} 個專案 →`,
+  downloads: '下載數', blog: '文章', about: '關於我', support: '贊助',
+  allProjects: '全部專案', activity: '活動紀錄', now: '現在在做什麼', resume: '履歷', contact: '聯絡',
+  cta: '下載工具', open: '開啟選單', close: '關閉選單',
+  // 切換鈕用目標語言寫
+  switchText: 'EN', switchName: 'English version', switchLang: 'en',
+};
+const en: typeof zh = {
+  home: 'Hsiung Shao home', mainNav: 'Main navigation', mobileNav: 'Mobile navigation', projects: 'Projects',
+  seeAll: count => `All ${count} projects →`,
+  downloads: 'Downloads', blog: 'Articles', about: 'About', support: 'Support',
+  allProjects: 'All projects', activity: 'Activity', now: 'Now', resume: 'Resume', contact: 'Contact',
+  cta: 'Get the tools', open: 'Open menu', close: 'Close menu',
+  switchText: '中文', switchName: '中文版', switchLang: 'zh-Hant',
+};
+const t = lang === 'en' ? en : zh;
+const l = (href: string) => localePath(href, lang);
 
 // 第一層只放五項,五個專案收進「專案」下拉選單(2026-11 使用者覺得七個連結太擠,之後要求補上贊助)
-const menuNotes: Record<string, string> = {
-  pobtools: 'POB 繁中化啟動器',
-  'poe-market-zh': '交易站中文化擴充',
-  'exile-appraiser': '遊戲內查價',
-  'multistream-hub': '多直播同時觀看',
-  'kumori-music': 'AI 原創動畫風歌曲',
-};
-const projectLinks = products.map(product => ({ href: `/projects/${product.slug}`, label: product.name, accent: product.accent, note: menuNotes[product.slug] ?? '' }));
+const projectLinks = productsFor(lang).map(product => ({ href: l(`/projects/${product.slug}`), label: product.name, accent: product.accent, note: ui[lang].productNotes[product.slug] ?? '' }));
 const links = [
-  { href: '/downloads', label: '下載數' },
-  { href: '/blog', label: '文章' },
-  { href: '/about', label: '關於我' },
-  { href: '/support', label: '贊助' },
+  { href: l('/downloads'), label: t.downloads },
+  { href: l('/blog'), label: t.blog },
+  { href: l('/about'), label: t.about },
+  { href: l('/support'), label: t.support },
 ];
 const mobileExtra = [
-  { href: '/projects', label: '全部專案' },
-  { href: '/activity', label: '活動紀錄' },
-  { href: '/now', label: '現在在做什麼' },
-  { href: '/resume', label: '履歷' },
-  { href: '/contact', label: '聯絡' },
+  { href: l('/projects'), label: t.allProjects },
+  { href: l('/activity'), label: t.activity },
+  { href: l('/now'), label: t.now },
+  { href: l('/resume'), label: t.resume },
+  { href: l('/contact'), label: t.contact },
 ];
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 // 只有完全相同的路徑才標 aria-current,一頁只會有一個
 const isCurrent = (href: string) => currentPath === href;
 const inSection = (href: string) => currentPath === href || currentPath.startsWith(`${href}/`);
-const inProjects = inSection('/projects');
+const inProjects = inSection(l('/projects'));
 ---
 
 <header class="site-nav">
   <div class="wrap">
-    <a href="/" class="brand" aria-label="熊少愆首頁">熊少愆</a>
-    <nav class="nav-links" aria-label="主要導覽">
+    <a href={l('/')} class="brand" aria-label={t.home}>{siteName[lang]}</a>
+    <nav class="nav-links" aria-label={t.mainNav}>
       <details class="nav-menu" data-nav-menu>
-        <summary class:list={{ on: inProjects }}>專案</summary>
+        <summary class:list={{ on: inProjects }}>{t.projects}</summary>
         <div class="nav-pop">
           {projectLinks.map(link => (
             <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
@@ -44,19 +65,22 @@ const inProjects = inSection('/projects');
               <span>{link.label}<small>{link.note}</small></span>
             </a>
           ))}
-          <a class="nav-all" href="/projects" aria-current={isCurrent('/projects') ? 'page' : undefined}>看全部 {projectsData.length} 個專案 →</a>
+          <a class="nav-all" href={l('/projects')} aria-current={isCurrent(l('/projects')) ? 'page' : undefined}>{t.seeAll(projectsFor(lang).length)}</a>
         </div>
       </details>
       {links.map(link => <a href={link.href} class:list={{ on: inSection(link.href) }} aria-current={isCurrent(link.href) ? 'page' : undefined}>{link.label}</a>)}
     </nav>
-    <a class="btn btn-main btn-sm nav-cta" href="/#tools">下載工具</a>
-    <button id="nav-toggle" class="nav-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="nav-mobile">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="nav-actions">
+      <a class="nav-lang" href={switchHref} lang={t.switchLang} hreflang={t.switchLang} aria-label={t.switchName}>{t.switchText}</a>
+      <a class="btn btn-main btn-sm nav-cta" href={l('/#tools')}>{t.cta}</a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label={t.open} data-label-open={t.open} data-label-close={t.close} aria-expanded="false" aria-controls="nav-mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 <!-- 放在 header 外面:header 的 backdrop-filter 會讓裡面的 position: fixed 改以 header 為基準,選單會變成 0 高 -->
-<nav id="nav-mobile" class="nav-mobile" aria-label="行動版導覽">
+<nav id="nav-mobile" class="nav-mobile" aria-label={t.mobileNav}>
   {[...projectLinks, ...links, ...mobileExtra].map(link => <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>{link.label}</a>)}
 </nav>
 
@@ -71,7 +95,7 @@ const inProjects = inSection('/projects');
     const { toggle, menu } = nodes();
     if (!toggle || !menu) return;
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+    toggle.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '');
     menu.classList.toggle('is-open', open);
   }
 

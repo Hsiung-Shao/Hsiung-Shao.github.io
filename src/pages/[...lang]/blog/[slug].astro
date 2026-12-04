@@ -1,0 +1,101 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { postsFor, type BlogPost } from '../../../data/posts';
+import { productsFor } from '../../../data/products';
+import { readingMinutes } from '../../../../scripts/lib/reading-time.mjs';
+import { LANGS, langParam, localePath, siteName, ui, type Lang } from '../../../i18n';
+import { marked } from 'marked';
+
+export function getStaticPaths() {
+  return LANGS.flatMap(lang => postsFor(lang).map(post => ({ params: { lang: langParam(lang), slug: post.slug }, props: { lang, post } })));
+}
+
+const { lang, post } = Astro.props as { lang: Lang; post: BlogPost };
+const zh = {
+  back: '← 文章索引', minutes: (count: number) => `約 ${count} 分鐘`, draft: '草稿（只在開發伺服器顯示）',
+  about: (name: string) => `看 ${name} 介紹`, toc: '這篇的段落', tocLabel: '文章段落', related: '接著可以看',
+  feedback: '內容有錯或畫面跟你看到的不一樣，到', feedbackEnd: '跟我說。',
+};
+const en: typeof zh = {
+  back: '← All articles', minutes: count => `${count} min read`, draft: 'Draft (dev server only)',
+  about: name => `About ${name}`, toc: 'In this article', tocLabel: 'Article sections', related: 'Read next',
+  feedback: 'If something here is wrong or your screen looks different, tell me on', feedbackEnd: '.',
+};
+const t = lang === 'en' ? en : zh;
+const l = (href: string) => localePath(href, lang);
+const types = ui[lang].types;
+const posts = postsFor(lang);
+const products = productsFor(lang);
+
+const headings = [...post.body.matchAll(/^##\s+(.+)$/gm)].map((match, index) => ({ id: `section-${index + 1}`, title: match[1].replace(/[`*_]/g, '') }));
+let headingIndex = 0;
+const html = (await marked.parse(post.body)).replace(/<h2>(.*?)<\/h2>/g, (_match, title) => `<h2 id="section-${++headingIndex}">${title}</h2>`);
+const minutes = readingMinutes(post.body);
+
+// 這篇講的工具有介紹頁時,標頭放下載與介紹按鈕,主色跟著工具走
+const product = products.find(candidate => candidate.name === post.project);
+const primary = product?.ctas.find(cta => cta.primary);
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+
+// 「接著可以看」:同類型的其他文章,最多兩篇
+const related = posts
+  .filter(candidate => candidate.slug !== post.slug && candidate.type === post.type)
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 2);
+const accentOf = (name?: string) => products.find(candidate => candidate.name === name)?.accent;
+// 沒有英文版的文章(草稿),語言切換改到英文索引
+const fallback = lang === 'zh' && !postsFor('en').some(candidate => candidate.slug === post.slug) ? '/blog' : undefined;
+---
+
+<Layout lang={lang} title={`${post.title} | ${siteName[lang]}`} description={post.excerpt} accent={product?.accent} fallback={fallback}>
+  <section style="padding: 64px 0 56px; border-bottom: 1px solid var(--line)">
+    <div class="wrap" style="max-width: 1012px">
+      <a href={l('/blog')} style="font-size: 14px; font-weight: 700; color: var(--quiet)">{t.back}</a>
+      <div class="mono" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; font-size: 13px; color: var(--quiet)">
+        <span style="color: var(--p-accent); font-weight: 600">{types[post.type ?? 'engineering']}{post.project ? ` · ${post.project}` : ''}</span>
+        <time datetime={post.date}>{post.date}</time>
+        <span>{t.minutes(minutes)}</span>
+        {post.draft && <span>{t.draft}</span>}
+      </div>
+      <h1 class="h1" style="margin-top: 16px; font-size: 44px; line-height: 1.3">{post.title}</h1>
+      <p class="lede" style="font-size: 18px">{post.excerpt}</p>
+      {product && (
+        <div class="btns" style="margin-top: 28px">
+          {primary && <a class="btn btn-main" href={primary.href} target={isExternal(primary.href) ? '_blank' : undefined} rel={isExternal(primary.href) ? 'noopener noreferrer' : undefined}>{primary.label}</a>}
+          <a class="btn btn-sub" href={l(`/projects/${product.slug}`)}>{t.about(product.name)}</a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section style="padding: 56px 0 88px">
+    <div class="wrap article-layout">
+      <aside>
+        {headings.length > 1 && (
+          <div class="toc">
+            <div class="mono note" style="font-size: 12px; margin-bottom: 12px">{t.toc}</div>
+            <nav aria-label={t.tocLabel}>{headings.map(heading => <a href={`#${heading.id}`}>{heading.title}</a>)}</nav>
+          </div>
+        )}
+      </aside>
+      <article class="prose" set:html={html}></article>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="sec alt">
+      <div class="wrap" style="max-width: 1012px">
+        <h2 class="h2" style="font-size: 24px; margin-bottom: 24px">{t.related}</h2>
+        <div class="grid auto">
+          {related.map(item => (
+            <a class="card" href={l(`/blog/${item.slug}`)} style={accentOf(item.project) ? `--p-accent: ${accentOf(item.project)}` : undefined}>
+              <span class="ptag">{types[item.type ?? 'engineering']}{item.project ? ` · ${item.project}` : ''}</span>
+              <div style="margin-top: 10px; font-size: 18px; font-weight: 700; line-height: 1.5">{item.title}</div>
+            </a>
+          ))}
+        </div>
+        <p class="note" style="margin-top: 28px; font-size: 14px">{t.feedback} <a href="https://github.com/Hsiung-Shao" target="_blank" rel="noopener noreferrer" style="color: var(--p-accent)">GitHub</a>{lang === 'zh' ? ' ' : ''}{t.feedbackEnd}</p>
+      </div>
+    </section>
+  )}
+</Layout>

@@ -27,6 +27,7 @@ table { border-collapse: collapse; }
   --accent: #f0804a;
   --accent-hover: #ff9a68;
   --p-accent: var(--accent);
+  --warn: #ff7b6e;
   --sans: "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
   --mono-font: "JetBrains Mono", Consolas, "Liberation Mono", monospace;
 }
@@ -49,6 +50,8 @@ body.site { margin: 0; background: var(--bg); color: var(--ink); font-family: va
 .h1 { margin: 0; font-size: 54px; line-height: 1.2; font-weight: 900; letter-spacing: -.01em; white-space: pre-line; }
 .h2 { margin: 0; font-size: 34px; line-height: 1.35; font-weight: 900; white-space: pre-line; }
 .h1, .h2 { text-wrap: balance; overflow-wrap: anywhere; }
+/* 英文版只在單字本身放不下時才切開 */
+html[lang="en"] :is(.h1, .h2) { overflow-wrap: break-word; }
 .h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
 .lede { margin: 22px 0 0; font-size: 17px; line-height: 1.8; color: var(--muted); max-width: 40em; }
 .sub { margin: 14px 0 0; font-size: 16px; line-height: 1.8; color: var(--muted); max-width: 46em; }
@@ -107,6 +110,8 @@ a.card:hover { transform: translateY(-2px); border-color: #5a554b; color: inheri
 .nav-pop i { width: 8px; height: 8px; border-radius: 99px; transform: translateY(-1px); }
 .nav-pop small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--quiet); }
 .nav-pop a.nav-all { display: block; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); border-radius: 0 0 10px 10px; font-size: 13px; font-weight: 500; color: var(--quiet); }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.nav-lang { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 40px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .nav-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; }
 .nav-toggle span { display: block; width: 18px; height: 2px; margin: 4px auto; background: currentColor; }
 .nav-mobile { display: none; }
@@ -147,6 +152,13 @@ a.card:hover { transform: translateY(-2px); border-color: #5a554b; color: inheri
 .list { margin: 0; padding: 0; list-style: none; counter-reset: step; }
 .list li { counter-increment: step; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.75; }
 .list li::before { content: counter(step, decimal-leading-zero); font-family: var(--mono-font); color: var(--p-accent); }
+.flow { list-style: none; counter-reset: flow; }
+.flow li { counter-increment: flow; position: relative; padding: 14px 18px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); }
+.flow li + li { margin-top: 30px; }
+.flow li + li::before { content: "↓"; position: absolute; top: -27px; left: 50%; transform: translateX(-50%); color: var(--p-accent); }
+.flow strong { display: block; font-size: 16px; }
+.flow strong::before { content: counter(flow, decimal-leading-zero); margin-right: 10px; font-family: var(--mono-font); color: var(--p-accent); }
+.flow span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.7; color: var(--body); }
 .list.big li { grid-template-columns: 48px minmax(0, 1fr); font-size: 16px; }
 .list.big li::before { font-size: 22px; font-weight: 600; content: counter(step); }
 .limits { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--line-strong); border-radius: 12px; font-size: 14px; line-height: 1.8; color: var(--muted); }
@@ -281,6 +293,7 @@ a.media-card:hover img { transform: scale(1.02); }
 .toc a { display: block; padding: 8px 0 8px 14px; border-left: 2px solid var(--line); font-size: 14px; color: var(--quiet); }
 .site .toc a:hover { color: var(--ink); }
 .prose { font-size: 17px; line-height: 1.95; color: var(--body); overflow-wrap: anywhere; }
+html[lang="en"] .prose { overflow-wrap: break-word; }
 .prose > :first-child { margin-top: 0; }
 .prose p { margin: 0 0 18px; }
 .prose h2 { scroll-margin-top: 92px; margin: 56px 0 18px; font-size: 28px; line-height: 1.4; font-weight: 900; color: var(--ink); }
@@ -300,6 +313,11 @@ a.media-card:hover img { transform: scale(1.02); }
 .prose img { display: block; max-width: 100%; height: auto; margin: 8px 0; border: 1px solid var(--line); border-radius: 14px; }
 .prose blockquote { margin: 0 0 22px; padding: 16px 20px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); color: var(--muted); font-size: 15px; }
 .prose blockquote p:last-child { margin-bottom: 0; }
+/* 警告區塊:文章 markdown 用 <div class="warning"> 包起來。固定紅色,不跟專案的強調色走。 */
+.prose .warning { margin: 32px 0 22px; padding: 20px 22px 2px; border: 1px solid #8c3b33; border-left: 4px solid var(--warn); border-radius: 12px; background: #2a1614; }
+.prose .warning h3 { margin-top: 0; }
+.prose .warning h3, .prose .warning strong, .prose .warning li::marker { color: var(--warn); }
+.prose .warning code { background: #40211e; }
 .prose em { color: var(--quiet); font-size: 14px; font-style: normal; }
 .prose hr { margin: 40px 0; border: 0; border-top: 1px solid var(--line); }
 

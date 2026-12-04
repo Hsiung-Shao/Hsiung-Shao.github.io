@@ -1,0 +1,23 @@
+{
+  "pobtools": {
+    "primaryLabel": "Download latest",
+    "stats": [
+      { "label": "Full downloads", "note": "Full packages for new installs or manual reinstalls, betas included" },
+      { "label": "Program updates", "note": "Update packages fetched by the in-app updater" },
+      { "label": "Translation data updates", "note": "data-N translation packages, mostly downloaded automatically" }
+    ]
+  },
+  "poe-market-translate": {
+    "primaryLabel": "Chrome Web Store",
+    "stats": [
+      { "label": "Weekly users", "note": "Chrome Web Store developer dashboard" },
+      { "label": "Manual package downloads", "note": "Chrome and Firefox zips from GitHub Releases" }
+    ]
+  },
+  "exile-appraiser": {
+    "primaryLabel": "Download latest",
+    "stats": [
+      { "label": "Total downloads", "note": "Installer and portable builds, auto-update downloads included" }
+    ]
+  }
+}

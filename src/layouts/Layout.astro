@@ -3,24 +3,38 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
 import { ClientRouter } from 'astro:transitions';
+import { htmlLang, LANGS, localePath, type Lang } from '../i18n';
 import '../styles/site.css';
 
 interface Props {
+  lang: Lang;
   title: string;
   description?: string;
   /** 產品頁的主色,其他頁面用預設橘色 */
   accent?: string;
+  /** 另一個語系沒有同一頁時(例如沒翻譯的文章),語言切換改連到這裡,也不輸出 hreflang */
+  fallback?: string;
 }
 
-const { title, description = '熊少愆的個人網站：Path of Exile 繁中工具、多平台直播觀看網站、AI 音樂，還有寫這些東西時的筆記。', accent } = Astro.props;
+const descriptions: Record<Lang, string> = {
+  zh: '熊少愆的個人網站：Path of Exile 繁中工具、多平台直播觀看網站、AI 音樂，還有寫這些東西時的筆記。',
+  en: "Hsiung Shao's personal site: Path of Exile tools in Traditional Chinese, a multi-platform stream viewer, AI music and the notes written while building them.",
+};
+
+const { lang, title, description = descriptions[lang], accent, fallback } = Astro.props;
+const other: Lang = lang === 'zh' ? 'en' : 'zh';
+const switchHref = localePath(fallback ?? Astro.url.pathname, other);
+const alternates = fallback ? [] : LANGS.map(code => ({ hreflang: htmlLang[code], href: new URL(localePath(Astro.url.pathname, code), Astro.site).href }));
 ---
 
 <!doctype html>
-<html lang="zh-Hant">
+<html lang={htmlLang[lang]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    {alternates.map(alternate => <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />)}
+    {alternates[0] && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,10 +44,10 @@ const { title, description = '熊少愆的個人網站：Path of Exile 繁中工
     <Analytics />
   </head>
   <body class="site" style={accent ? `--p-accent: ${accent}` : undefined}>
-    <Navbar />
+    <Navbar lang={lang} switchHref={switchHref} />
     <main>
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

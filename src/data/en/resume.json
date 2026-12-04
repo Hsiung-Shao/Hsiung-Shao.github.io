@@ -1,0 +1,92 @@
+{
+  "name": "Hsiung Shao",
+  "headline": "Full-stack engineer",
+  "location": "New Taipei City, Taiwan",
+  "summary": [
+    "I build full-stack and data systems. In my day job I am the only developer of the company's internal ERP: the database schema, backend code, frontend screens and third-party API integrations are all mine, and the system has run steadily for more than two years.",
+    "Out of interest I also build tools I use myself, mainly Traditional Chinese localization and price checking tools for Path of Exile, a multi-platform stream viewer and an AI music production flow. These tools all depend on someone else's product. Games get updates and sites get redesigned, so I spend a lot of time on compatibility, data validation and long-term maintenance."
+  ],
+  "contact": [
+    null,
+    null,
+    { "label": "Portfolio", "href": "https://hsiung-shao.github.io/en/projects" }
+  ],
+  "experience": [
+    {
+      "company": "Wanfeng International Co., Ltd.",
+      "industry": "Medical device manufacturing",
+      "role": "Backend engineer",
+      "period": "2019/4 – present",
+      "summary": "I plan, build and run the company's internal ERP and management system, including frontend and backend code, database schema design, third-party API integration, Excel automation and long-term feature growth and redesigns.",
+      "highlights": [
+        "Built and maintain the ERP system on my own (no framework), responsible for the whole process",
+        "Modules cover customers, orders, purchasing, inventory, lot and expiry dates, and reporting",
+        "Automated Excel import and export with PhpSpreadsheet, cutting manual reconciliation time by about 90%",
+        "Integrated the e-invoice API, automating issuing, sending and status write-back",
+        "Designed the database schema and improved query performance, making reports generate faster",
+        "Built lot and expiry workflows with expiry alerts and quarantine stock control",
+        "Added Shopee order integration, including Excel import, reconciliation and automated shipping",
+        "Integrated third-party libraries with Composer and introduced PHPStan static analysis"
+      ],
+      "tech": ["PHP (no framework)", "MySQL", "jQuery", "HTML/CSS", "PhpSpreadsheet", "Composer", "PHPStan"]
+    },
+    {
+      "company": "Freelance",
+      "industry": "Client projects (client names not disclosed)",
+      "role": "Full-stack engineer",
+      "summary": "I build a data management platform and a brand website for clients. Only engineering work that can be made public is listed below.",
+      "highlights": [
+        "Data platform: React 19 + PostgreSQL, with rules on both frontend and backend restricting data access, and shared Zod structures for forms, validation and data access",
+        "Data platform: fixed type boundaries and calculation consistency for numeric data, and switched same-day reports to live metrics",
+        "Brand website: migrated the frontend from the original framework to React + Vite, handling SPA fallback, SEO and image output",
+        "Brand website: audited permissions and data access, tightened admin roles and public query boundaries, and set up backup and rollback steps before changes"
+      ]
+    }
+  ],
+  "projects": [
+    { "note": "A C++ launcher that injects translations and fonts into Path of Building at runtime without touching the original files. Recent work was a headless engine and a new frontend, and the new interface has reached the stable release." },
+    {
+      "note": "A browser extension for the trade sites that translates by matching official ids between the US and Taiwan APIs, keeping English wherever a name cannot be confirmed.",
+      "metric": { "label": "Chrome weekly users" }
+    },
+    { "note": "An in-game price checker: press a hotkey to see trade results next to the cursor, with OCR reading game panels to label tiers and prices." },
+    { "note": "A Traditional Chinese fix-up of an open-source price checker, repairing item parsing for the Chinese client, with every fix regression tested against real in-game samples." },
+    { "note": "A live website for watching several Twitch and YouTube streams at once. After live detection hit the Workers free plan CPU limit and API quotas, I moved to edge caching and shared query results." },
+    { "note": "A production flow from song planning, generation and quality checks to cover art and video export. Releases go to the Kumori Music YouTube channel." }
+  ],
+  "skills": [
+    {
+      "label": "Backend and data",
+      "note": "Mostly used in the ERP at my day job and the client data system.",
+      "examples": [{ "label": "ERP experience" }, { "label": "Client case studies" }],
+      "items": ["PHP (hand-written, no framework)", "MySQL schema design and query tuning", "PostgreSQL / Supabase", "Python", "API integration (e-invoice, e-commerce, game trade APIs)", "Excel automation (PhpSpreadsheet, ExcelJS)"]
+    },
+    {
+      "label": "Frontend",
+      "note": "The streaming site, the browser extension and this website.",
+      "items": ["TypeScript / JavaScript", "React", "Vue 3", "Astro", "Tailwind CSS", "Browser extensions (Manifest V3)"]
+    },
+    {
+      "label": "Desktop and systems",
+      "note": "The POB launcher, in-game price checking and the live subtitle tool.",
+      "examples": [null, null, { "label": "tingyi" }],
+      "items": ["C++17 / CMake", "Lua", "Electron", "Windows process management", "SQLite"]
+    },
+    {
+      "label": "Operations and workflow",
+      "note": "Deployment, automated releases and running models locally.",
+      "items": ["Cloudflare Pages / Workers", "GitHub Actions", "Composer / PHPStan", "Vitest", "Local model inference (LM Studio, ComfyUI)"]
+    }
+  ],
+  "education": [
+    { "school": "Tungnan University", "department": "Information Technology", "degree": "Bachelor's degree", "period": "2019/9 – 2022/6" },
+    { "school": "National Luodong Industrial Vocational High School", "department": "Information Technology", "degree": "Graduated", "period": "2015/9 – 2018/6" }
+  ],
+  "certifications": ["Computer Hardware Maintenance, Level B technician", "Computer Hardware Maintenance, Level C technician", "Network Cabling, Level C technician"],
+  "awards": [
+    { "name": "21st and 22nd Information Service Innovation Competition, Campus 4G Mobile Application Service (vocational high school)", "result": "First place two years running" },
+    { "name": "2nd Yulon Cup National High School Engineering Project Competition, Information Engineering", "result": "First place" },
+    { "name": "2017 National High School Smart Living Creative Design Contest", "result": "First place" },
+    { "name": "14th National Electronic Design Creativity Competition", "result": "First place" }
+  ]
+}

@@ -56,7 +56,7 @@
 
 ```bash
 npm run dev              # 開發伺服器
-npm test                 # vitest,107 個測試
+npm test                 # vitest,175 個測試
 npm run validate-content # 內容護欄(隱私掃描 + 資料結構),build 會自動先跑
 npm run build            # validate-content + astro build
 npm run typecheck        # astro check,必須 0 錯誤(CI 硬性 gate)
@@ -106,6 +106,26 @@ npm run record-history   # 把今天的下載數寫進 src/data/download-history
 
 `validate-content.mjs` 裡有一批寫死的內容契約(必備教學文、Kumori Music 的頻道與首發連結、
 贊助頁的指定連結)。這些是刻意的——它們是對外承諾過的東西,改動前先確認不是誤刪。
+
+### 中英雙語
+
+中文在原網址,英文在 `/en/`。頁面都在 `src/pages/[...lang]/`,同一份模板出兩種語言;
+合併與缺譯檢查在 `scripts/lib/i18n.mjs`,`validate-content` 會跑,所以**缺英文就建置失敗**。
+
+| 改了什麼 | 英文要改哪裡 |
+|---|---|
+| 頁面上的字 | 該頁的 `en` 物件(`en: typeof zh`,漏 key 由 typecheck 抓);跨頁字串在 `src/i18n/index.ts` |
+| `products`、`projects`、`resume`、`poe-tools` 的 JSON | `src/data/en/` 同名檔;依 id/slug 與陣列順序合併,陣列長度要一致 |
+| 已發佈文章 | `src/data/en/posts.json` + `src/data/{articles,guides}/en/<slug>.md` |
+| 草稿 | 不用;要改成 `draft: false` 時才需要英文 |
+| `now.json` | 不改也能建置;`src/data/en/now.json` 的 `zh` 和現在的中文一致才顯示英文,否則英文頁顯示中文 |
+| 活動紀錄、GitHub 版本說明、歌名 | 不翻譯 |
+
+- 檢查只抓得到「缺」英文。**中文改了、英文沒跟上不會報錯**(只有 `now.json` 有比對),改內容時兩邊一起改。
+- 站內連結在模板裡用 `localePath(href, lang)`,不要寫死 `/xxx`,否則英文頁會跳回中文版。
+- 英文內文的 markdown 站內連結要自己寫 `/en/…`;內文逐行檢查,帶中文句讀(。，；)或整行以中文為主就算漏翻
+  (括號裡附中文按鈕名、程式碼區塊、日文歌名除外)。
+- 取資料用 `productsFor(lang)`、`projectsFor(lang)`、`postsFor(lang)`、`nowFor(lang)`、`resumeFor(lang)`。
 
 ## 4. Git Log 同步交接
 

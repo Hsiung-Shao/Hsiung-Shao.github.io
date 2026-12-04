@@ -29,10 +29,13 @@ myweb/
 |-- src/
 |   |-- components/
 |   |-- data/
+|   |   |-- articles/
+|   |   |-- en/
 |   |   `-- guides/
+|   |-- i18n/
 |   |-- layouts/
 |   |-- pages/
-|   |   `-- blog/
+|   |   `-- [...lang]/
 |   `-- styles/
 |-- tests/
 |-- public/
@@ -47,12 +50,15 @@ myweb/
 - `src/data/projects.json` - Portfolio metadata, development status, visibility, and article links.
 - `src/data/posts.json` - Published and draft blog articles.
 - `src/data/guides/` - Long-form public usage guides with verified screenshots and procedures.
-- `src/pages/blog/` - Static blog index and article routes.
+- `src/pages/[...lang]/` - Every route, built twice: Traditional Chinese at the root and English under `/en/`.
+- `src/data/en/`, `src/data/articles/en/`, `src/data/guides/en/` - English overlays and article bodies.
+- `src/i18n/` - Language type, route helpers, and strings shared across pages.
+- `scripts/lib/i18n.mjs` - Overlay merging, locale paths, and the missing-translation checks run by `validate-content`.
 - `src/components/Analytics.astro` - Site-wide GA4 page views and delegated support-link conversion events.
 - `src/data/products.json` + `src/data/products.ts` - Content, stat sources, and screenshots for the five `/projects/<slug>` pages.
 - `src/components/ProductPage.astro` - Renders a product page from its section types (feature, cards, table, steps, bullets, songs).
 - `src/components/Home.astro` - Home page: latest release card, PoE tools, other projects, recent activity and posts.
-- `src/pages/downloads.astro` - Download counts with daily-gain charts built at build time and a native series toggle.
+- `src/pages/[...lang]/downloads.astro` - Download counts with daily-gain charts built at build time and a native series toggle.
 - `scripts/lib/products.mjs` - Validates product data before builds.
 - `scripts/lib/release-notes.mjs` - Splits GitHub release notes into fix / add / change sections.
 - `scripts/lib/download-chart.mjs` - Lays out daily-gain bars in day units, merging gaps left by skipped schedule runs.
@@ -77,6 +83,7 @@ myweb/
 
 | Date | Changes |
 |---|---|
+| 2026-12-04 | Made the whole site bilingual: Traditional Chinese at the root and English under `/en/`, with translated project, product, resume and published-article content, a language switcher, and build-time checks for missing translations. |
 | 2026-11-06 | Redesign phase 2: blog index and article, projects, activity, now, about, resume, support and contact rebuilt on the same design system; navbar collapses the five product pages into a dropdown; Tailwind, `global.css` and the unused contact form removed; article reading time added. |
 | 2026-11-06 | Redesign phase 1 from the Claude Design dark "A" direction: new home, five `/projects/<slug>` product pages (adding MultiStream Hub and Kumori Music), `/downloads` with per-series toggles, redirects from `/poe/*` and `/concepts/*`, and removal of Three.js, React, the concept pages, and the cinematic home. |
 | 2026-10-02 | Logged a month of cross-project activity (headless engine rewrite, browser fallback path, extension data-source recovery), drafted three engineering retrospectives, and completed the directory and module inventory. |

@@ -1,11 +1,11 @@
 {
   "name": "熊少愆",
   "nameEn": "Hsiung Shao (Jerry)",
-  "headline": "全端工程師（偏後端）",
+  "headline": "全端工程師",
   "location": "新北市",
   "summary": [
-    "我做後端與資料系統，正職是一個人負責公司內部 ERP，從資料庫 schema、後端程式到前端畫面和第三方 API 串接都是我寫的，系統已經穩定運行超過兩年。",
-    "下班後我做自己會用到的工具，主要是 Path of Exile 的繁中化與查價工具、多平台直播觀看網站，還有 AI 音樂的製作流程。這些工具都依附在別人的產品上，遊戲會更新、網站會改版，所以我花很多時間在相容性、資料驗證和長期維護。"
+    "我做全端與資料系統，正職是一個人負責公司內部 ERP，從資料庫 schema、後端程式到前端畫面和第三方 API 串接都是我寫的，系統已經穩定運行超過兩年。",
+    "另外因為興趣做一些自己會用到的工具，主要是 Path of Exile 的繁中化與查價工具、多平台直播觀看網站，還有 AI 音樂的製作流程。這些工具都依附在別人的產品上，遊戲會更新、網站會改版，所以我花很多時間在相容性、資料驗證和長期維護。"
   ],
   "contact": [
     { "label": "Email", "value": "jerry29221979@gmail.com", "href": "mailto:jerry29221979@gmail.com" },
@@ -73,12 +73,12 @@
       "note": "從歌曲企劃、生成、品質檢查到封面和影片輸出的製作流程，作品發布在 YouTube 頻道 Kumori Music。"
     }
   ],
-  "otherProjects": ["discord-bot", "gameserver-control-panel", "local-task-manager", "minecraft-translate"],
+  "otherProjects": ["tingyi", "discord-bot", "gameserver-control-panel", "local-task-manager", "minecraft-translate"],
   "skills": [
-    { "label": "後端與資料", "items": ["PHP（純手寫、無框架）", "MySQL schema 設計與查詢調校", "PostgreSQL / Supabase", "Python", "API 串接（電子發票、電商平台、遊戲交易 API）", "Excel 自動化（PhpSpreadsheet、ExcelJS）"] },
-    { "label": "前端", "items": ["TypeScript / JavaScript", "React", "Vue 3", "Astro", "Tailwind CSS", "瀏覽器擴充（Manifest V3）"] },
-    { "label": "桌面與系統", "items": ["C++17 / CMake", "Lua", "Electron", "Windows 程序管理", "SQLite"] },
-    { "label": "維運與流程", "items": ["Cloudflare Pages / Workers", "GitHub Actions", "Composer / PHPStan", "Vitest", "本地模型推論（LM Studio、ComfyUI）"] }
+    { "label": "後端與資料", "note": "正職的 ERP 跟接案的資料系統主要用這些。", "examples": [{"label": "ERP 經歷", "href": "/resume"}, {"label": "客戶技術案例", "href": "/projects#cases"}], "items": ["PHP（純手寫、無框架）", "MySQL schema 設計與查詢調校", "PostgreSQL / Supabase", "Python", "API 串接（電子發票、電商平台、遊戲交易 API）", "Excel 自動化（PhpSpreadsheet、ExcelJS）"] },
+    { "label": "前端", "note": "直播網站、瀏覽器擴充，還有這個站。", "examples": [{"label": "MultiStream Hub", "href": "/projects/multistream-hub"}, {"label": "Poe Market zh", "href": "/projects/poe-market-zh"}], "items": ["TypeScript / JavaScript", "React", "Vue 3", "Astro", "Tailwind CSS", "瀏覽器擴充（Manifest V3）"] },
+    { "label": "桌面與系統", "note": "POB 啟動器、遊戲內查價跟即時字幕工具。", "examples": [{"label": "PobTools", "href": "/projects/pobtools"}, {"label": "ExileAppraiser", "href": "/projects/exile-appraiser"}, {"label": "聽譯", "href": "https://github.com/Hsiung-Shao/tingyi"}], "items": ["C++17 / CMake", "Lua", "Electron", "Windows 程序管理", "SQLite"] },
+    { "label": "維運與流程", "note": "部署、自動發版，還有在本機跑模型。", "examples": [{"label": "MultiStream Hub", "href": "/projects/multistream-hub"}, {"label": "Kumori Music", "href": "/projects/kumori-music"}], "items": ["Cloudflare Pages / Workers", "GitHub Actions", "Composer / PHPStan", "Vitest", "本地模型推論（LM Studio、ComfyUI）"] }
   ],
   "education": [
     { "school": "東南科技大學", "department": "資訊科技學系", "degree": "大學畢業", "period": "2019/9 – 2022/6" },

@@ -1,0 +1,181 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { resumeFor } from '../../data/resume';
+import { productsFor } from '../../data/products';
+import { langPaths, localePath, ui, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.props.lang as Lang;
+const zh = {
+  title: '關於熊少愆',
+  description: '熊少愆是全端工程師，白天一個人維護公司 ERP，另外因為興趣做 Path of Exile 繁中工具、直播觀看網站和 AI 音樂。',
+  kick: (name: string, location: string) => `${name} · Jerry · ${location}`,
+  heading: '我是全端工程師，\n興趣做遊戲工具',
+  intro: [
+    '白天我一個人負責公司內部的 ERP，從資料庫 schema、後端程式到前端畫面和第三方 API 串接都是我寫的，已經穩定跑了兩年多。',
+    '另外因為興趣做一些自己會用到的東西：Path of Exile 的繁中化和查價工具、多平台直播觀看網站，還有 AI 音樂。',
+  ],
+  resume: '看履歷', contact: '聯絡我',
+  timeTitle: '我花最多時間的地方',
+  time: [
+    '我做的工具大多依附在別人的產品上。遊戲會改版，網站會換結構，執行環境也可能根本不存在，所以我花在相容性、資料驗證和長期維護的時間，常常比寫新功能還多。',
+    '像 PobTools 的翻譯是從官方遊戲客戶端整理的，Poe Market zh 的譯名是依官方 id 對上去的，對不上的就保留英文，不亂猜。',
+  ],
+  techTitle: '平常在用的技術',
+  aiTitle: '目前怎麼用 AI',
+  aiSub: '現在開發大部分是跟 Claude Code 一起做，要做什麼、做到怎樣算完成由我決定。',
+  goodTitle: '做得不錯的', todoTitle: '還可以補的',
+  good: [
+    '大一點的改動先討論、排計畫，我同意了才動手。',
+    'AI 說完成不算數，要跑測試，再實際操作看過。',
+    '遊戲相關的知識我自己補，例如直接貼遊戲裡複製出來的物品讓它對。',
+    '踩過的坑會寫成紀錄，下次開工前先查（2026-12 時有五百多篇）。',
+    '缺工具就自己做，像是派工檢查的 hook、任務狀態列和 PobTools 的 MCP。',
+  ],
+  todo: [
+    '用量偏高，長對話跟子代理開得多，目前還沒有算每個功能花多少。',
+    '規則跟筆記越疊越多，需要固定回頭刪。',
+    '我下指令通常很短，大任務先把完成條件寫清楚，應該可以少重做。',
+  ],
+  workTitle: '經歷', fullResume: '完整履歷，可列印',
+  jobSummary: '一個人負責內部 ERP：客戶、訂單、採購、庫存、批號效期和報表，還有電子發票與電商訂單整合。',
+  freelance: '接案', freelanceRole: '全端工程師 · 客戶名稱不公開',
+  freelanceBody: '資料管理平台和品牌網站。可以公開的做法寫在', cases: '技術案例',
+  sideTitle: '興趣做的東西', sideSub: '很多都是玩遊戲時覺得不方便，就自己做一個。',
+  offTitle: '工作以外',
+  off: '平常玩 Path of Exile、Minecraft、Valorant，也看動畫，Kumori Music 的歌多半是以動畫作品為靈感寫的。',
+};
+const en: typeof zh = {
+  title: 'About Hsiung Shao',
+  description: 'Hsiung Shao is a full-stack engineer who maintains a company ERP alone by day and builds Path of Exile tools, a stream viewer and AI music out of interest.',
+  kick: (name, location) => `${name} · Jerry · ${location}`,
+  heading: "I'm a full-stack engineer\nwho builds game tools for fun",
+  intro: [
+    "By day I am responsible for my company's internal ERP on my own. The database schema, backend code, frontend screens and third-party API integrations are all mine, and it has run steadily for more than two years.",
+    'Out of interest I also build things I use myself: Traditional Chinese localization and price checking tools for Path of Exile, a multi-platform stream viewer and AI music.',
+  ],
+  resume: 'Resume', contact: 'Contact me',
+  timeTitle: 'Where my time goes',
+  time: [
+    "Most of my tools depend on someone else's product. Games get updates, websites change their structure and sometimes the runtime I expect does not exist. So compatibility, data validation and long-term maintenance often take me longer than new features.",
+    "PobTools takes its translations from the official game client. Poe Market zh matches names by official id and keeps English when nothing matches. I don't guess.",
+  ],
+  techTitle: 'What I usually work with',
+  aiTitle: 'How I use AI now',
+  aiSub: 'Most development now happens together with Claude Code. I decide what to build and what counts as done.',
+  goodTitle: 'What works well', todoTitle: 'What I can still improve',
+  good: [
+    'Larger changes are discussed and planned first. Work starts after I agree.',
+    'An AI saying it is done does not count. Tests have to run and I try it for real.',
+    'I supply the game knowledge myself, for example by pasting items copied from the game for it to match.',
+    'Problems I hit are written down and checked before the next task (over five hundred notes as of 2026-12).',
+    'When a tool is missing I build it, such as a hook that checks delegated work, a task status line and the PobTools MCP.',
+  ],
+  todo: [
+    'Usage is high because of long conversations and many subagents, and I have not yet measured the cost per feature.',
+    'Rules and notes keep piling up and need regular pruning.',
+    'My instructions are usually short. Writing the done criteria first for big tasks should mean less rework.',
+  ],
+  workTitle: 'Experience', fullResume: 'Full resume, printable',
+  jobSummary: 'Sole developer of the internal ERP: customers, orders, purchasing, inventory, lot and expiry dates, reports, e-invoices and e-commerce order integration.',
+  freelance: 'Freelance', freelanceRole: 'Full-stack engineer · client names not disclosed',
+  freelanceBody: 'A data management platform and a brand website. What can be shared is in the', cases: 'case studies',
+  sideTitle: 'Built out of interest', sideSub: 'Many started because something in a game was inconvenient, so I made my own.',
+  offTitle: 'Outside work',
+  off: 'I play Path of Exile, Minecraft and Valorant and watch anime. Most Kumori Music songs are inspired by anime.',
+};
+const t = lang === 'en' ? en : zh;
+const l = (href: string) => localePath(href, lang);
+const { resume } = resumeFor(lang);
+const products = productsFor(lang);
+// 關於頁的技能只取每組前六項,完整的在履歷
+const skills = resume.skills.map(group => ({ ...group, items: group.items.slice(0, 6) }));
+const job = resume.experience[0];
+---
+
+<Layout lang={lang} title={t.title} description={t.description}>
+  <section class="page-head" style="padding-block: 88px 80px">
+    <div class="wrap split" style="align-items: end">
+      <div>
+        <p class="kick">{t.kick(resume.name, resume.location)}</p>
+        <h1 class="h1" style={`font-size: clamp(32px, ${lang === 'en' ? '8.5vw, 46px' : '10.5vw, 52px'}); line-height: 1.2`}>{t.heading}</h1>
+      </div>
+      <div>
+        {t.intro.map((paragraph, index) => <p style={`margin: ${index ? '16px' : '0'} 0 0; font-size: 18px; line-height: 1.9; color: var(--body)`}>{paragraph}</p>)}
+        <div class="btns" style="margin-top: 28px"><a class="btn btn-main" href={l('/resume')}>{t.resume}</a><a class="btn btn-sub" href={l('/contact')}>{t.contact}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap split">
+      <h2 class="h2" style="font-size: 32px">{t.timeTitle}</h2>
+      <div>
+        {t.time.map((paragraph, index) => <p style={`margin: ${index ? '16px' : '0'} 0 0; font-size: 17px; line-height: 1.9; color: var(--body)`}>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="h2" style="font-size: 32px; margin-bottom: 32px">{t.techTitle}</h2>
+      <div class="grid auto">
+        {skills.map(group => <div class="box" style="display: flex; flex-direction: column; gap: 14px"><p class="cv-lbl" style="margin: 0">{group.label}</p><p class="body" style="font-size: 14px">{group.note}</p><div style="flex-grow: 1">{group.items.map(item => <span class="chip-sm" style="font-size: 13px; color: var(--body)">{item}</span>)}</div><div style="display: flex; flex-wrap: wrap; gap: 14px">{group.examples.map(link => <a class="more" href={link.href}>{link.label}</a>)}</div></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="ai">
+    <div class="wrap">
+      <h2 class="h2" style="font-size: 32px">{t.aiTitle}</h2>
+      <p class="sub" style="max-width: 42em">{t.aiSub}</p>
+      <div class="grid auto" style="margin-top: 32px">
+        <div class="box"><p class="cv-lbl">{t.goodTitle}</p><ul class="list">{t.good.map(item => <li><span>{item}</span></li>)}</ul></div>
+        <div class="box"><p class="cv-lbl">{t.todoTitle}</p><ul class="list">{t.todo.map(item => <li><span>{item}</span></li>)}</ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div>
+        <h2 class="h2" style="font-size: 32px">{t.workTitle}</h2>
+        <a class="more" href={l('/resume')} style="display: inline-block; margin-top: 16px">{t.fullResume}</a>
+      </div>
+      <div>
+        <div class="cv-row" style="grid-template-columns: 130px minmax(0, 1fr); border-top: 0">
+          <span class="mono note" style="font-size: 14px">{job.period}</span>
+          <div><div style="font-size: 18px; font-weight: 700">{job.role} · {job.industry}</div><p class="body" style="margin-top: 8px">{t.jobSummary}</p></div>
+        </div>
+        <div class="cv-row" style="grid-template-columns: 130px minmax(0, 1fr)">
+          <span class="mono note" style="font-size: 14px">{t.freelance}</span>
+          <div><div style="font-size: 18px; font-weight: 700">{t.freelanceRole}</div><p class="body" style="margin-top: 8px">{t.freelanceBody}<a class="more" href={l('/projects#cases')} style="margin-left: 4px">{t.cases}</a></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap split">
+      <div>
+        <h2 class="h2" style="font-size: 32px">{t.sideTitle}</h2>
+        <p class="sub" style="font-size: 15px">{t.sideSub}</p>
+      </div>
+      <div>
+        {products.map(product => (
+          <a href={l(`/projects/${product.slug}`)} style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); font-size: 16px">
+            <span style="font-weight: 700">{product.name}</span><span class="body" style="text-align: right">{ui[lang].productNotes[product.slug] ?? ''} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sunk">
+    <div class="wrap split" style="align-items: center">
+      <h2 class="h2" style="font-size: 28px">{t.offTitle}</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.9; color: var(--body)">{t.off}</p>
+    </div>
+  </section>
+</Layout>

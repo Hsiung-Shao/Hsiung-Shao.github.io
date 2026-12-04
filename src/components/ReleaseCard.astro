@@ -2,8 +2,10 @@
 import { splitReleaseSections } from '../../scripts/lib/release-notes.mjs';
 import type { ReleaseEntry } from '../../scripts/lib/releases.mjs';
 import { releaseDate } from '../data/products';
+import { releaseHeading, ui, type Lang } from '../i18n';
 
 interface Props {
+  lang: Lang;
   name: string;
   release: ReleaseEntry;
   /** 每段最多顯示幾條,首頁只放重點 */
@@ -13,18 +15,20 @@ interface Props {
   footLabel?: string;
 }
 
-const { name, release, limit = Infinity, footLeft, footHref = release.url, footLabel = '看完整更新紀錄' } = Astro.props;
+const { lang, name, release, limit = Infinity, footLeft, footHref = release.url, footLabel = lang === 'en' ? 'Full release notes' : '看完整更新紀錄' } = Astro.props;
 const sections = splitReleaseSections(release.body).map(section => ({ ...section, items: section.items.slice(0, limit) }));
 const external = /^https?:\/\//.test(footHref);
+const note = ui[lang].releaseNotesNote;
 ---
 
 <article class="release">
   <div class="release-head"><span>{name} {release.tag}</span><span>{releaseDate(release.publishedAt)}</span></div>
   <div class="release-body">
+    {note && <p class="note" style="margin-bottom: 8px">{note}</p>}
     {sections.map(section => (
       <>
-        <h3>{section.title}</h3>
-        <ul>{section.items.map(item => <li>{item}</li>)}</ul>
+        <h3>{releaseHeading(section.title, lang)}</h3>
+        <ul lang="zh-Hant">{section.items.map(item => <li>{item}</li>)}</ul>
       </>
     ))}
   </div>

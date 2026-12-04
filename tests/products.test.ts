@@ -137,6 +137,30 @@ describe('產品頁資料驗證', () => {
     });
   });
 
+  describe('流程圖節點', () => {
+    const withFlow = (flow: unknown) =>
+      product({ sections: [{ id: 'intro', title: '介紹', body: '內容', flow }] });
+
+    it('兩個以上有標題的節點通過', () => {
+      // body 為選填,有無都要能過
+      expect(run([withFlow([{ title: '下載', body: '取得壓縮檔' }, { title: '執行' }])])).toEqual([]);
+    });
+
+    it('流程只有一個節點時報錯', () => {
+      expectErrorsFor(run([withFlow([{ title: '下載' }])]), 'sample');
+    });
+
+    it('節點標題空白時報錯', () => {
+      for (const title of ['', '   ']) {
+        expectErrorsFor(run([withFlow([{ title: '下載' }, { title }])]), 'sample');
+      }
+    });
+
+    it('flow 不是陣列時報錯', () => {
+      expectErrorsFor(run([withFlow({ title: '下載' })]), 'sample');
+    });
+  });
+
   it('正式資料五筆全部通過', () => {
     const products = JSON.parse(readFileSync(resolve(root, 'src/data/products.json'), 'utf8'));
     const poeTools = JSON.parse(readFileSync(resolve(root, 'src/data/poe-tools.json'), 'utf8'));

@@ -30,6 +30,8 @@
 
 舊網址 `/poe`、`/poe/<slug>`、`/concepts/*` 會轉到新頁（`astro.config.mjs` 的 `redirects`）。
 
+每一頁都有英文版，網址是在前面加 `/en`（例如 `/en/projects/pobtools`），導覽列可以切換。活動紀錄、GitHub 版本說明和歌名維持原文。
+
 ## Project Structure
 
 ```
@@ -40,9 +42,10 @@ src/
 │   ├── ProductPage.astro# 介紹頁，依 products.json 的段落型別排版
 │   ├── ReleaseCard.astro# 版本卡（修正／新增／調整）
 │   ├── Navbar.astro、Footer.astro、Analytics.astro、ContactForm.astro
-├── data/                # 專案、介紹頁、文章、活動、Now、下載數口徑
+├── data/                # 專案、介紹頁、文章、活動、Now、下載數口徑；en/ 是英文覆蓋檔
+├── i18n/                # 語系型別與跨頁字串
 ├── layouts/Layout.astro # 共用版面
-├── pages/
+├── pages/[...lang]/     # 同一份模板出中文與 /en 英文版
 │   ├── index.astro、downloads.astro、projects.astro
 │   ├── projects/[slug].astro
 │   ├── blog/            # 文章列表與文章頁
@@ -79,7 +82,8 @@ npm run preview
 - `src/data/products.json` 保存五個介紹頁的文案、數字口徑與截圖路徑。
 - `src/data/posts.json` 保存文章；新內容預設應以草稿加入，人工確認後才發佈。
 - `scripts/projects.config.json` 定義專案來源與內容政策。客戶專案只能使用 `technical-only`。
-- `npm run validate-content` 檢查資料結構、文章關聯與客戶案例護欄。
+- 英文內容放在 `src/data/en/`、`src/data/articles/en/`、`src/data/guides/en/`；專案、介紹頁、履歷與已發佈文章缺英文時建置會失敗。
+- `npm run validate-content` 檢查資料結構、文章關聯、客戶案例護欄與缺譯。
 - `npm run update-site` 掃描允許的 Git 專案並產生待審閱 digest。
 
 ## License

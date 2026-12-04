@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../../layouts/Layout.astro';
+import FilterScript from '../../../components/FilterScript.astro';
+import { postsFor } from '../../../data/posts';
+import { productsFor, imageFor } from '../../../data/products';
+import { langPaths, localePath, siteName, ui, type Lang } from '../../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.props.lang as Lang;
+const zh = {
+  title: '文章與使用教學',
+  description: 'PoE 工具、MultiStream Hub、Minecraft MOD 翻譯工具的使用教學，還有做這些東西時的開發筆記。',
+  heading: '使用教學與開發筆記',
+  lede: '工具怎麼裝、怎麼用，還有做的時候踩到的坑。教學會跟著工具改版更新，畫面跟你看到的不一樣就是我還沒更新，可以到 GitHub 跟我說。',
+  guides: '先看教學', guideCount: (count: number) => `${count} 篇，照工具分`,
+  screen: (name: string) => `${name} 畫面`,
+  all: '全部文章', totalBefore: '共', totalAfter: '篇，新的在上面', filterLabel: '依文章類型篩選', filterAll: '全部',
+};
+const en: typeof zh = {
+  title: 'Articles and guides',
+  description: 'Guides for the PoE tools, MultiStream Hub and the Minecraft mod translator, plus development notes written while building them.',
+  heading: 'Guides and development notes',
+  lede: 'How to install and use the tools, and the problems I ran into while building them. Guides are updated as the tools change. If your screen looks different, I have not caught up yet and you can tell me on GitHub.',
+  guides: 'Start with the guides', guideCount: count => `${count} guides, by tool`,
+  screen: name => `${name} screenshot`,
+  all: 'All articles', totalBefore: '', totalAfter: 'articles, newest first', filterLabel: 'Filter by article type', filterAll: 'All',
+};
+const t = lang === 'en' ? en : zh;
+const l = (href: string) => localePath(href, lang);
+const types = ui[lang].types;
+
+const published = [...postsFor(lang)].sort((a, b) => b.date.localeCompare(a.date));
+const guides = published.filter(post => post.type === 'guide');
+const filters = ['all', 'guide', 'engineering', 'retrospective', 'case-study'].filter(type => type === 'all' || published.some(post => post.type === type));
+
+// 有產品頁的工具教學用產品頁的首屏截圖當封面,依序排前三篇;其他教學只放文字連結
+const productByProject = new Map(productsFor(lang).map(product => [product.name, product]));
+const covered = guides
+  .map(post => ({ post, product: productByProject.get(post.project ?? '') }))
+  .filter(item => item.product?.hero.image)
+  .slice(0, 3)
+  .map(item => ({ ...item, image: imageFor(item.product!.hero.image)! }));
+const coveredSlugs = new Set(covered.map(item => item.post.slug));
+const otherGuides = guides.filter(post => !coveredSlugs.has(post.slug));
+---
+
+<Layout lang={lang} title={`${t.title} | ${siteName[lang]}`} description={t.description}>
+  <section class="page-head">
+    <div class="wrap">
+      <h1 class="h1">{t.heading}</h1>
+      <p class="lede" style="max-width: 42em">{t.lede}</p>
+    </div>
+  </section>
+
+  <section style="padding-bottom: 80px">
+    <div class="wrap">
+      <div class="head-row" style="margin-bottom: 24px"><h2 class="h2" style="font-size: 28px">{t.guides}</h2><span class="mono note">{t.guideCount(guides.length)}</span></div>
+      <div class="grid g3">
+        {covered.map(({ post, product, image }) => (
+          <a class="media-card" href={l(`/blog/${post.slug}`)} style={`--p-accent: ${product!.accent}`}>
+            <Image src={image} alt={t.screen(product!.name)} widths={[480, 960]} sizes="(max-width: 900px) 100vw, 380px" />
+            <div class="media-body">
+              <span class="ptag" style="font-weight: 600">{product!.name} · {post.date.slice(5)}</span>
+              <h3 class="h3">{post.title.replace(/^[^：:]+[：:]\s*/, '').replace(/^[a-z]/, first => first.toUpperCase())}</h3>
+              <p class="body" style="font-size: 14px">{post.excerpt}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+      {otherGuides.length > 0 && (
+        <div style="display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 24px; font-size: 15px">
+          {otherGuides.map(post => <a class="more" href={l(`/blog/${post.slug}`)} style="color: var(--ink)">{post.title}</a>)}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section id="all-posts" class="sec alt">
+    <div class="wrap">
+      <div class="head-row" style="margin-bottom: 24px"><h2 class="h2" style="font-size: 28px">{t.all}</h2><span class="mono note">{t.totalBefore} <span data-filter-count>{published.length}</span> {t.totalAfter}</span></div>
+      <div class="filters" data-filter-group="#all-posts" role="group" aria-label={t.filterLabel} style="margin-bottom: 12px">
+        {filters.map((type, index) => <button type="button" class="seg" data-filter={type} aria-pressed={index === 0 ? 'true' : 'false'}>{type === 'all' ? t.filterAll : types[type]}</button>)}
+      </div>
+      {published.map(post => (
+        <a class="post-row" href={l(`/blog/${post.slug}`)} data-filter-item data-tags={post.type ?? 'engineering'}>
+          <div class="meta"><time datetime={post.date}>{post.date}</time><span>{types[post.type ?? 'engineering']}{post.draft ? ` · ${ui[lang].draft}` : ''}</span></div>
+          <div><div class="title">{post.title}</div><div class="excerpt">{post.excerpt}</div></div>
+          <div class="proj">{post.project}</div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <FilterScript />
+</Layout>

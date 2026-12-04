@@ -1,0 +1,441 @@
+{
+  "pobtools": {
+    "hero": {
+      "kicker": "Traditional Chinese launcher for Path of Building",
+      "title": "POB keeps updating,\nthe translation keeps working.",
+      "lede": "PobTools applies translations to Path of Building from the outside and never changes a single POB file on disk. About 100,000 English–Chinese pairs come from the official game client. Since 1.7.2 there is also a rebuilt interface, and you can switch back to the classic window at any time.",
+      "chips": ["PoE1 · PoE2", "Windows 10 / 11", "UI: Traditional Chinese · Simplified Chinese · Korean · English", "Requires your own Path of Building Community"],
+      "imageAlt": "Items tab in the new PobTools interface, with equipment slots and item list in Traditional Chinese"
+    },
+    "ctas": [{ "label": "Download latest" }, { "label": "Installation guide" }],
+    "stats": [
+      { "label": "English–Chinese pairs taken from the official client" },
+      { "label": "full package downloads, betas included" },
+      { "label": "translation data update downloads" },
+      { "label": "published releases" }
+    ],
+    "sections": [
+      {
+        "kicker": "New interface · for everyone since 1.7.2",
+        "title": "Every POB page, rebuilt",
+        "body": "Sidebar, passive tree, items, skills, configuration, calculations, notes, party, compare and import/export are all there. The numbers still come from POB itself, so POB updates keep working.",
+        "cards": [
+          { "title": "Paste Chinese items directly", "body": "Item text copied from a Traditional Chinese game client or trade site pastes straight in, PoE2 included." },
+          { "title": "DPS changes on the skills page", "body": "Hover a gem to see what removing it would change. Support gems are sorted by DPS gain." },
+          { "title": "Trade panel", "body": "Hover a search result to see the item and how equipping it would differ." },
+          { "title": "Themes and appearance", "body": "Slate, light, high contrast and parchment themes, with adjustable background image and blur." }
+        ]
+      },
+      {
+        "kicker": "Launcher",
+        "title": "One launcher for both PoE1 and PoE2",
+        "body": "It detects the POB versions for both games and opens them with one click. Common tools and external links sit on the main screen, and poe.ninja's \"Open in PoB\" can open with PobTools.",
+        "imageAlt": "PobTools launcher with PoE1 and PoE2 game cards and a toolbar"
+      },
+      {
+        "kicker": "Timeless jewels",
+        "title": "Pick the mods you want, it finds the seeds",
+        "body": "Mod search works in Chinese. Results open as official trade links, one by one or as a whole group.",
+        "imageAlt": "Timeless jewel calculator with the mod list on the left and the passive tree in the middle"
+      },
+      {
+        "kicker": "Atlas strategy",
+        "title": "Atlas passives, astrolabes and tethers on one page",
+        "body": "Save several plans, share them with a code, and get new league data automatically.",
+        "imageAlt": "Atlas strategy page with the atlas passive tree on the left and maps, astrolabes and tethers on the right"
+      },
+      {
+        "title": "Does not modify POB or touch the game",
+        "body": "PobTools only works on POB's memory while it runs. The game itself is never touched.",
+        "cards": [
+          { "title": "Translation lives in memory", "body": "POB files on disk stay untouched, so POB's own updates do not break the translation." },
+          { "title": "The game is left alone", "body": "No injection into the game process, and no reading or writing of game memory." },
+          { "title": "Updates are signature-checked", "body": "Auto-update verifies an ECDSA P-256 signature and refuses to install if it fails. Manual downloads can be checked against SHA256SUMS." }
+        ]
+      },
+      {
+        "kicker": "Where the translation comes from",
+        "title": "Translation data pipeline",
+        "body": "PoE1 and PoE2 keep separate data, databases and extractors, with the same steps and checkpoints.",
+        "flow": [
+          { "title": "Detect game version", "body": "Check whether the game file fingerprint changed" },
+          { "title": "Extract", "body": "Pull English and Traditional Chinese tables from the game files (GGPK)" },
+          { "title": "Build dictionaries", "body": "Export, run the generators and diff every key against the last version" },
+          { "title": "Engine self-test", "body": "Everything must report zero failures" },
+          { "title": "Run a real window", "body": "Open POB with interception on and look for leftover English" },
+          { "title": "Fill or list", "body": "Fill from the GGPK where Chinese exists; list the rest for me to decide" },
+          { "title": "Release", "body": "Translation data and the program update separately, both signature-checked before install" }
+        ]
+      },
+      {
+        "title": "Install in three steps",
+        "steps": [
+          "Download PobTools-<version>.zip from GitHub Releases and extract it",
+          "Put your Path of Building folder next to pob-zh.exe",
+          "Double-click pob-zh.exe; translation data updates itself from then on"
+        ]
+      },
+      {
+        "title": "FAQ",
+        "faq": [
+          {
+            "q": "It will not open, some features do nothing, or antivirus or Windows blocks it",
+            "a": [
+              "Do not put the folder in a OneDrive-synced location or on drive C",
+              "Before extracting PobTools.zip: right-click the archive → Properties → tick \"Unblock\" → OK, then extract",
+              "Antivirus software may block or delete some files and break features: add the PobTools folder to its exclusion list",
+              "Still blocked: Windows Security → App & browser control → Smart App Control → Off. ⚠ On some Windows versions you cannot turn it back on without resetting the system"
+            ]
+          },
+          {
+            "q": "How should the folders be arranged",
+            "a": [
+              "Put the original POB folder (for example PathOfBuildingCommunity-Portable) inside the PobTools folder, next to pob-zh.exe",
+              "Do not do it the other way round: if PobTools sits inside the original POB folder it cannot read the original launcher"
+            ],
+            "imageAlt": "Correct PobTools folder layout: Data, engine, Fonts, PathOfBuildingCommunity-Portable, PobTools and pob-zh.exe at the same level"
+          },
+          {
+            "q": "POB shows \"SCRIPT ERROR\", for example attempt to call global 'GetVirtualScreenSize'",
+            "a": [
+              "The path contains Chinese characters (a default \"New folder\" on a Chinese system, for instance): move it to an all-English path",
+              "It is on drive C: move it to another drive",
+              "Antivirus blocked it: add the folder to the exclusion list as in the first question"
+            ]
+          },
+          {
+            "q": "\"freetype.dll is not designed to run on Windows\" at startup (error status 0xc0e90002)",
+            "a": [
+              "Usually caused by copying a whole old POB install over",
+              "Download the latest Path of Building from its official GitHub and replace the old one next to pob-zh.exe",
+              "Old builds: copy the Builds folder from the old POB into the new POB folder",
+              "If it still will not open, turn off Smart App Control as in the first question"
+            ],
+            "links": [{ "label": "Official Path of Building download" }]
+          }
+        ]
+      }
+    ],
+    "limits": ["There is no code signing certificate, so antivirus software may raise false positives.", "This is an unofficial fan tool. Use at your own risk."],
+    "links": [{ "label": "Discord community" }, { "label": "GitHub" }],
+    "closing": "POB in Chinese, ready today",
+    "disclaimer": "Unofficial fan tool, not affiliated with Grinding Gear Games."
+  },
+  "poe-market-zh": {
+    "hero": {
+      "kicker": "Path of Exile trade site helper",
+      "title": "The international trade site,\nsearchable in Chinese.",
+      "lede": "Filters, mods and search results appear in Traditional Chinese, with the English original one hover away. Save frequent searches as bookmarks, organise them in folders, and reopen them after a new league.",
+      "chips": ["PoE1 /trade", "PoE2 /trade2", "International · Taiwan realm", "Chrome · Firefox 140+"],
+      "imageAlt": "Trade search results with mods in Traditional Chinese, the English original underneath and +/− buttons beside them"
+    },
+    "ctas": [{ "label": "Install from Chrome Web Store" }, { "label": "User guide" }],
+    "stats": [
+      { "label": "weekly Chrome users" },
+      { "label": "PoE1 mod pairs" },
+      { "label": "PoE2 mod pairs" },
+      { "label": "international and Taiwan × PoE1 and PoE2, detected from the URL" }
+    ],
+    "sections": [
+      {
+        "kicker": "Translation",
+        "title": "Search in Chinese, English or shorthand",
+        "body": "Dropdowns show \"Chinese (English)\" pairs and both languages are searchable. You can mix keywords in both, and common abbreviations such as \"mvspd\" work. One click switches back to English.",
+        "imageAlt": "Typing the Chinese for maximum life into a trade filter, with the dropdown listing mods in both languages"
+      },
+      {
+        "title": "The things you do on search results",
+        "cards": [
+          { "title": "Live result translation", "body": "Hover to see the English original. In bilingual mode the English stays underneath, sized from 10 to 25px." },
+          { "title": "Tier picker", "body": "Click \"≈T▾\" to list every tier of that mod and pick one to fill in its minimum value." },
+          { "title": "Bulk sellers", "body": "Loads the first 50 or 100 results for you without scrolling, and pauses when your request quota runs low." },
+          { "title": "+ / − on result rows", "body": "One click next to a mod adds it to the filters or excludes it. Summed mods get a separate background colour." }
+        ]
+      },
+      {
+        "kicker": "Bookmark sidebar",
+        "title": "Saved searches that survive a new league",
+        "body": "Two levels of folders with drag-and-drop ordering, game icons and pinning. The international and Taiwan sites are kept apart, each split into PoE1 and PoE2.",
+        "bullets": [
+          "Bookmarks store the league-independent search ID, so they still open after a league change",
+          "Paste a PoB code to build folders by slot, one search per item (PoE1)",
+          "The last 20 searches are recorded automatically and can be filed with one click",
+          "Import existing bookmarks from PoE Trade Extension or Better PathOfExile Trading",
+          "Export settings, bookmarks and history into one file and restore them on another computer"
+        ]
+      },
+      {
+        "kicker": "Optional features",
+        "title": "Chinese on pobb.in, bilingual on poe.ninja",
+        "body": "These need extra permission before they turn on, and name data is only downloaded when you open that game's pages.",
+        "bullets": [
+          "pobb.in: items, mods, passives, skills and site text switch to Traditional Chinese; league names stay as they are",
+          "poe.ninja: the site already has Traditional Chinese, so the extension does not translate it and only adds the other language in small text on character pages",
+          "Price lookup (PoE1): reads poe.ninja's public rates and is off until you enable it"
+        ]
+      },
+      {
+        "title": "What works on each realm",
+        "body": "Taiwan realm pages are already in Chinese, so the extension only adds tools there and loads no translation data.",
+        "table": {
+          "columns": ["Feature", "International pathofexile.com", "Taiwan pathofexile.tw"],
+          "rows": [
+            ["Chinese interface and mods", "Yes", "Pages are already Chinese"],
+            ["Bilingual mods", "Yes", "Not offered"],
+            ["Currency price lookup", "PoE1, optional", "Not offered"],
+            ["Bookmark sidebar and search history", "Yes", "Yes"],
+            ["+/− filter buttons", "Yes", "Yes"],
+            ["PoB import (PoE1)", "Yes", "Yes"]
+          ]
+        }
+      },
+      {
+        "title": "Your data stays in your browser",
+        "cards": [
+          { "title": "Where the names come from", "body": "Matched by ID across the official US and Taiwan trade data APIs, with gaps filled from game files. Dictionaries update online, so translation fixes need no reinstall." },
+          { "title": "Nothing is collected", "body": "Bookmarks and search history exist only in your browser, and you can clear or export them at any time." },
+          { "title": "Prefer English?", "body": "Pick English on first install. Bookmarks, history, +/− buttons and PoB import still work." }
+        ]
+      },
+      {
+        "title": "FAQ",
+        "faq": [
+          {
+            "q": "Translation fails on Edge and the console shows \"has been blocked by CORS policy\"",
+            "a": [
+              "Restore English → reload → clear cache → reload and close the browser → reopen it → translate again",
+              "If that fails, check the error: edge://extensions → Details on Poe Market zh → click \"Service worker\" next to \"Inspect views\" to open DevTools, then repeat step 1; continue if the console shows a CORS error",
+              "On the same page turn off \"Automatically allow access on the following sites\", enable these 4 addresses by hand (pathofexile.com, pathofexile.tw, raw.githubusercontent.com, www.pathofexile.com) and repeat step 1",
+              "Still failing: in cmd run reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\" /f (run cmd as administrator if access is denied), then reopen Edge. ⚠ This removes every Edge policy on the computer; on a company or school machine ask your administrator first"
+            ]
+          }
+        ]
+      }
+    ],
+    "limits": ["PoE2 has no PoB import or price lookup yet.", "For Firefox, use the manual package from GitHub."],
+    "links": [{ "label": "Manual install package" }],
+    "closing": "Install it and open the trade site",
+    "disclaimer": "Community tool, not affiliated with Grinding Gear Games. Path of Exile is a trademark of Grinding Gear Games."
+  },
+  "exile-appraiser": {
+    "hero": {
+      "kicker": "In-game price check · PoE1 / PoE2",
+      "title": "Point at an item, press Ctrl+D",
+      "lede": "Official trade results appear next to your cursor without leaving the game. Press Ctrl+Alt+D to lock the panel and adjust filters at your own pace. It parses both Traditional Chinese and English clients on the international and Taiwan realms. The PoE1 side builds on my Traditional Chinese version of Awakened PoE Trade, the PoE2 side on the Traditional Chinese Exiled Exchange 2.",
+      "chips": ["Windows", "International · Taiwan realm", "Chinese · English client", "Borderless / windowed"],
+      "imageAlt": "Well of Souls choice panel with the tier and value range of desecrated mods marked"
+    },
+    "ctas": [{ "label": "Download installer" }, { "label": "User guide" }],
+    "stats": [
+      { "label": "total downloads, auto-updates included" },
+      { "label": "PoE1 and PoE2 × international and Taiwan" },
+      { "label": "places that need a login or POESESSID" }
+    ],
+    "sections": [
+      {
+        "kicker": "PoE1 · PoE2 · price panel",
+        "title": "Tick the mods,\nsee the listings",
+        "body": "The panel lists the item's mods and value ranges; untick the ones that do not matter or change a minimum to search again. Trade listing prices and ages appear below, and uniques also show how much dust they disenchant into.",
+        "imageAlt": "Price panel for unique boots with selectable mods, trade listing prices and the disenchant dust amount"
+      },
+      {
+        "kicker": "PoE2 · Runeshaping",
+        "title": "Reference prices right on the runeshaping panel",
+        "body": "While the panel is open every row is priced from poe.ninja; rows without a poe.ninja price are looked up on the trade site.",
+        "imageAlt": "Reference prices next to each option on the runeshaping panel"
+      },
+      {
+        "kicker": "PoE1 · dust ranking",
+        "title": "What is most worth disenchanting, ranked",
+        "body": "The price panel shows how much dust a unique yields, and there is an efficiency ranking of all uniques.",
+        "imageAlt": "Dust efficiency ranking list"
+      },
+      {
+        "kicker": "PoE1 · stash prices",
+        "title": "A price on every stash slot,\nplus the tab total",
+        "body": "On the fragment sub-tabs each slot gets a price, and stack sizes are read to total the whole tab. Slots whose count cannot be read show \"?\" and are left out of the total.",
+        "imageAlt": "Fragment stash tab with a price on each slot and a tab value of 5,876 chaos below"
+      },
+      {
+        "kicker": "Timer",
+        "title": "Three timer modes:\nspeedrun, stopwatch, countdown",
+        "body": "Speedrun mode has splits and personal bests and splits automatically from the game log. The stopwatch and countdown can play alert sounds, including your own audio file. Switch modes under Settings › Timer.",
+        "imageAlt": "Countdown timer over the game showing 4:54.74"
+      },
+      {
+        "title": "Beyond price checking",
+        "cards": [
+          { "title": "Overlay menu", "body": "Exchange rates, stash tab value, auto-detect toggles, regex bookmarks and cheat sheets in one menu." },
+          { "title": "Currency price block", "body": "Checking currency shows the poe.ninja exchange rate, 7-day trend and hourly volume on top, with stacks totalled." },
+          { "title": "Related items and unidentified uniques", "body": "Boss fragments list the other items in their set; unidentified uniques list the candidates for you to pick." },
+          { "title": "Desecrated mod tiers", "body": "Price checks show the tier the game reports, marked \"estimated\" when only plain copied text is available." },
+          { "title": "Poe Regex and bookmarks", "body": "Bookmarks support folders, hotkeys, one-key pasting into the game and share codes." },
+          { "title": "Chat and stash hotkeys", "body": "One key for /hideout or @last ty; hold Ctrl and scroll to change stash tabs." },
+          { "tag": "Appearance", "title": "Themes and backgrounds", "body": "Four themes, adjustable accent colour and font size, and your own background image for the price panel." },
+          { "tag": "Installer", "title": "Background auto-update", "body": "New versions apply when you quit, and later updates only download what changed." }
+        ]
+      },
+      {
+        "title": "Screenshots are not saved and no keys are sent to the game",
+        "bullets": [
+          "OCR runs on your computer; screenshots are neither saved nor uploaded",
+          "Price checks are anonymous: no login and no POESESSID",
+          "A failed price check is turned into a GitHub issue draft that you submit yourself",
+          "Logs stay on your machine and are kept for 7 days"
+        ]
+      },
+      {
+        "kicker": "Updating for a new league",
+        "title": "League start update flow",
+        "body": "It used to take remembering 8 scripts and patching 6 tables; now one orchestrator script chains them. PoE1 and PoE2 share the flow, with only the common parts for PoE2 so far.",
+        "flow": [
+          { "title": "Preflight", "body": "Confirm the database matches the version" },
+          { "title": "Rebuild data", "body": "Run until the output stops changing" },
+          { "title": "Diff scan", "body": "Compare what was added or changed since last league" },
+          { "title": "Regex and item classes", "body": "Regenerate the data used for in-game search" },
+          { "title": "Trade snapshot", "body": "Fetch this league's official data online" },
+          { "title": "Tests", "body": "The full suite plus a diff of regex counts" },
+          { "title": "I confirm, then release", "body": "Anything going into the mapping tables is reviewed first" }
+        ]
+      },
+      {
+        "title": "Two builds, pick one",
+        "steps": [
+          "Installer (recommended): ExileAppraiser-Setup-<version>.exe, no administrator rights, updates itself in the background",
+          "Portable: ExileAppraiser-<version>-portable.exe, no auto-update, download new versions yourself"
+        ]
+      },
+      {
+        "title": "FAQ",
+        "faq": [
+          {
+            "q": "The price window will not stay open unless I keep holding Ctrl",
+            "a": [
+              "Use the \"locked price check\" hotkey instead and the window stays on screen",
+              "Settings → Hotkeys → Price check → \"Locked price check\"; change it to whatever combination you like, for example Ctrl + Alt + D"
+            ],
+            "imageAlt": "ExileAppraiser hotkey settings with quick price check on Ctrl + D and locked price check on Ctrl + Alt + D"
+          },
+          {
+            "q": "The price check hotkey does nothing",
+            "a": [
+              "The game must be in the foreground: click the game window before pressing the hotkey",
+              "Another program may own the hotkey: ASUS DisplayWidget's \"Hotkeys → Sniper\" may be set to Ctrl + Alt + D, the same as the locked price check; change one of them"
+            ]
+          },
+          {
+            "q": "Stash prices are missing or land on the wrong slots",
+            "a": [
+              "Settings → Stash → \"Search area\" should roughly surround the stash grid; it does not need to be exact",
+              "After switching sub-tabs the prices hide and reappear, which takes about 3 seconds"
+            ]
+          },
+          {
+            "q": "Some features do nothing, or antivirus deleted the program",
+            "a": [
+              "There is no code signing, so antivirus software may block features or delete files",
+              "Add the ExileAppraiser folder to the exclusion list; the installer defaults to %LOCALAPPDATA%\\Programs\\ExileAppraiser, the portable build is wherever you put the exe"
+            ]
+          }
+        ]
+      }
+    ],
+    "limits": ["There is no code signing, so SmartScreen appears on first run.", "The game must run in borderless or windowed mode.", "The trade site sits behind Cloudflare, so the first run needs one manual verification.", "OCR needs the built-in Windows Traditional Chinese or English OCR language pack; the Taiwan realm has no poe.ninja prices."],
+    "links": [{ "label": "GitHub" }],
+    "closing": "Next time you pick something up, one key tells you its price",
+    "disclaimer": "Unofficial fan tool, not affiliated with Grinding Gear Games."
+  },
+  "multistream-hub": {
+    "hero": {
+      "kicker": "multistreaming.org · no sign-up · free",
+      "title": "Twitch and YouTube streams\non one screen",
+      "lede": "Multiple views of a match, or every point of view in a collab, without juggling tabs. Each stream and chat is a window you can drag and resize, and you can save the arrangement for next time.",
+      "chips": ["Up to 16 streams at once", "Streamer schedule", "Traditional Chinese · Simplified Chinese · English · Japanese · Korean", "Dedicated mobile layout"],
+      "imageAlt": "Several streams playing together on the canvas"
+    },
+    "ctas": [{ "label": "Open MultiStream Hub" }, { "label": "User guide" }],
+    "sections": [
+      {
+        "kicker": "Schedule",
+        "title": "Who is live and who is up next, on one page",
+        "body": "Streams from YouTube and Twitch are gathered on one page with the next 7 days on a timeline. Weekly schedule images posted on community tabs or X are turned into entries too, for streams without a waiting room. Tick a few and send them to the canvas with their chats.",
+        "imageAlt": "Schedule page with a filter bar on top and live stream cards below"
+      },
+      {
+        "kicker": "Layouts and windows",
+        "title": "Drag to swap, pull a corner to resize",
+        "body": "Or pick a ready-made layout that fills your screen at the right aspect ratio. For group collabs there is a shared-chat layout with one chat on the right that you can point at any stream.",
+        "imageAlt": "Dragging and resizing stream windows"
+      },
+      {
+        "kicker": "Favourites and layouts",
+        "title": "Favourites, folders and saved layouts live in your browser",
+        "body": "Favourites that are live are listed on the empty canvas, one click to add. The data mainly stays in the current browser, so export a JSON backup before moving to another computer.",
+        "imageAlt": "Favourites management screen"
+      },
+      {
+        "title": "Recently added",
+        "body": "Shipped between late October and early November.",
+        "cards": [
+          { "title": "Karaoke playlists", "body": "Singing streams cut into a playable list, and you can build and share your own." },
+          { "tag": "Embed", "title": "Schedule widget", "body": "Generate embed code for a streamer's or a group's schedule and put it on your own site." },
+          { "tag": "Profiles", "title": "Stream history with replays", "body": "Each streamer's page lists recent streams, one click to the replay." },
+          { "tag": "Canvas", "title": "Share a canvas", "body": "Copy one link and a friend opens the same set of streams." }
+        ]
+      },
+      {
+        "title": "Handy shortcuts",
+        "cards": [
+          { "title": "Jump to search", "body": "Paste a URL or search for a channel name." },
+          { "title": "Enlarge this stream", "body": "Fills the screen while the others keep playing." },
+          { "title": "Mute all", "body": "Relative volumes of each window are kept." },
+          { "tag": "Alt + number", "title": "Switch layout", "body": "Apply a different arrangement quickly." }
+        ]
+      },
+      {
+        "title": "How it is built",
+        "cards": [
+          { "tag": "Frontend", "title": "React · TypeScript · Vite", "body": "Desktop, mobile and landscape modes each adjust the control density." },
+          { "tag": "Live detection", "title": "Supabase · Cloudflare", "body": "Channels are checked in scheduled batches, so a new stream usually shows within a few to twenty-odd minutes. The health of each job is public on the status page." }
+        ]
+      }
+    ],
+    "limits": ["Searching YouTube by channel name only finds channels the site already tracks; you can also paste a stream URL.", "The more streams you open, the more CPU, memory and bandwidth they take."],
+    "links": [{ "label": "System status page" }],
+    "closing": "Just open it, no sign-up",
+    "disclaimer": "MultiStream Hub is a personal project and is not affiliated with Twitch or YouTube."
+  },
+  "kumori-music": {
+    "hero": {
+      "kicker": "YouTube · @KumoriMusic08",
+      "title": "Kumori Music,\nanime-style originals made with AI",
+      "lede": "Japanese lyrics: anime-style openings and endings, J-Pop and EDM, plus compilation videos of about an hour. Planning, lyrics, generation, listening checks, illustration and lyric video are all my own pipeline; the model is only a small part."
+    },
+    "ctas": [{ "label": "Listen on YouTube" }, { "label": "Read the making-of notes" }],
+    "stats": [{ "label": "published singles" }, { "label": "channel launch and first release" }],
+    "songs": [
+      { "tag": "OP style" }, { "tag": "ED style" }, { "tag": "OP style" }, { "tag": "OP style" }, { "tag": "OP style" },
+      { "tag": "OP style" }, { "tag": "Battle" }, { "tag": "J-Pop" }, { "tag": "J-Pop" }, { "tag": "OP style" },
+      { "tag": "J-Pop" }, { "tag": "OP style" }, { "tag": "OP style" }, { "tag": "OP style" }, { "tag": "OP style" },
+      { "tag": "OP style" }, { "tag": "OP style" }, { "tag": "OP style" }, { "tag": "ED style" }, { "tag": "First song" }
+    ],
+    "sections": [
+      {
+        "title": "How a song gets made",
+        "body": "Only the broad strokes. A take that fails the listening check is redone or shelved, and only models licensed for commercial use are used.",
+        "flow": [
+          { "title": "Direction", "body": "Decide the genre and the idea first" },
+          { "title": "Lyrics", "body": "Japanese lyrics with a Chinese translation" },
+          { "title": "Generation", "body": "Runs locally, mainly YuE2 with ACE-Step as backup" },
+          { "title": "Listening", "body": "It still has to pass a human ear after the technical checks" },
+          { "title": "Illustration", "body": "Only selected songs get artwork" },
+          { "title": "Video and subtitles", "body": "Lyric timings start as candidates and are verified before final" },
+          { "title": "Compilations", "body": "From December 2026 they go into long compilation videos, with separate Shorts and MVs for popular songs" }
+        ]
+      }
+    ],
+    "links": [{ "label": "Read: the first song, 声が灯した炎, is out" }],
+    "closing": "New songs land on YouTube first",
+    "disclaimer": "Original songs made with AI assistance, inspired by anime and unrelated to any existing work."
+  }
+}

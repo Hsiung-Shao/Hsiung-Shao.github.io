@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Home from '../../components/Home.astro';
+import { langPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.props.lang as Lang;
+const titles: Record<Lang, string> = {
+  zh: '熊少愆 | Path of Exile 繁中工具與個人專案',
+  en: 'Hsiung Shao | Path of Exile tools and side projects',
+};
+---
+
+<Layout lang={lang} title={titles[lang]}>
+  <Home lang={lang} />
+</Layout>

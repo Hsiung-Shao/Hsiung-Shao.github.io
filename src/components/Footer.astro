@@ -1,23 +1,41 @@
 ---
+import { localePath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const zh = {
+  name: '熊少愆 · Hsiung Shao', nav: '頁尾導覽',
+  projects: '全部專案', activity: '活動紀錄', about: '關於我', resume: '履歷', support: '贊助', contact: '聯絡',
+  note: 'PoE 相關工具都是非官方的粉絲工具，與 Grinding Gear Games 無關。',
+};
+const en: typeof zh = {
+  name: 'Hsiung Shao', nav: 'Footer navigation',
+  projects: 'All projects', activity: 'Activity', about: 'About', resume: 'Resume', support: 'Support', contact: 'Contact',
+  note: 'The PoE tools are unofficial fan projects and are not affiliated with Grinding Gear Games.',
+};
+const t = lang === 'en' ? en : zh;
 const links = [
-  { href: '/projects', label: '全部專案' },
-  { href: '/activity', label: '活動紀錄' },
-  { href: '/about', label: '關於我' },
-  { href: '/resume', label: '履歷' },
-  { href: '/support', label: '贊助' },
-  { href: '/contact', label: '聯絡' },
+  { href: '/projects', label: t.projects },
+  { href: '/activity', label: t.activity },
+  { href: '/about', label: t.about },
+  { href: '/resume', label: t.resume },
+  { href: '/support', label: t.support },
+  { href: '/contact', label: t.contact },
   { href: 'https://github.com/Hsiung-Shao', label: 'GitHub', external: true },
 ];
 ---
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>熊少愆 · Hsiung Shao</span>
-    <nav class="foot-links" aria-label="頁尾導覽">
+    <span>{t.name}</span>
+    <nav class="foot-links" aria-label={t.nav}>
       {links.map(link => (
-        <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined}>{link.label}</a>
+        <a href={localePath(link.href, lang)} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined}>{link.label}</a>
       ))}
     </nav>
-    <p class="foot-note">PoE 相關工具都是非官方的粉絲工具，與 Grinding Gear Games 無關。</p>
+    <p class="foot-note">{t.note}</p>
   </div>
 </footer>

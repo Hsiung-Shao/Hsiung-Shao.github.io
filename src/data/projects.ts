@@ -1,4 +1,7 @@
 import rawProjects from './projects.json';
+import englishProjects from './en/projects.json';
+import { mergeList } from '../../scripts/lib/i18n.mjs';
+import type { Lang } from '../i18n';
 
 export interface Project {
   id: string;
@@ -13,8 +16,12 @@ export interface Project {
   highlights: string[];
   articles: string[];
   link?: string;
+  repo?: string;
 }
 
+/** 中文原資料;頁面一律用 projectsFor(lang) */
 export const projects = rawProjects as Project[];
-
 export const featuredProjects = projects.filter(project => project.featured);
+const localized: Record<Lang, Project[]> = { zh: projects, en: mergeList(projects, englishProjects, 'id') };
+
+export const projectsFor = (lang: Lang) => localized[lang];

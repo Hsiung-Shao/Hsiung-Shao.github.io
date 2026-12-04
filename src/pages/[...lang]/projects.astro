@@ -1,0 +1,150 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import FilterScript from '../../components/FilterScript.astro';
+import { projectsFor } from '../../data/projects';
+import { postsFor } from '../../data/posts';
+import { productsFor, imageFor, snapshotFor, youtubeThumb } from '../../data/products';
+import { langPaths, localePath, siteName, ui, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.props.lang as Lang;
+const zh = {
+  title: '全部專案',
+  description: '熊少愆的公開專案：PoE 繁中工具、MultiStream Hub、Kumori Music，還有暫停和已封存的專案。',
+  lede: (count: number) => `${count} 個專案，有在用的、做到一半先停的、已經收起來的都列在這裡。有獨立介紹頁的點進去看得到截圖和下載。`,
+  filterLabel: '依專案狀態篩選',
+  filters: { current: '還在做的', paused: '暫停', archived: '已封存', all: '全部' },
+  songs: (count: number) => `${count} 首`, online: '線上',
+  guide: '看教學', article: '讀文章', open: '打開',
+  featured: '有介紹頁的專案', screen: (name: string) => `${name} 畫面`, thumb: (name: string) => `${name} 最新一首歌的縮圖`,
+  others: '其他專案', othersBody: '沒有獨立介紹頁，還在維護、先停下來和已經收起來的都在這裡。',
+  github: (title: string) => `${title} 的 GitHub`,
+  clients: '客戶專案', clientsSub: '接案做的系統不公開客戶是誰，這裡只寫可以拿去別的專案用的做法。', caseStudy: '技術案例',
+};
+const en: typeof zh = {
+  title: 'All projects',
+  description: "Hsiung Shao's public projects: Path of Exile tools, MultiStream Hub, Kumori Music, plus paused and archived ones.",
+  lede: count => `${count} projects: the ones in use, the ones paused halfway and the ones I have put away. Projects with their own page have screenshots and downloads.`,
+  filterLabel: 'Filter by project status',
+  filters: { current: 'Current', paused: 'Paused', archived: 'Archived', all: 'All' },
+  songs: count => `${count} songs`, online: 'Online',
+  guide: 'Read guide', article: 'Read article', open: 'Open',
+  featured: 'Projects with their own page', screen: name => `${name} screenshot`, thumb: name => `Thumbnail of the latest ${name} song`,
+  others: 'Other projects', othersBody: 'No page of their own: maintained, paused and archived projects.',
+  github: title => `${title} on GitHub`,
+  clients: 'Client work', clientsSub: 'I do not name clients. This only covers practices you could reuse on another project.', caseStudy: 'Case study',
+};
+const t = lang === 'en' ? en : zh;
+const l = (href: string) => localePath(href, lang);
+const projects = projectsFor(lang);
+const products = productsFor(lang);
+const posts = postsFor(lang);
+
+const colors: Record<string, string> = { active: 'var(--accent)', maintained: '#7fc0a8', paused: 'var(--faint)', archived: 'var(--faint)' };
+const groups: Record<string, string> = { active: 'current', maintained: 'current', paused: 'paused', archived: 'archived' };
+const statusOf = (status: string) => ({ label: ui[lang].status[status], color: colors[status], group: groups[status] });
+const publicProjects = projects.filter(project => project.visibility === 'public');
+const caseStudies = posts.filter(post => post.type === 'case-study');
+
+// 有介紹頁的用截圖卡;Kumori 沒有截圖,用最新一首的 YouTube 縮圖
+const featured = products.map(product => {
+  const project = projects.find(candidate => candidate.id === product.projectId)!;
+  const latestSong = product.songs?.[0];
+  return {
+    product,
+    project,
+    status: statusOf(project.status),
+    image: imageFor(product.hero.image),
+    thumb: !product.hero.image && latestSong ? youtubeThumb(latestSong.youtubeId) : null,
+    version: snapshotFor(product.projectId)?.recent[0]?.tag ?? (product.songs ? t.songs(product.songs.length) : project.link ? t.online : ''),
+  };
+});
+const featuredIds = new Set(products.map(product => product.projectId));
+const order = ['active', 'maintained', 'paused', 'archived'];
+const others = publicProjects
+  .filter(project => !featuredIds.has(project.id) && order.includes(project.status))
+  .sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status))
+  .map(project => {
+    const article = project.articles.find(slug => posts.some(post => post.slug === slug));
+    const post = article ? posts.find(candidate => candidate.slug === article) : undefined;
+    return { project, status: statusOf(project.status), href: article ? l(`/blog/${article}`) : project.link, cta: post?.type === 'guide' ? t.guide : article ? t.article : project.link ? t.open : null };
+  });
+const filters = (['current', 'paused', 'archived', 'all'] as const)
+  .map(value => ({ value, label: t.filters[value] }))
+  .filter(filter => filter.value === 'all' || filter.value === 'current' || others.some(item => item.status.group === filter.value));
+---
+
+<Layout lang={lang} title={`${t.title} | ${siteName[lang]}`} description={t.description}>
+  <section class="page-head">
+    <div class="wrap">
+      <h1 class="h1">{t.title}</h1>
+      <p class="lede" style="max-width: 42em">{t.lede(projects.length)}</p>
+      <div class="filters" data-filter-group="#project-list" role="group" aria-label={t.filterLabel} style="margin-top: 32px">
+        {filters.map((filter, index) => <button type="button" class="seg" data-filter={filter.value} aria-pressed={index === filters.length - 1 ? 'true' : 'false'}>{filter.label}</button>)}
+      </div>
+    </div>
+  </section>
+
+  <div id="project-list">
+    <section data-filter-section style="padding-bottom: 72px">
+      <div class="wrap">
+        <h2 class="h2" style="font-size: 28px; margin-bottom: 24px">{t.featured}</h2>
+        <div class="grid g3">
+          {featured.map(item => (
+            <a class="media-card" href={l(`/projects/${item.product.slug}`)} data-filter-item data-tags={item.status.group} style={`--p-accent: ${item.product.accent}`}>
+              {item.image && <Image src={item.image} alt={t.screen(item.product.name)} widths={[480, 960]} sizes="(max-width: 900px) 100vw, 380px" />}
+              {item.thumb && <img src={item.thumb} alt={t.thumb(item.product.name)} width="480" height="360" loading="lazy" />}
+              <div class="media-body">
+                <div style="display: flex; justify-content: space-between; align-items: center"><span class="status-dot" style={`color: ${item.status.color}`}>● {item.status.label}</span><span class="mono note" style="font-size: 12px">{item.version}</span></div>
+                <h3 class="h3" style="font-size: 21px; font-weight: 900">{item.product.name}</h3>
+                <p class="body" style="font-size: 14px; flex-grow: 1">{item.project.description}</p>
+                <span class="more">{ui[lang].seeProduct}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section data-filter-section class="sec alt">
+      <div class="wrap">
+        <h2 class="h2" style="font-size: 28px; margin-bottom: 8px">{t.others}</h2>
+        <p class="body" style="margin-bottom: 24px">{t.othersBody}</p>
+        {others.map(item => (
+          <div class="list-row" data-filter-item data-tags={item.status.group}>
+            <span class="status-dot" style={`color: ${item.status.color}`}>● {item.status.label}</span>
+            <div><div style="font-size: 17px; font-weight: 700">{item.project.title}</div><div style="margin-top: 8px">{item.project.tech.slice(0, 3).map(tech => <span class="chip-sm">{tech}</span>)}</div></div>
+            <span class="body">{item.project.description}</span>
+            <span class="go">
+              {item.cta && item.href && <a href={item.href}>{item.cta} →</a>}
+              {item.project.repo && <a href={item.project.repo} target="_blank" rel="noopener noreferrer" aria-label={t.github(item.project.title)} style="display: block">GitHub ↗</a>}
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  {caseStudies.length > 0 && (
+    <section id="cases" class="sec">
+      <div class="wrap split">
+        <div>
+          <h2 class="h2" style="font-size: 28px">{t.clients}</h2>
+          <p class="sub" style="font-size: 15px">{t.clientsSub}</p>
+        </div>
+        <div>
+          {caseStudies.map(post => (
+            <a href={l(`/blog/${post.slug}`)} style="display: block; padding: 18px 0; border-top: 1px solid var(--line)">
+              <div class="mono note" style="font-size: 12px">{t.caseStudy}</div>
+              <div style="margin-top: 6px; font-size: 17px; font-weight: 700">{post.title.replace(/^(技術案例：|Case study:\s*)/, '').replace(/^[a-z]/, first => first.toUpperCase())}</div>
+              <div class="body" style="margin-top: 6px; font-size: 14px">{post.excerpt}</div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  <FilterScript />
+</Layout>

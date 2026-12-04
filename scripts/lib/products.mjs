@@ -45,6 +45,13 @@ function validateProduct(product, { tools, projects, imageExists }) {
     }
   }
 
+  for (const section of product.sections ?? []) {
+    if (section.flow === undefined) continue;
+    if (!Array.isArray(section.flow) || section.flow.length < 2 || !section.flow.every(node => isText(node?.title))) {
+      errors.push(`${label}: ${section.id} 的 flow 至少要兩個節點,每個節點都要有 title`);
+    }
+  }
+
   for (const song of product.songs ?? []) {
     if (!YOUTUBE_ID.test(song.youtubeId ?? '')) errors.push(`${label}: 歌曲〈${song.title}〉的 youtubeId 格式不對`);
     if (!ISO_DATE.test(song.date ?? '')) errors.push(`${label}: 歌曲〈${song.title}〉的 date 必須是 YYYY-MM-DD`);

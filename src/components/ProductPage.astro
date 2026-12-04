@@ -2,20 +2,51 @@
 import { Image } from 'astro:assets';
 import ReleaseCard from './ReleaseCard.astro';
 import { imageFor, resolveStats, snapshotDate, snapshotFor, youtubeThumb, youtubeUrl, type Product } from '../data/products';
+import { localePath, ui, type Lang } from '../i18n';
 
 interface Props {
+  lang: Lang;
   product: Product;
 }
 
-const { product } = Astro.props;
+const { lang, product } = Astro.props;
+const zh = {
+  statsNote: (date: string) => `下載次數取自 GitHub Releases（${date}），是檔案下載次數，不是使用人數。`,
+  daily: '看每日下載數',
+  thumb: (title: string) => `〈${title}〉的影片縮圖`,
+  firstSong: '第一首',
+  recent: (count: number) => `最近公開的 ${count} 首`,
+  total: (count: number) => `共 ${count} 首，依公開日期排列`,
+  all: (count: number) => `看全部 ${count} 首`,
+  limits: '先講清楚的地方',
+  latest: (tag: string) => `最新版 ${tag}`,
+  latestSub: (count?: number) => `每一版改了什麼都寫在 GitHub Releases。${count ? `目前共 ${count} 個版本。` : ''}`,
+  versions: (count: number) => `共 ${count} 個版本`,
+  allNotes: '看全部更新紀錄',
+};
+const en: typeof zh = {
+  statsNote: date => `Download counts come from GitHub Releases (${date}). They count file downloads, not people.`,
+  daily: 'Daily downloads',
+  thumb: title => `Video thumbnail for "${title}"`,
+  firstSong: 'First song',
+  recent: count => `Latest ${count} songs`,
+  total: count => `${count} songs in total, by release date`,
+  all: count => `Show all ${count}`,
+  limits: 'Limits to know',
+  latest: tag => `Latest release ${tag}`,
+  latestSub: count => `Every release is described on GitHub Releases.${count ? ` ${count} releases so far.` : ''}`,
+  versions: count => `${count} releases`,
+  allNotes: 'All release notes',
+};
+const t = lang === 'en' ? en : zh;
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 const linkAttrs = (href: string) => (isExternal(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 
 const heroImage = imageFor(product.hero.image);
-const stats = resolveStats(product);
+const stats = resolveStats(product, lang);
 const hasDownloads = product.stats.some(stat => stat.source === 'downloads');
 const fetchedOn = snapshotDate(product.projectId);
-const statsNote = hasDownloads && fetchedOn ? `下載次數取自 GitHub Releases（${fetchedOn}），是檔案下載次數，不是使用人數。` : null;
+const statsNote = hasDownloads && fetchedOn ? t.statsNote(fetchedOn) : null;
 const latest = product.release ? snapshotFor(product.projectId)?.recent[0] : undefined;
 const releaseCount = snapshotFor(product.projectId)?.releaseCount;
 
@@ -29,7 +60,7 @@ let featureIndex = 0;
 let blockIndex = 0;
 const sections = product.sections.map(section => {
   const picture = imageFor(section.image);
-  const kind = picture ? 'feature' : section.cards ? 'cards' : section.table ? 'table' : section.faq ? 'faq' : section.steps ? 'steps' : 'bullets';
+  const kind = picture ? 'feature' : section.flow ? 'flow' : section.cards ? 'cards' : section.table ? 'table' : section.faq ? 'faq' : section.steps ? 'steps' : 'bullets';
   return { ...section, picture, kind, flip: picture ? featureIndex++ % 2 === 1 : false, alt: !picture && blockIndex++ % 2 === 0 };
 });
 // 連續的圖文段落放在同一個 section 裡,分隔線才不會重複
@@ -41,6 +72,7 @@ for (const section of sections) {
   else groups.push([section]);
 }
 const recentSongs = (product.songs ?? []).slice(0, 8);
+const firstSong = product.songs?.at(-1);
 const primary = product.ctas.find(cta => cta.primary) ?? product.ctas[0];
 // 只有直接下載 GitHub Releases 的按鈕才標版本號,商店安裝的版本由商店決定
 const withVersion = (cta: { href: string; primary?: boolean }) => (cta.primary && latest && cta.href.includes('/releases') ? ` ${latest.tag}` : '');
@@ -62,10 +94,10 @@ const withVersion = (cta: { href: string; primary?: boolean }) => (cta.primary &
         <Image src={heroImage} alt={product.hero.imageAlt ?? product.name} widths={[720, 1440]} sizes={product.hero.wide ? '(max-width: 1200px) 100vw, 1120px' : '(max-width: 900px) 100vw, 640px'} loading="eager" />
       </figure>
     )}
-    {!heroImage && recentSongs[0] && (
-      <a class="shot song" href={youtubeUrl(product.songs!.at(-1)!.youtubeId)} target="_blank" rel="noopener noreferrer" style="border-radius: 14px">
-        <img src={youtubeThumb(product.songs!.at(-1)!.youtubeId)} alt={`〈${product.songs!.at(-1)!.title}〉的影片縮圖`} width="480" height="360" />
-        <div class="song-meta"><span class="ptag">第一首 · {product.songs!.at(-1)!.date}</span><div class="song-title">{product.songs!.at(-1)!.title}</div></div>
+    {!heroImage && firstSong && (
+      <a class="shot song" href={youtubeUrl(firstSong.youtubeId)} target="_blank" rel="noopener noreferrer" style="border-radius: 14px">
+        <img src={youtubeThumb(firstSong.youtubeId)} alt={t.thumb(firstSong.title)} width="480" height="360" />
+        <div class="song-meta"><span class="ptag">{t.firstSong} · {firstSong.date}</span><div class="song-title">{firstSong.title}</div></div>
       </a>
     )}
   </div>
@@ -75,9 +107,9 @@ const withVersion = (cta: { href: string; primary?: boolean }) => (cta.primary &
   <section class="stat-strip">
     <div class="wrap">
       <div class="grid">
-        {stats.map(stat => <div><div class="stat-num">{stat.value ?? '待更新'}</div><div class="stat-label">{stat.label}</div></div>)}
+        {stats.map(stat => <div><div class="stat-num">{stat.value ?? ui[lang].pending}</div><div class="stat-label">{stat.label}</div></div>)}
       </div>
-      {statsNote && <p class="stat-note">{statsNote}<a class="more" href="/downloads" style="margin-left: 8px">看每日下載數</a></p>}
+      {statsNote && <p class="stat-note">{statsNote}<a class="more" href={localePath('/downloads', lang)} style="margin-left: 8px">{t.daily}</a></p>}
     </div>
   </section>
 )}
@@ -85,18 +117,18 @@ const withVersion = (cta: { href: string; primary?: boolean }) => (cta.primary &
 {recentSongs.length > 0 && (
   <section class="sec alt" id="songs">
     <div class="wrap">
-      <div class="head-row"><h2 class="h2">最近公開的 {recentSongs.length} 首</h2><span class="note">共 {product.songs!.length} 首，依公開日期排列</span></div>
+      <div class="head-row"><h2 class="h2">{t.recent(recentSongs.length)}</h2><span class="note">{t.total(product.songs!.length)}</span></div>
       <div class="grid songs">
         {recentSongs.map(song => (
           <a class="song" href={youtubeUrl(song.youtubeId)} target="_blank" rel="noopener noreferrer">
-            <img src={youtubeThumb(song.youtubeId)} alt={`〈${song.title}〉的影片縮圖`} width="480" height="360" loading="lazy" />
+            <img src={youtubeThumb(song.youtubeId)} alt={t.thumb(song.title)} width="480" height="360" loading="lazy" />
             <div class="song-meta"><span class="ptag">{song.date.slice(5)} · {song.tag}</span><div class="song-title">{song.title}</div></div>
           </a>
         ))}
       </div>
       {product.songs!.length > recentSongs.length && (
         <details style="margin-top: 28px">
-          <summary class="more" style="cursor: pointer; list-style: none">看全部 {product.songs!.length} 首</summary>
+          <summary class="more" style="cursor: pointer; list-style: none">{t.all(product.songs!.length)}</summary>
           <ul class="list" style="margin-top: 16px">
             {product.songs!.slice(recentSongs.length).map(song => <li><span><a href={youtubeUrl(song.youtubeId)} target="_blank" rel="noopener noreferrer" style="font-weight: 700">{song.title}</a><span class="note" style="margin-left: 12px">{song.date} · {song.tag}</span></span></li>)}
           </ul>
@@ -124,18 +156,20 @@ const withVersion = (cta: { href: string; primary?: boolean }) => (cta.primary &
 ) : group.map(section => (
   <section id={section.id} class:list={['sec', { alt: section.alt }]}>
     <div class="wrap">
-      {section.kind === 'bullets' || section.kind === 'steps' ? (
+      {section.kind === 'bullets' || section.kind === 'steps' || section.kind === 'flow' ? (
         <div class="split">
           <div>
             {section.kicker && <p class="kick">{section.kicker}</p>}
             <h2 class="h2">{section.title}</h2>
             {section.body && <p class="sub">{section.body}</p>}
             {section.kind === 'steps' && product.limits.length > 0 && (
-              <div class="limits"><strong>先講清楚的地方</strong><ul>{product.limits.map(limit => <li>{limit}</li>)}</ul></div>
+              <div class="limits"><strong>{t.limits}</strong><ul>{product.limits.map(limit => <li>{limit}</li>)}</ul></div>
             )}
           </div>
           <div>
-            {section.kind === 'steps'
+            {section.kind === 'flow'
+              ? <ol class="flow">{section.flow!.map(node => <li><strong>{node.title}</strong>{node.body && <span>{node.body}</span>}</li>)}</ol>
+              : section.kind === 'steps'
               ? <ol class="list big">{section.steps!.map(step => <li><span>{step}</span></li>)}</ol>
               : <ul class="list">{section.bullets?.map(item => <li><span>{item}</span></li>)}</ul>}
           </div>
@@ -182,7 +216,7 @@ const withVersion = (cta: { href: string; primary?: boolean }) => (cta.primary &
 
 {!product.sections.some(section => section.steps) && product.limits.length > 0 && (
   <section class="sec">
-    <div class="wrap"><div class="limits" style="margin-top: 0"><strong>先講清楚的地方</strong><ul>{product.limits.map(limit => <li>{limit}</li>)}</ul></div></div>
+    <div class="wrap"><div class="limits" style="margin-top: 0"><strong>{t.limits}</strong><ul>{product.limits.map(limit => <li>{limit}</li>)}</ul></div></div>
   </section>
 )}
 
@@ -190,10 +224,10 @@ const withVersion = (cta: { href: string; primary?: boolean }) => (cta.primary &
   <section class="sec alt">
     <div class="wrap split">
       <div>
-        <h2 class="h2">最新版 {latest.tag}</h2>
-        <p class="sub">每一版改了什麼都寫在 GitHub Releases。{releaseCount ? `目前共 ${releaseCount} 個版本。` : ''}</p>
+        <h2 class="h2">{t.latest(latest.tag)}</h2>
+        <p class="sub">{t.latestSub(releaseCount)}</p>
       </div>
-      <ReleaseCard name={product.name} release={latest} footLeft={releaseCount ? `共 ${releaseCount} 個版本` : undefined} footLabel="看全部更新紀錄" footHref={latest.url.replace(/\/tag\/[^/]+$/, '')} />
+      <ReleaseCard lang={lang} name={product.name} release={latest} footLeft={releaseCount ? t.versions(releaseCount) : undefined} footLabel={t.allNotes} footHref={latest.url.replace(/\/tag\/[^/]+$/, '')} />
     </div>
   </section>
 )}

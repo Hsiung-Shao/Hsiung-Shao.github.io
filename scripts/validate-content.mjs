@@ -7,6 +7,7 @@ import {
   scanProjectContent,
 } from './lib/content-policy.mjs';
 import { validateProducts } from './lib/products.mjs';
+import { checkTranslations } from './lib/i18n.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
@@ -210,9 +211,12 @@ for (const id of [...(resume.projects ?? []).map(ref => ref.id), ...(resume.othe
   else if (project.visibility !== 'public') errors.push(`resume.json: 只能列公開專案(${id})`);
 }
 
-const supportPath = resolve(root, 'src/pages/support.astro');
+// 英文版缺譯(介面資料與已發佈文章)不能上線;規則在 lib/i18n.mjs
+errors.push(...checkTranslations(root));
+
+const supportPath = resolve(root, 'src/pages/[...lang]/support.astro');
 if (!existsSync(supportPath)) {
-  errors.push('缺少贊助頁: src/pages/support.astro');
+  errors.push('缺少贊助頁: src/pages/[...lang]/support.astro');
 } else {
   const supportPage = readFileSync(supportPath, 'utf8');
   for (const url of ['https://buymeacoffee.com/hsiung', 'https://www.exitlag.com/refer/10318098']) {

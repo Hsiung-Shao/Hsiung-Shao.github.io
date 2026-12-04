@@ -1,0 +1,64 @@
+{
+  "building-a-local-game-server-control-plane": {
+    "title": "Building a game server panel: what to decide first",
+    "excerpt": "Starting a server is one command. Once it becomes a management panel, the time goes into whether the process is alive, how far an install has got and how to clean up on shutdown."
+  },
+  "designing-an-electron-project-workspace": {
+    "title": "Putting tasks, Git and terminals into one Electron app",
+    "excerpt": "When everything goes into one desktop tool, I define the IPC first and give terminals their own lifecycle so they are not torn down with the UI."
+  },
+  "what-i-learned-building-an-ai-music-pipeline": {
+    "title": "Making complete songs with AI: the model is a small part",
+    "excerpt": "Most of the time in AI music goes into managing versions and assets. I kept engines and songs apart and did not throw experiments away during a long pause, so Kumori Music could pick them up later."
+  },
+  "kumori-music-first-release": {
+    "title": "Kumori Music's first song \"声が灯した炎\" is out",
+    "excerpt": "My original music channel Kumori Music has released its first song. This covers what the song means and the whole process from generation and selection to visuals and video.",
+    "tags": ["Kumori Music", "AI music", "YouTube", "Remotion"]
+  },
+  "closing-the-poe-build-viewer-experiment": {
+    "title": "Putting PoE Build Viewer away",
+    "excerpt": "I wanted to read PoB share codes in the browser. Decompression was quick. Version differences and game data mapping were the hard part, so I stopped and wrote down the problems here."
+  },
+  "type-safe-react-data-platform-case-study": {
+    "title": "Case study: a React data system with many forms and complex permissions",
+    "excerpt": "Practices taken from a client project, with nothing about the client: where types, permissions and state should live so the system does not fight itself as it grows.",
+    "project": "Client case study"
+  },
+  "react-vite-site-migration-case-study": {
+    "title": "Case study: moving a content site to React and Vite",
+    "excerpt": "What is easy to miss when changing frameworks: 404s on deep links, separating public pages from admin permissions, and checking images and SEO again.",
+    "project": "Client case study"
+  },
+  "multistream-hub-guide": {
+    "title": "MultiStream Hub: watch several streams on one screen",
+    "excerpt": "Arrange Twitch and YouTube streams on one canvas without signing up, and save chat, favorites and layouts. This guide goes from adding the first channel to backing up and moving devices.",
+    "tags": ["Twitch", "YouTube", "React", "Streaming tool"]
+  },
+  "pobtools-installation-guide": {
+    "title": "PobTools: Traditional Chinese for POB that survives updates",
+    "excerpt": "PobTools injects Traditional Chinese translations into Path of Building at startup without touching the original files, and POB keeps updating. Installation, updates and the bundled tools.",
+    "tags": ["Path of Building", "Path of Exile", "C++", "Traditional Chinese"]
+  },
+  "poe-market-zh-guide": {
+    "title": "Poe Market zh: search the international trade site in Chinese",
+    "excerpt": "An extension for Chrome and Firefox that lets you search the international PoE1 / PoE2 trade sites in Traditional Chinese, labels mod tiers and adds a bookmark sidebar and poe.ninja translation.",
+    "tags": ["Path of Exile", "Chrome Extension", "Firefox", "Trade site"]
+  },
+  "exile-appraiser-guide": {
+    "title": "ExileAppraiser: price check in game with one hotkey",
+    "excerpt": "An in-game price checker for PoE1 and PoE2 on international and Taiwan servers with Traditional Chinese or English clients. For PoE2 it also labels tiers and reference prices on Well of Souls and runeshaping.",
+    "tags": ["Path of Exile", "Electron", "OCR", "Trade site"]
+  },
+  "awakened-poe-trade-zh-tw-guide": {
+    "title": "Awakened PoE Trade-zh-TW: price checking for the Traditional Chinese client",
+    "excerpt": "The original Awakened PoE Trade cannot read many items copied from the Traditional Chinese client. This build normalizes the format before parsing and fixes chart area and mercenary style searches.",
+    "tags": ["Path of Exile", "Electron", "TypeScript", "In development"]
+  },
+  "minecraft-mod-translation-guide": {
+    "title": "Minecraft Mod Translator: Traditional Chinese resource packs for modpacks",
+    "excerpt": "Scans a modpack's mods, configs and FTB Quests and builds a Traditional Chinese resource pack with Google Translate or a local LM Studio model. From install and model setup to common questions.",
+    "tags": ["Minecraft", "LM Studio", "Local LLM", "Translation tool"],
+    "project": "Minecraft Mod Translator"
+  }
+}

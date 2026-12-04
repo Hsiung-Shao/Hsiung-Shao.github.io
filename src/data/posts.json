@@ -198,5 +198,66 @@
     "excerpt": "掃整合包的模組、設定跟 FTB Quests，用 Google Translate 或 LM Studio 本地模型翻成繁體中文資源包。這篇從安裝、模型設定講到常見問題。",
     "body": "## 專案介紹\n\nMinecraft MOD 翻譯工具會掃描 JAR、語系資料夾、SNBT 與 FTB Quests 內容，使用本地 LLM 或 Google Translate 產生繁中翻譯。它會保護顏色碼、變數與特殊格式，並利用 SQLite 快取跳過已完成的字串。\n\n一般使用者可直接下載 Windows 單檔執行版本，不需要安裝 Python。\n\n## 使用方式\n\n1. 到 [GitHub Releases](https://github.com/Hsiung-Shao/minecraftTranslate/releases/latest) 下載 `MinecraftTranslate.exe`。\n2. 啟動工具並選擇 Minecraft 實例、MOD 來源與輸出位置。\n3. 選擇翻譯服務：沒有獨立顯示卡可用 Google Translate；重視隱私或術語控制可用 LM Studio 本地模型。\n4. 設定來源與目標語言後，可先執行「分析」確認待翻譯數量。\n5. 點擊「開始翻譯」，完成後將產生的 `ModTranslation_zh_tw.zip` 放進遊戲的 `resourcepacks` 資料夾並啟用。\n\n## 使用 LM Studio\n\n在 LM Studio 載入適合顯示記憶體的 instruct 模型，啟動 OpenAI-compatible local server，再於翻譯工具選擇 LM Studio。翻譯任務不需要長篇推理，請關閉模型的 Thinking 模式，否則每條字串都可能額外產生推理內容並大幅拖慢速度。\n\n## 重要注意事項\n\n一般 MOD 語系會輸出為資源包；FTB Quests 的 SNBT 內容可能直接修改原檔，處理前應先備份。翻譯中斷後可以重新啟動，已進入快取的內容會自動略過。",
     "project": "Minecraft MOD 翻譯工具"
+  },
+  {
+    "slug": "multistream-song-playlist",
+    "title": "MultiStream Hub 歌回播放清單：歌回拆成一首一首連續播",
+    "date": "2026-12-04",
+    "tags": [
+      "MultiStream Hub",
+      "VTuber",
+      "YouTube"
+    ],
+    "draft": true,
+    "type": "engineering",
+    "visibility": "public",
+    "excerpt": "台灣 VTuber 歌回裡的歌拆成一首一首，可以連續播放、建自己的歌單、用一條連結分享給朋友，時間軸大家一起修。",
+    "project": "MultiStream Hub",
+    "body": ""
+  },
+  {
+    "slug": "pobtools-features",
+    "title": "PobTools 新介面、軍團珠寶與收益工具",
+    "date": "2026-12-04",
+    "tags": [
+      "PobTools",
+      "Path of Building"
+    ],
+    "draft": true,
+    "type": "engineering",
+    "visibility": "public",
+    "excerpt": "重新排版的新介面、反查軍團與深淵珠寶種子、算王戰期望值跟倉庫收益，POESESSID 的風險寫在裡面。",
+    "project": "PobTools",
+    "body": ""
+  },
+  {
+    "slug": "exile-appraiser-features",
+    "title": "ExileAppraiser 查價以外：物價追蹤跟計時器",
+    "date": "2026-12-04",
+    "tags": [
+      "ExileAppraiser",
+      "Path of Exile"
+    ],
+    "draft": true,
+    "type": "engineering",
+    "visibility": "public",
+    "excerpt": "在懸浮選單釘選常看的價格，另外有 speedrun、一般計時器、倒數三種計時模式。",
+    "project": "ExileAppraiser",
+    "body": ""
+  },
+  {
+    "slug": "poe-market-zh-features",
+    "title": "Poe Market zh：階級選單與大量賣家",
+    "date": "2026-12-04",
+    "tags": [
+      "Poe Market zh",
+      "Path of Exile"
+    ],
+    "draft": true,
+    "type": "engineering",
+    "visibility": "public",
+    "excerpt": "結果列標詞綴階級、篩選列直接挑階級填數值，要一次買很多件時把同賣家排在一起。",
+    "project": "Poe Market zh",
+    "body": ""
   }
 ]

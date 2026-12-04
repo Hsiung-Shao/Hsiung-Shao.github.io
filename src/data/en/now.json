@@ -1,0 +1,29 @@
+{
+  "focus": {
+    "zh": "目前主線是 PoE 工具跟上 3.30 賽季的資料與翻譯，以及 MultiStream Hub 的載入效能與搜尋收錄調整。",
+    "en": "The main work right now is bringing the PoE tools up to 3.30 league data and translations, plus load performance and search indexing on MultiStream Hub."
+  },
+  "projects": {
+    "AI Music / Kumori Music": {
+      "zh": "主力引擎改為 YuE2，依規格書改版封面與 MV 工具，準備每週合輯",
+      "en": "Switched the main engine to YuE2, reworking the cover and MV tools to spec and preparing a weekly compilation"
+    },
+    "Poe Market zh": {
+      "zh": "翻譯資料跟上 3.30，書籤可用官方物品圖示，大量賣家面板加小計與合併密語",
+      "en": "Translation data updated for 3.30, official item icons for bookmarks, subtotals and merged whispers in the bulk seller panel"
+    },
+    "PobTools": {
+      "zh": "新增 AI 串接（MCP），輿圖策略跟上 3.30，軍團珠寶加入深淵珠寶模式",
+      "en": "Added AI integration (MCP), updated atlas strategy for 3.30 and added an abyss jewel mode to the timeless jewel tool"
+    },
+    "MultiStream Hub": {
+      "zh": "降低首屏載入量、個人週表頁不再收錄，新增台灣 VTuber 開台時段報告",
+      "en": "Smaller first load, personal schedule pages no longer indexed, and a new report on when Taiwanese VTubers stream"
+    },
+    "個人網站": {
+      "name": "This website",
+      "zh": "PoE 工具介紹頁補常見問題與截圖，下載數頁改成版本資訊樣式",
+      "en": "Added FAQs and screenshots to the PoE tool pages and restyled the downloads page around release notes"
+    }
+  }
+}

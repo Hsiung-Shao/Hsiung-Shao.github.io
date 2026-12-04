@@ -1,0 +1,16 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ProductPage from '../../../components/ProductPage.astro';
+import { productsFor, type Product } from '../../../data/products';
+import { LANGS, langParam, siteName, type Lang } from '../../../i18n';
+
+export function getStaticPaths() {
+  return LANGS.flatMap(lang => productsFor(lang).map(product => ({ params: { lang: langParam(lang), slug: product.slug }, props: { lang, product } })));
+}
+
+const { lang, product } = Astro.props as { lang: Lang; product: Product };
+---
+
+<Layout lang={lang} title={`${product.name} | ${siteName[lang]}`} description={product.hero.lede} accent={product.accent}>
+  <ProductPage lang={lang} product={product} />
+</Layout>

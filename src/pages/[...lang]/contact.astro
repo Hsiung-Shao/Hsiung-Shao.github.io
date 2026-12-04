@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { productsFor } from '../../data/products';
+import { langPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.props.lang as Lang;
+const zh = {
+  title: '聯絡熊少愆', heading: '聯絡我',
+  lede: '工作機會、合作或想問的事，Email 最好。工具壞掉的話直接到該工具的 GitHub 開 issue，我比較不會漏看。',
+  notes: ['工作機會、合作，或需要說明背景的問題', '原始碼和各工具的 issue', '社群和即時聊天', '近況和簡短的交流'],
+  reportTitle: '回報工具的問題',
+  reportSub: '附上錯誤訊息、怎麼重現、用的是哪個版本，會比只說「不能用」快很多。截圖前記得把帳號名稱之類的私人資料遮掉。',
+  ways: { pobtools: 'GitHub Issues 或 Discord', 'poe-market-zh': 'GitHub Issues', 'exile-appraiser': '程式內的回報按鈕或 GitHub Issues', 'multistream-hub': '網站右下角的回饋按鈕' } as Record<string, string>,
+};
+const en: typeof zh = {
+  title: 'Contact Hsiung Shao', heading: 'Contact me',
+  lede: "Email is best for job offers, collaboration or questions. If a tool is broken, open an issue on that tool's GitHub so I don't miss it.",
+  notes: ['Job offers, collaboration or questions that need background', 'Source code and issues for each tool', 'Community and live chat', 'Updates and short messages'],
+  reportTitle: 'Reporting a problem',
+  reportSub: 'Include the error message, how to reproduce it and the version you use. It is much faster than "it does not work". Hide private details such as account names before taking screenshots.',
+  ways: { pobtools: 'GitHub Issues or Discord', 'poe-market-zh': 'GitHub Issues', 'exile-appraiser': 'In-app report button or GitHub Issues', 'multistream-hub': 'Feedback button at the bottom right of the site' },
+};
+const t = lang === 'en' ? en : zh;
+
+const channels = [
+  { label: 'Email', value: 'jerry29221979@gmail.com', href: 'mailto:jerry29221979@gmail.com' },
+  { label: 'GitHub', value: 'github.com/Hsiung-Shao', href: 'https://github.com/Hsiung-Shao' },
+  { label: 'Discord', value: 'discord.gg/4HRneTBvmb', href: 'https://discord.gg/4HRneTBvmb' },
+  { label: 'X', value: 'x.com/Hsiungshao', href: 'https://x.com/Hsiungshao' },
+].map((channel, index) => ({ ...channel, note: t.notes[index] }));
+// 各工具的問題回報管道,依各 repo README 寫的方式
+const issueLinks: Record<string, string> = {
+  pobtools: 'https://github.com/Hsiung-Shao/PobTools-zh/issues',
+  'poe-market-zh': 'https://github.com/Hsiung-Shao/poe-market-zh/issues',
+  'exile-appraiser': 'https://github.com/Hsiung-Shao/exile-appraiser/issues',
+  'multistream-hub': 'https://multistreaming.org',
+};
+const issues = productsFor(lang).filter(product => issueLinks[product.slug]).map(product => ({ name: product.name, accent: product.accent, where: t.ways[product.slug], href: issueLinks[product.slug] }));
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+---
+
+<Layout lang={lang} title={t.title}>
+  <section class="page-head" style="padding-bottom: 72px">
+    <div class="wrap split">
+      <div>
+        <h1 class="h1">{t.heading}</h1>
+        <p class="lede">{t.lede}</p>
+      </div>
+      <div>
+        {channels.map(channel => (
+          <a class="channel" href={channel.href} target={isExternal(channel.href) ? '_blank' : undefined} rel={isExternal(channel.href) ? 'noopener noreferrer' : undefined}>
+            <span class="mono" style="font-size: 13px; font-weight: 600; color: var(--accent)">{channel.label}</span>
+            <div><div style="font-size: 18px; font-weight: 700">{channel.value}</div><div class="body" style="margin-top: 4px; font-size: 14px">{channel.note}</div></div>
+            <span aria-hidden="true" class="note" style="font-size: 18px">↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap split">
+      <div>
+        <h2 class="h2" style="font-size: 28px">{t.reportTitle}</h2>
+        <p class="sub" style="font-size: 15px">{t.reportSub}</p>
+      </div>
+      <div>
+        {issues.map(issue => (
+          <a href={issue.href} target="_blank" rel="noopener noreferrer" style={`--p-accent: ${issue.accent}; display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px`}>
+            <span style="font-weight: 700">{issue.name}</span><span class="more">{issue.where}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
