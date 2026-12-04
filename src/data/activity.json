@@ -1159,5 +1159,29 @@
     "summary": "新增歌曲後製工具：先把人聲、鼓、貝斯分開再調整，產生三個一樣大聲的版本供試聽，下一首歌起選好版本才進影片初剪；只用 CPU，預設值目前只在〈紅焔ノ誓い〉OP 版驗證過。",
     "tags": ["AI Music", "audio", "workflow"],
     "commits": []
+  },
+  {
+    "date": "2026-12-03",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "新增歌回歌單蒐集腳本：從留言與說明欄挑出歌單，查歌長推定每首結束時間，分成自動通過與拿不準兩類，可中斷續跑；只產本機資料與 SQL，不連正式庫，並補上只唱一段、團名符號等解析修正。",
+    "tags": ["tooling", "data", "VTuber"],
+    "commits": ["a08a391", "dfdd0b6", "ed489ef"]
+  },
+  {
+    "date": "2026-12-03",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "歌回頁新增資料來源提醒：歌曲資料由 AI 蒐集整理，歌名、原唱與起訖時間可能有誤，可按鉛筆圖示的「修正時間軸」直接修改，或開啟回報表單；文案提供五種語言。",
+    "tags": ["feature", "i18n"],
+    "commits": ["df83e5a", "ff6612b"]
+  },
+  {
+    "date": "2026-12-04",
+    "project": "AI Music / Kumori Music",
+    "tier": "personal",
+    "summary": "發布方式改採專輯／合輯制：週一發合輯（10 首兩輪約 60 分），週四、週六各 1 支 Shorts，週日 1 支 MV，先用庫存歌曲、不足再寫新歌；排程草案自 12-07 起，尚未製作新合輯，YouTube 也還沒排程。",
+    "tags": ["AI Music", "YouTube", "workflow"],
+    "commits": []
   }
 ]
