@@ -1191,5 +1191,53 @@
     "summary": "整站改為繁中與英文雙語：中文維持原網址、英文放在 /en/，同一份模板輸出兩種語言；缺英文、漏翻段落或英文內文連回中文版時建置直接失敗。首頁、關於與履歷同步改為全端定位，工具教學補上整合功能與截圖。",
     "tags": ["feature", "i18n", "content"],
     "commits": ["65a7392"]
+  },
+  {
+    "date": "2026-12-06",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "新增 Twitch／Google／Discord 登入，收藏可雲端同步，以上次同步快照做三方合併、本機變動只推差異；帳號可開兩步驟驗證與備援碼，管理 API 改驗管理者登入權杖並要求通過 2FA，移除永久有效的靜態密鑰。",
+    "tags": ["feature", "auth", "security"],
+    "commits": ["c911b19", "caa1d77", "14c3fa6", "f17babd"]
+  },
+  {
+    "date": "2026-12-05",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "新增房間模式畫布：閒置時不顯示介面、舞台／平分切換、聲音跟著焦點；合併 Twitch 聊天室用一條連線收多個頻道，支援 7TV／BTTV／FFZ 貼圖，用 Twitch 登入後可直接發言；布局清單改依螢幕方向預排直式與橫式版型。",
+    "tags": ["feature", "canvas", "chat"],
+    "commits": ["4f09866", "1882564", "5d712fc", "580a529", "dd9ef74"]
+  },
+  {
+    "date": "2026-12-06",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "Supabase 免費方案出口流量逼近上限，改用 Cloudflare D1 當全球共用快取：歌曲目錄快取 2 小時、投稿寫入即失效，個人週表頁依場次狀態快取 15 分到 6 小時，上游失敗時回舊資料；週表 snapshot 最短 30 分鐘才重建。",
+    "tags": ["performance", "infra", "cache"],
+    "commits": ["341af0d"]
+  },
+  {
+    "date": "2026-12-06",
+    "project": "PobTools",
+    "tier": "personal",
+    "summary": "1.8.16：可貼上 3.30 進階複製的黑暗君主，軍團珠寶交易站新增騰訊服，傳奇物品風味文字與天賦引言改用遊戲繁中翻譯；修正下載中斷後重試誤報缺少簽章，字典改平行載入加快啟動，新介面天賦樹也更順。",
+    "tags": ["release", "translation", "performance"],
+    "commits": ["db06141"]
+  },
+  {
+    "date": "2026-12-06",
+    "project": "Poe Market zh",
+    "tier": "personal",
+    "summary": "330.5.4 重做新手導覽與設定頁：導覽第一步直接選語言，各步驟可即時開關功能，沒有資料時改用示範內容、結束後換回；設定頁常用項目攤開、其餘收成摺疊區並新增「關於」，詞綴階級選單改左側裝備類別切換、可用鍵盤選擇。",
+    "tags": ["release", "ux", "onboarding"],
+    "commits": ["aa6343a", "9c7684a", "1ce75f9", "f6659fa", "e0cbe6f"]
+  },
+  {
+    "date": "2026-12-06",
+    "project": "AI Music / Kumori Music",
+    "tier": "personal",
+    "summary": "上架文案改為日文＋繁中兩語，Shorts 也比照辦理，標題工具固定繁中段落標記以便在後台切換語言；製作手冊新增插畫 Lyric MV 分層版型，人物層與背景分開、背景可換成新地點，目前仍是試做、未接正式流程。",
+    "tags": ["AI Music", "YouTube", "workflow"],
+    "commits": []
   }
 ]
