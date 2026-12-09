@@ -1255,5 +1255,21 @@
     "summary": "330.5.6 書籤可複製資料夾，單一或勾選多個，子資料夾與書籤一併複製成新的；資料夾裝備圖示收入 PoE2 基底後精簡為每種基底一張（PoE1 500→42、PoE2 516→43），舊版已設定的圖示改對應到保留的圖；設定新增快捷鍵說明。",
     "tags": ["release", "feature", "bookmarks"],
     "commits": ["44c0324", "3c72f14", "b85c331", "9cb49ce", "158ef53"]
+  },
+  {
+    "date": "2026-12-08",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "每路音量改存播放器的實際音量，面板數字與播放器一致；總音量改為等比例把手，拉低再拉回可完全恢復各路比例，播放器內調整直接寫回該路；舊資料載入時自動換算，聽起來不變，手機版共用同一套算法。",
+    "tags": ["feature", "media", "UX"],
+    "commits": ["6e48e0d", "ca8f4e0"]
+  },
+  {
+    "date": "2026-12-08",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "為降低 Supabase 日誌量，直播 OG 與公告 API 改用 D1 跨機房共用快取，公告在後台增修刪時立即失效，快取時間可用環境變數調整或關閉；robots.txt 擋下會執行 JS 的 Meta AI 與 SEO 爬蟲進入個人週表頁。",
+    "tags": ["performance", "cache", "infra"],
+    "commits": ["86139c5", "14f44a7"]
   }
 ]
