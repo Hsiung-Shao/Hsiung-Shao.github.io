@@ -37,7 +37,7 @@
   },
   "pobtools-installation-guide": {
     "title": "PobTools: Traditional Chinese for POB that survives updates",
-    "excerpt": "PobTools injects Traditional Chinese translations into Path of Building at startup without touching the original files, and POB keeps updating. Installation, updates and the bundled tools.",
+    "excerpt": "(No longer updated as of December 2026; switching to Solved Exile is recommended.) PobTools injects Traditional Chinese translations into Path of Building at startup without touching the original files, and POB keeps updating. Installation, updates and the bundled tools.",
     "tags": ["Path of Building", "Path of Exile", "C++", "Traditional Chinese"]
   },
   "poe-market-zh-guide": {

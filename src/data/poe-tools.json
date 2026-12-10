@@ -5,7 +5,7 @@
       "repo": "Hsiung-Shao/PobTools-zh",
       "slug": "pobtools",
       "primaryUrl": "https://github.com/Hsiung-Shao/PobTools-zh/releases/latest",
-      "primaryLabel": "下載最新版",
+      "primaryLabel": "下載最後一版",
       "assets": {
         "full": "^PobTools-(Translations-)?\\d+(\\.\\d+)*\\.zip$",
         "update": "^PobTools-update-.+\\.zip$",

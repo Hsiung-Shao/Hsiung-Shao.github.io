@@ -1,3 +1,5 @@
+> **PobTools 自 2026-12 起停止更新。** Solved Exile 這幾天看下來更新速度實在是太快了，且應該幾乎全面支援繁體中文，我想不到不用他的理由，建議改用 [Solved Exile](https://solvedexile.com/)。已發佈的版本仍可照這篇安裝使用，但不再跟進新賽季與 POB 更新。
+
 ## PobTools 能幫你做什麼
 
 如果你玩 Path of Exile 又用 Path of Building（POB）算配裝，應該遇過一個問題：中文化工具常常在 POB 一更新之後就壞掉。PobTools 就是為了這件事做的。

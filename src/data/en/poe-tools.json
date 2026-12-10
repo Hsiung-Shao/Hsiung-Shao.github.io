@@ -1,6 +1,6 @@
 {
   "pobtools": {
-    "primaryLabel": "Download latest",
+    "primaryLabel": "Download the last release",
     "stats": [
       { "label": "Full downloads", "note": "Full packages for new installs or manual reinstalls, betas included" },
       { "label": "Program updates", "note": "Update packages fetched by the in-app updater" },

@@ -1,13 +1,13 @@
 {
   "pobtools": {
     "hero": {
-      "kicker": "Traditional Chinese launcher for Path of Building",
-      "title": "POB keeps updating,\nthe translation keeps working.",
-      "lede": "PobTools applies translations to Path of Building from the outside and never changes a single POB file on disk. About 100,000 English–Chinese pairs come from the official game client. Since 1.7.2 there is also a rebuilt interface, and you can switch back to the classic window at any time.",
+      "kicker": "Traditional Chinese launcher for Path of Building · No longer updated",
+      "title": "Traditional Chinese for POB,\nnow at the end of the road.",
+      "lede": "PobTools is no longer updated as of December 2026. Watching Solved Exile over the past few days, it simply updates too fast, and it should support Traditional Chinese almost everywhere, so I can't think of a reason not to use it. I recommend switching to Solved Exile. Released versions can still be downloaded, but they will not follow new leagues or POB updates. PobTools applies translations to Path of Building from the outside and never changes a single POB file on disk. About 100,000 English–Chinese pairs come from the official game client. Since 1.7.2 there is also a rebuilt interface, and you can switch back to the classic window at any time.",
       "chips": ["PoE1 · PoE2", "Windows 10 / 11", "UI: Traditional Chinese · Simplified Chinese · Korean · English", "Requires your own Path of Building Community"],
       "imageAlt": "Items tab in the new PobTools interface, with equipment slots and item list in Traditional Chinese"
     },
-    "ctas": [{ "label": "Download latest" }, { "label": "Installation guide" }],
+    "ctas": [{ "label": "Switch to Solved Exile" }, { "label": "Download the last release" }, { "label": "Installation guide" }],
     "stats": [
       { "label": "English–Chinese pairs taken from the official client" },
       { "label": "full package downloads, betas included" },
@@ -116,9 +116,9 @@
         ]
       }
     ],
-    "limits": ["There is no code signing certificate, so antivirus software may raise false positives.", "This is an unofficial fan tool. Use at your own risk."],
+    "limits": ["No longer updated: it will not follow new leagues, translation data or POB versions.", "There is no code signing certificate, so antivirus software may raise false positives.", "This is an unofficial fan tool. Use at your own risk."],
     "links": [{ "label": "Discord community" }, { "label": "GitHub" }],
-    "closing": "POB in Chinese, ready today",
+    "closing": "Thank you for using it all this time",
     "disclaimer": "Unofficial fan tool, not affiliated with Grinding Gear Games."
   },
   "poe-market-zh": {

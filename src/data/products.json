@@ -6,15 +6,16 @@
     "accent": "#7fc0a8",
     "release": true,
     "hero": {
-      "kicker": "Path of Building 繁中化啟動器",
-      "title": "POB 照常更新，\n中文不會壞。",
-      "lede": "PobTools 從外面把翻譯帶進 Path of Building，磁碟上的 POB 一個檔都不改。約 10 萬組英中對照取自官方遊戲客戶端。1.7.2 起還多了重新做過的新介面，不合用隨時切回經典視窗。",
+      "kicker": "Path of Building 繁中化啟動器 · 已停止更新",
+      "title": "POB 繁中化，\n到這裡告一段落。",
+      "lede": "PobTools 自 2026-12 起停止更新。Solved Exile 這幾天看下來更新速度實在是太快了，且應該幾乎全面支援繁體中文，我想不到不用他的理由，建議改用 Solved Exile。已發佈的版本仍可下載，但不再跟進新賽季與 POB 更新。PobTools 從外面把翻譯帶進 Path of Building，磁碟上的 POB 一個檔都不改。約 10 萬組英中對照取自官方遊戲客戶端。1.7.2 起還多了重新做過的新介面，不合用隨時切回經典視窗。",
       "chips": ["PoE1 · PoE2", "Windows 10 / 11", "介面：繁中 · 简中 · 한국어 · English", "需自備 Path of Building Community"],
       "image": "pobtools/hero-pob-zh.png",
       "imageAlt": "PobTools 新介面的物品分頁，裝備欄與物品清單顯示繁體中文"
     },
     "ctas": [
-      { "label": "下載最新版", "href": "https://github.com/Hsiung-Shao/PobTools-zh/releases/latest", "primary": true },
+      { "label": "改用 Solved Exile", "href": "https://solvedexile.com/", "primary": true },
+      { "label": "下載最後一版", "href": "https://github.com/Hsiung-Shao/PobTools-zh/releases/latest" },
       { "label": "看安裝教學", "href": "/blog/pobtools-installation-guide" }
     ],
     "stats": [
@@ -158,12 +159,12 @@
         ]
       }
     ],
-    "limits": ["沒有程式碼簽章憑證，防毒軟體可能誤判。", "這是非官方的粉絲工具，使用風險自負。"],
+    "limits": ["已停止更新，不會再跟進新賽季、翻譯資料與 POB 版本。", "沒有程式碼簽章憑證，防毒軟體可能誤判。", "這是非官方的粉絲工具，使用風險自負。"],
     "links": [
       { "label": "Discord 社群", "href": "https://discord.gg/6VamPQb8nC" },
       { "label": "GitHub", "href": "https://github.com/Hsiung-Shao/PobTools-zh" }
     ],
-    "closing": "中文的 POB，今天就能用",
+    "closing": "感謝一路以來的使用",
     "disclaimer": "非官方粉絲工具，與 Grinding Gear Games 無關。"
   },
   {

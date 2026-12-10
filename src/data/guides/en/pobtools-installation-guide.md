@@ -1,3 +1,5 @@
+> **PobTools is no longer updated as of December 2026.** Watching Solved Exile over the past few days, it simply updates too fast, and it should support Traditional Chinese almost everywhere, so I can't think of a reason not to use it. I recommend switching to [Solved Exile](https://solvedexile.com/). Released versions can still be installed by following this guide, but they will not follow new leagues or POB updates.
+
 ## What PobTools does for you
 
 If you play Path of Exile and plan builds in Path of Building (POB), you have probably run into this: translation tools often break as soon as POB updates. PobTools is what I made for that.
