@@ -1271,5 +1271,21 @@
     "summary": "為降低 Supabase 日誌量，直播 OG 與公告 API 改用 D1 跨機房共用快取，公告在後台增修刪時立即失效，快取時間可用環境變數調整或關閉；robots.txt 擋下會執行 JS 的 Meta AI 與 SEO 爬蟲進入個人週表頁。",
     "tags": ["performance", "cache", "infra"],
     "commits": ["86139c5", "14f44a7"]
+  },
+  {
+    "date": "2026-12-09",
+    "project": "PobTools",
+    "tier": "personal",
+    "summary": "新增 PR 自動檢查：字典與執行期資料 JSON 驗 UTF-8 無 BOM、可解析、無重複 key 與 meta.json 的載入順序，新介面跑 svelte-check、vitest 與建置，依改動路徑只跑需要的項目；另加 Dependabot，翻譯說明補上本機自檢指令。",
+    "tags": ["CI", "tooling", "translation"],
+    "commits": ["9a5549f"]
+  },
+  {
+    "date": "2026-12-09",
+    "project": "AI Music / Kumori Music",
+    "tier": "personal",
+    "summary": "新做的歌由 hook 自動記錄指令、生成 prompt 快照與檔案修改差異，以雜湊鏈防竄改；後台改用本地 PostgreSQL 開發資料庫，版本操作、曲風分類與製作過程以資料庫為正本，曲庫、製作頁、合輯與 YouTube 數據頁都改讀資料庫。",
+    "tags": ["AI Music", "database", "workflow"],
+    "commits": []
   }
 ]
