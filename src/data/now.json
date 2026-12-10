@@ -13,11 +13,6 @@
       "status": "翻譯資料跟上 3.30，書籤可用官方物品圖示，大量賣家面板加小計與合併密語"
     },
     {
-      "name": "PobTools",
-      "tier": "personal",
-      "status": "新增 AI 串接（MCP），輿圖策略跟上 3.30，軍團珠寶加入深淵珠寶模式"
-    },
-    {
       "name": "MultiStream Hub",
       "tier": "personal",
       "status": "降低首屏載入量、個人週表頁不再收錄，新增台灣 VTuber 開台時段報告"

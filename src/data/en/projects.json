@@ -27,8 +27,8 @@
     ]
   },
   "pobtools": {
-    "description": "A Traditional Chinese launcher for Path of Building, for both PoE1 and PoE2. Your original POB stays untouched and keeps updating.",
-    "longDescription": "A C++ launcher injects translations and fonts into POB at runtime. The Lua patches exist only in memory and are never written back to POB files. Translation data follows the official game client, about 100,000 English–Chinese pairs, and ships on a release line separate from the program, with signatures verified for every update. The launcher also includes a translation editor, an item filter editor, atlas strategy, a timeless jewel calculator and a search string generator.",
+    "description": "A Traditional Chinese launcher for Path of Building, for both PoE1 and PoE2 (no longer updated as of December 2026).",
+    "longDescription": "No longer updated as of December 2026. Watching Solved Exile over the past few days, it simply updates too fast, and it should support Traditional Chinese almost everywhere, so I can't think of a reason not to use it. Released versions can still be downloaded and used, but they will not follow new leagues or POB updates. How it worked: a C++ launcher injects translations and fonts into POB at runtime. The Lua patches exist only in memory and are never written back to POB files. Translation data follows the official game client, about 100,000 English–Chinese pairs, and ships on a release line separate from the program, with signatures verified for every update. The launcher also includes a translation editor, an item filter editor, atlas strategy, a timeless jewel calculator and a search string generator.",
     "highlights": [
       "Non-invasive injection: POB files stay as they are, so POB's own updates do not break the translation",
       "CJK support: Chinese item search, pasting items from the Traditional Chinese client and font switching",

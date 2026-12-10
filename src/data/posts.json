@@ -147,7 +147,7 @@
     "draft": false,
     "type": "guide",
     "visibility": "public",
-    "excerpt": "PobTools 在啟動時把繁中翻譯注入 Path of Building，原本的 POB 檔案完全不動，POB 自己更新也照跑。這篇整理安裝、更新跟附帶的小工具。",
+    "excerpt": "（2026-12 起停止更新，建議改用 Solved Exile）PobTools 在啟動時把繁中翻譯注入 Path of Building，原本的 POB 檔案完全不動，POB 自己更新也照跑。這篇整理安裝、更新跟附帶的小工具。",
     "body": "",
     "project": "PobTools"
   },

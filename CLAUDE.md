@@ -208,6 +208,8 @@ npm run record-history   # 把今天的下載數寫進 src/data/download-history
 
 - 各專案 repo 的實際路徑以 `scripts/projects.config.json` 為準,這份文件不重複列。
 - `Awakened PoE Trade-zh-TW` 已於 2026-10-10 封存(`contentPolicy: disabled`),不再掃描。
+- `PobTools`(config 的 `Pob2`)於 2026-12-10 宣告停止更新,改為 `archived` + `contentPolicy: disabled`,
+  不再進 `now.json`;首頁 featured 與首屏下載按鈕改為 ExileAppraiser。
 - `poeMarketTranslate` 的前台名稱固定寫 `Poe Market zh`。
 - `ai-Music` 若輸出為非 Git repo,先驗證實際位置,
   不可因 config 有一列就聲稱已讀取其 Git 歷史。
