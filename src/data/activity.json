@@ -1287,5 +1287,13 @@
     "summary": "新做的歌由 hook 自動記錄指令、生成 prompt 快照與檔案修改差異，以雜湊鏈防竄改；後台改用本地 PostgreSQL 開發資料庫，版本操作、曲風分類與製作過程以資料庫為正本，曲庫、製作頁、合輯與 YouTube 數據頁都改讀資料庫。",
     "tags": ["AI Music", "database", "workflow"],
     "commits": []
+  },
+  {
+    "date": "2026-12-10",
+    "project": "個人網站",
+    "tier": "personal",
+    "summary": "PobTools 在專案、介紹、下載與安裝教學（中英）標示停止更新並說明理由，狀態改為封存；首頁主推與首屏下載按鈕改指向 ExileAppraiser，並停止同步 PobTools 原始碼的活動紀錄。",
+    "tags": ["content", "maintenance"],
+    "commits": ["9739df6"]
   }
 ]
