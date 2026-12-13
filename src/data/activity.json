@@ -1319,5 +1319,29 @@
     "summary": "新增台灣 VTuber 出道年表與訂閱數變化兩篇資料報告及報告索引頁；歌回頁加上熱門歌曲與收錄排行，週表頁加上近期活躍分布與開台習慣，資料以腳本匯出快照並預渲染輸出。",
     "tags": ["data", "content", "prerender"],
     "commits": ["dc49f8d", "a6025f5", "882e892", "91cee43"]
+  },
+  {
+    "date": "2026-12-12",
+    "project": "Poe Market zh",
+    "tier": "personal",
+    "summary": "支援 PoE2 新官網市集 pathofexile2.com，新舊網址都能用：側邊欄、書籤與遊戲判定對應新站路徑，非交易頁不翻譯也不顯示側邊欄；PoE2 結果列原本仍是英文的物品屬性、裝備類別、價格通貨與賦予技能改為中文。",
+    "tags": ["feature", "compatibility", "Path of Exile"],
+    "commits": ["3f7f0f4", "ed87866", "134a43c"]
+  },
+  {
+    "date": "2026-12-12",
+    "project": "Poe Market zh",
+    "tier": "personal",
+    "summary": "修正切換 PoE1／PoE2 或首次開站時，第一頁下拉選單仍是英文：兩款中文資料合計已達 localStorage 單一網域上限，改為等翻譯資料就緒再回應官網，存不進快取的直接送進頁面；官方 API 逾時則改用快照。",
+    "tags": ["bugfix", "performance", "translation"],
+    "commits": ["a8c4acd", "518ff62"]
+  },
+  {
+    "date": "2026-12-12",
+    "project": "Poe Market zh",
+    "tier": "personal",
+    "summary": "PoE2 字典改用 1.0 遊戲檔重產：771 個傳奇名全部補齊，遞補的譯名逐條以台服同基底比對；含殘缺標記的條目整條不收，珠寶範圍大小改用遊戲檔的官方中文，中英數值順序相反的詞綴也會記錄順序。",
+    "tags": ["translation", "data", "Path of Exile"],
+    "commits": ["37b5aad", "a495222"]
   }
 ]
