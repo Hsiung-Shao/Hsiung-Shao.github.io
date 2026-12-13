@@ -135,7 +135,10 @@ function main() {
     const lastSha = lastrun.projects[project.name];
     const { head, note } = resolveHead(project.path, lastSha);
     if (note) log(`  ${project.name}: ${note}`);
-    const { commits, resetBaseline } = getNewCommits(project.path, lastSha, config.maxCommitsPerRun ?? 40, head);
+    // 游標要記 ref 的頂端(含 merge commit)。只記最新一筆非 merge commit 的話,它可能落在
+    // 被合併的那條分支上,main 那側已處理過的 commit 下次會再被當成新的(2026-12-12 multi-stream)。
+    const tip = gitCmd(project.path, `rev-parse ${head}`);
+    const { commits, resetBaseline } = getNewCommits(project.path, lastSha, config.maxCommitsPerRun ?? 40, tip);
     if (resetBaseline) log(`  ${project.name}: 同步基準失效，有限回溯最新 commit`);
     if (commits.length === 0) { log(`  ${project.name}: 無新 commit`); continue; }
     totalCommits += commits.length;
@@ -182,7 +185,7 @@ function main() {
       lines.push('');
     }
     sections.push(lines.join('\n'));
-    nextLastrun.projects[project.name] = commits[0].sha;
+    nextLastrun.projects[project.name] = tip;
   }
 
   log('───────────── 摘要 ─────────────');
