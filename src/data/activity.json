@@ -1295,5 +1295,29 @@
     "summary": "PobTools 在專案、介紹、下載與安裝教學（中英）標示停止更新並說明理由，狀態改為封存；首頁主推與首屏下載按鈕改指向 ExileAppraiser，並停止同步 PobTools 原始碼的活動紀錄。",
     "tags": ["content", "maintenance"],
     "commits": ["9739df6"]
+  },
+  {
+    "date": "2026-12-09",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "登入被其他裝置踢掉時會顯示對應提示：記下伺服器回報的結束原因並跨分頁共用，與自己登出、登入過期、暫時斷線分開處理；多分頁同時被踢時登出事件只記一次，並以跨分頁操作流程測試驗證。",
+    "tags": ["auth", "bugfix", "testing"],
+    "commits": ["bb5c2d9", "805f109", "e30fd29", "196291a", "a9f86cd"]
+  },
+  {
+    "date": "2026-12-11",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "空畫布改成觀看首頁：精選輪播、收藏中正在直播、推薦與即將開台，可多選一次加入，並調整成一屏放得下；卡片標示 Twitch／YouTube，合併聊天室有多個頻道時改顯示頻道頭像。",
+    "tags": ["feature", "canvas", "UX"],
+    "commits": ["b6804c1", "c6ada45", "51dd805"]
+  },
+  {
+    "date": "2026-12-11",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "新增台灣 VTuber 出道年表與訂閱數變化兩篇資料報告及報告索引頁；歌回頁加上熱門歌曲與收錄排行，週表頁加上近期活躍分布與開台習慣，資料以腳本匯出快照並預渲染輸出。",
+    "tags": ["data", "content", "prerender"],
+    "commits": ["dc49f8d", "a6025f5", "882e892", "91cee43"]
   }
 ]
