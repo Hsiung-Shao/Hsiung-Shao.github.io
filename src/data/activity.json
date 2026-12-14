@@ -1343,5 +1343,28 @@
     "summary": "PoE2 字典改用 1.0 遊戲檔重產：771 個傳奇名全部補齊，遞補的譯名逐條以台服同基底比對；含殘缺標記的條目整條不收，珠寶範圍大小改用遊戲檔的官方中文，中英數值順序相反的詞綴也會記錄順序。",
     "tags": ["translation", "data", "Path of Exile"],
     "commits": ["37b5aad", "a495222"]
+  },
+  {
+    "date": "2026-12-11",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "修正部署新版後，還開著的舊分頁切頁會變成黑畫面：抓不到舊檔名的程式檔時自動重新整理一次，10 秒內再失敗或遇到其他錯誤，改顯示五種語言的錯誤說明與重新整理按鈕。",
+    "tags": ["bugfix", "React", "UX"],
+    "commits": ["072ba83"]
+  },
+  {
+    "date": "2026-12-11",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "升級 React 19 與 Vite 8，重調分包避免圖表套件被拉進首屏，首屏 JS 仍由 192.5 增為 217.2 KB；型別錯誤由 151 個清到 0 並新增檢查指令，順帶修正手機聊天室在跟隨系統主題時顯示淺色。",
+    "tags": ["maintenance", "TypeScript", "build"],
+    "commits": ["5073677", "b89f780"]
+  },
+  {
+    "date": "2026-12-13",
+    "project": "AI Music / Kumori Music",
+    "tier": "personal",
+    "summary": "輔助生成引擎由 ACE-Step 1.5 換成 ACE Music V1 Flash，主力仍是 YuE2；兩個引擎共用同一份歌詞，風格描述與段落標籤改為各寫一份，並新增生成工具與送出前檢查，本機實跑一次生成通過。",
+    "tags": ["AI Music", "workflow", "generation"]
   }
 ]
