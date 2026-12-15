@@ -1366,5 +1366,13 @@
     "tier": "personal",
     "summary": "輔助生成引擎由 ACE-Step 1.5 換成 ACE Music V1 Flash，主力仍是 YuE2；兩個引擎共用同一份歌詞，風格描述與段落標籤改為各寫一份，並新增生成工具與送出前檢查，本機實跑一次生成通過。",
     "tags": ["AI Music", "workflow", "generation"]
+  },
+  {
+    "date": "2026-12-14",
+    "project": "MultiStream Hub",
+    "tier": "personal",
+    "summary": "修正升級 Vite 8 後正式建置的後台一載入就報錯、整頁打不開：圖表分包與後台頁互相引用，改讓只有後台用的圖表庫跟著後台頁打包，並在建置時偵測 chunk 循環引用，有就直接失敗。",
+    "tags": ["bugfix", "build", "Vite"],
+    "commits": ["55a0350"]
   }
 ]
