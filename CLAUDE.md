@@ -240,10 +240,14 @@ repo 連續 60 天沒有活動時 GitHub 會停用排程,bot 推 data 分支算�
 - **型別檢查是硬性 gate**:2026-10-04 刪掉舊版首頁殘留的死碼(HeroSection、AboutSection、
   three/HeroScene、three/SkillSphere、react/FeaturedProjects)後,`astro check` 歸零,
   CI 的 typecheck job 拿掉了 `continue-on-error`。新增任何型別錯誤 PR 就會紅。
-- **首頁的版本卡由 `projects.json` 的 `featured` 決定**。`src/components/Home.astro`
-  取 featured 中第一個有 release 快照的專案,把最新一版拆成修正/新增/調整(`scripts/lib/release-notes.mjs`)。
+- **首頁「作品」的大卡由 `projects.json` 的 `featured` 決定**。`src/components/Home.astro`
+  取 featured 中**依陣列順序**第一個有 release 快照、也有介紹頁的專案(目前只留 ExileAppraiser 與 ai-music 是 featured)。
   要換首頁展示什麼就改資料,不要回頭在 astro 裡寫死專案名——2026-10-02 之前那段
   是寫死的,導致改 `featured` 完全沒有效果。找不到可用的 featured 專案時建置會直接失敗。
+- **2026-12-16 工作室感改版**(設計稿 https://claude.ai/artifact/5bJci4LQ7hj7EivhNYRxdf):首頁改成作品集加「談合作」,
+  合作文案不寫價格(接案條件還沒定)。不在本站的網站(過濾器編輯器 filter.hsiungshao.com、multistreaming.org、
+  Kumori YouTube)集中在 `src/i18n/index.ts` 的 `externalSites`,頁首、頁尾、首頁共用。
+  活動熱度圖是 `ActivityHeatmap.astro`,週數由 `weeklyCounts()` 從 activity.json 算。
 - **全站只有一份樣式** `src/styles/site.css`(2026-11-06 第二階段後):沒有 Tailwind、沒有 global.css。
   檔頭有一段最小重設,取代原本的 Tailwind preflight;新元件的間距請寫在元件上,不要依賴瀏覽器預設。
   篩選按鈕共用 `src/components/FilterScript.astro`(data-filter-group / data-filter / data-filter-item)。

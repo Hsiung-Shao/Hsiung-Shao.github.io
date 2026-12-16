@@ -64,6 +64,16 @@
       "Layered permissions: poe.ninja and pobb.in use optional permissions, so new features never disable the extension for existing users"
     ]
   },
+  "poe-loot-filter": {
+    "title": "PoE loot filter editor",
+    "description": "A website for tuning Path of Exile loot filters in the browser, based on NeverSink, with tiers that follow market prices. In development.",
+    "longDescription": "It uses NeverSink's PoE1 / PoE2 filters (MIT) as the template and writes them back out identical to the original files, character for character. One shared tier list, computed from trade exchange prices, sits under each player's own changes. Rules, base type tiers, colors and strictness can all be adjusted in a Chinese interface, then copied or downloaded as a file. No sign-in is needed and settings stay in the browser. In-game testing and automatic sync with ExileAppraiser are still in progress.",
+    "highlights": [
+      "Exact round trip: the template is parsed and written back identical to NeverSink's file",
+      "Price tiers: volume-weighted prices from the official currency exchange, with guards against outliers",
+      "No sign-in: rules, base types, colors and multiple filters are stored in the browser"
+    ]
+  },
   "exile-appraiser": {
     "description": "An in-game price checker for Path of Exile 1 and 2. Hover an item, press the hotkey and trade results appear next to your cursor.",
     "longDescription": "PoE1 parsing and search come from my Traditional Chinese build of Awakened PoE Trade, and PoE2 from my Traditional Chinese build of Exiled Exchange 2. Both are now maintained in this one tool. An Electron overlay sits on top of the game and switches between PoE1 and PoE2 based on the foreground window. It parses both the international and Taiwan realms with Traditional Chinese or English clients. For PoE2 it also uses OCR on the Well of Souls choices and the runeshaping panel to mark mod tiers and reference prices. The installed version updates in the background with differential downloads.",

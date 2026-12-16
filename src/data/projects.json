@@ -116,7 +116,7 @@
     "category": "tool",
     "status": "maintained",
     "visibility": "public",
-    "featured": true,
+    "featured": false,
     "highlights": [
       "雙站雙代 — 依網址判斷 PoE1 / PoE2 與國際服 / 台服，資料各自獨立",
       "可驗證的譯名 — 依官方 id 對接美服與台服 API，無法印證的條目保留英文",
@@ -148,6 +148,24 @@
       "可回報的錯誤 — 查價失敗時整理成 issue 草稿，由使用者確認後才送出"
     ],
     "articles": ["exile-appraiser-guide"]
+  },
+  {
+    "id": "poe-loot-filter",
+    "title": "PoE 掉落過濾器編輯器",
+    "description": "在瀏覽器裡調整 Path of Exile 掉落過濾器的網站，以 NeverSink 為底，分級跟著物價更新，開發中。",
+    "longDescription": "以 NeverSink 的 PoE1 / PoE2 過濾器（MIT）為範本，解析後再輸出與原檔逐字元相同。全站共用一份依交易所成交價算出的分級表，再套上玩家自己的修改；規則、底材分級、配色與嚴格度都能用中文介面調，完成後複製全文或下載檔案。不用登入，設定存在瀏覽器。遊戲內實測與 ExileAppraiser 自動同步還在進行。",
+    "tech": ["Vue 3", "TypeScript", "Vite", "Cloudflare Workers", "D1"],
+    "category": "frontend",
+    "status": "active",
+    "visibility": "public",
+    "featured": false,
+    "highlights": [
+      "逐字元還原 — 範本解析後再輸出，與 NeverSink 原檔逐字元相同",
+      "物價分級 — 用官方交易所的成交量加權價格分級，離譜值有防呆",
+      "免登入 — 規則、底材、配色與多份過濾器都存在瀏覽器"
+    ],
+    "articles": [],
+    "link": "https://filter.hsiungshao.com/"
   },
   {
     "id": "awakened-poe-trade-zh-tw",

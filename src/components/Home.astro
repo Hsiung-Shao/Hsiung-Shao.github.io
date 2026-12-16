@@ -1,10 +1,12 @@
 ---
-import ReleaseCard from './ReleaseCard.astro';
+import { Image } from 'astro:assets';
+import ActivityHeatmap from './ActivityHeatmap.astro';
 import { projectsFor } from '../data/projects';
 import { postsFor } from '../data/posts';
 import { activity } from '../data/activity';
-import { productsFor, resolveStats, snapshotFor, toolsFor } from '../data/products';
-import { localePath, ui, type Lang } from '../i18n';
+import { resumeFor } from '../data/resume';
+import { imageFor, productsFor, resolveStats, snapshotFor } from '../data/products';
+import { externalSites, localePath, ui, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -13,203 +15,173 @@ interface Props {
 const { lang } = Astro.props;
 const zh = {
   kick: '全端工程師 · 新北市',
-  title: 'Path of Exile 繁中工具，\n還有我因為興趣做的東西',
-  lede: '白天我一個人維護公司 ERP。另外因為興趣做一些自己會用的工具，全部免費、開源，有問題直接到 GitHub 開 issue 就好。',
-  download: '下載 ExileAppraiser', seeProjects: '看全部專案',
-  releaseFoot: '最新一版改了什麼', releaseLink: '看更新紀錄',
-  toolsTitle: '三個 PoE 工具',
-  toolsBody: '都是先做給自己用，後來發現很多人也需要。數字是檔案下載次數，不是使用人數。',
-  daily: '看每日下載數',
-  toolKinds: { pobtools: '桌面程式', 'poe-market-translate': '瀏覽器擴充', 'exile-appraiser': '遊戲內查價' } as Record<string, string>,
-  tool: '工具',
-  otherTitle: '其他專案', read: '讀文章', view: '看專案',
-  activityTitle: '最近在做什麼', activityAll: '看全部活動', activityNote: '',
-  postsTitle: '使用教學與文章', postsAll: '看全部文章',
-  types: { guide: '教學', engineering: '筆記', 'case-study': '技術案例', retrospective: '回顧' } as Record<string, string>,
-  figureDownloads: 'PobTools 完整包下載次數', figureUsers: 'Poe Market zh 每週使用者', figureReleases: 'PobTools 已發佈版本',
+  title: '我寫 PoE 的繁中工具，\n也做直播網站跟 AI 歌。',
+  lede: '都是興趣做的，一個人寫。每天的進度記在活動紀錄，小型工具也接委託。',
+  seeWork: '看作品', collab: '談合作',
+  recentTitle: '最近更新', activityAll: '活動紀錄',
+  workTitle: '作品', allProjects: '全部專案', details: '介紹與下載', latest: '最新版',
+  archived: '已停止更新',
+  kinds: { 'exile-appraiser': '遊戲內查價', 'poe-market-zh': '擴充功能', 'multistream-hub': '網站', 'kumori-music': 'YouTube 頻道', pobtools: '桌面程式' } as Record<string, string>,
+  logTitle: '活動紀錄', logAll: '看全部紀錄',
+  postsTitle: '文章', postsAll: '看全部文章',
+  sitesTitle: '獨立網站', sitesBody: '這幾個不在本站，各有自己的網址。',
+  collabTitle: '合作',
+  collabBody: '流程自動化、聊天機器人、瀏覽器擴充功能這類小型工具可以談。寄信說明你現在怎麼做、想改成怎樣，範圍和費用再一起討論。',
+  mail: '寄信', contact: '其他聯絡方式',
 };
 const en: typeof zh = {
   kick: 'Full-stack engineer · New Taipei City, Taiwan',
-  title: 'Path of Exile tools in Chinese,\nand other things I build for fun',
-  lede: "By day I maintain my company's ERP on my own. On the side I build tools I want to use. All of them are free and open source, so if something breaks, open an issue on GitHub.",
-  download: 'Download ExileAppraiser', seeProjects: 'All projects',
-  releaseFoot: 'What changed in the latest release', releaseLink: 'Release notes',
-  toolsTitle: 'Three PoE tools',
-  toolsBody: 'I built them for myself first, then found that many others needed them. The numbers count file downloads, not people.',
-  daily: 'Daily downloads',
-  toolKinds: { pobtools: 'Desktop app', 'poe-market-translate': 'Browser extension', 'exile-appraiser': 'In-game price check' },
-  tool: 'Tool',
-  otherTitle: 'Other projects', read: 'Read article', view: 'View project',
-  activityTitle: 'What I have been doing', activityAll: 'All activity', activityNote: 'Activity entries are written in Traditional Chinese.',
-  postsTitle: 'Guides and articles', postsAll: 'All articles',
-  types: { guide: 'Guide', engineering: 'Note', 'case-study': 'Case study', retrospective: 'Retrospective' },
-  figureDownloads: 'PobTools full package downloads', figureUsers: 'Poe Market zh weekly users', figureReleases: 'PobTools releases published',
+  title: 'I build Chinese tools for PoE,\na streaming site and AI songs.',
+  lede: 'All of it is a hobby, written by one person. Daily progress goes into the activity log, and I take on small tool projects.',
+  seeWork: 'See my work', collab: 'Work with me',
+  recentTitle: 'Recent updates', activityAll: 'Activity',
+  workTitle: 'Projects', allProjects: 'All projects', details: 'Details and download', latest: 'Latest',
+  archived: 'No longer updated',
+  kinds: { 'exile-appraiser': 'In-game price check', 'poe-market-zh': 'Browser extension', 'multistream-hub': 'Website', 'kumori-music': 'YouTube channel', pobtools: 'Desktop app' },
+  logTitle: 'Activity', logAll: 'All activity',
+  postsTitle: 'Articles', postsAll: 'All articles',
+  sitesTitle: 'Standalone sites', sitesBody: 'These live outside this site, each at its own address.',
+  collabTitle: 'Work with me',
+  collabBody: 'I can take on small tools such as workflow automation, chat bots and browser extensions. Email me how you do it today and what you want it to become, and we will work out scope and cost together.',
+  mail: 'Email me', contact: 'Other ways to reach me',
 };
 const t = lang === 'en' ? en : zh;
 const l = (href: string) => localePath(href, lang);
 const projects = projectsFor(lang);
 const products = productsFor(lang);
 const posts = postsFor(lang);
-const poeTools = toolsFor(lang);
 
-// 首屏版本卡取 featured 專案中第一個有 release 快照的。改首頁展示什麼就改 projects.json 的 featured,
+// 主打卡取 featured 專案中第一個有 release 快照的。改首頁展示什麼就改 projects.json 的 featured,
 // 不要在這裡寫死專案名(2026-10-02 前寫死過,改 featured 完全沒效果)。
 const heroProject = projects.find(project => project.featured && snapshotFor(project.id)?.recent[0]);
 if (!heroProject) throw new Error('Home:沒有任何 featured 專案有 release 快照,請確認 projects.json 的 featured 與 releases.json');
 const heroRelease = snapshotFor(heroProject.id)!.recent[0];
 const heroProduct = products.find(product => product.projectId === heroProject.id);
+if (!heroProduct) throw new Error(`Home:featured 專案 ${heroProject.id} 沒有介紹頁(products.json)`);
+const heroImage = imageFor(heroProduct.hero.image);
 
-// 三個 PoE 工具:poe-tools.json 有的專案,數字取各產品頁的第一個統計
-const tools = poeTools.map(tool => {
-  const product = products.find(candidate => candidate.projectId === tool.projectId)!;
-  const project = projects.find(candidate => candidate.id === tool.projectId)!;
-  // 卡片上放下載數或使用者數,不放 static 的介紹數字
-  const counted = product.stats.findIndex(stat => stat.source === 'downloads' || stat.source === 'manual');
-  const first = resolveStats(product, lang)[Math.max(counted, 0)];
-  return {
-    href: l(`/projects/${product.slug}`),
-    accent: product.accent,
-    kind: t.toolKinds[tool.projectId] ?? t.tool,
-    version: snapshotFor(tool.projectId)?.recent[0]?.tag ?? '',
-    name: product.name,
-    description: project.description,
-    num: first?.value ?? ui[lang].pending,
-    numLabel: first?.label ?? '',
-  };
-});
-
-// 其他專案:公開、非封存、不在上面三個工具裡的
-const toolIds = new Set(poeTools.map(tool => tool.projectId));
-const statusColor: Record<string, string> = { active: 'var(--accent)', maintained: '#7fc0a8', paused: 'var(--faint)' };
-const order = ['active', 'maintained', 'paused'];
-const others = projects
-  .filter(project => project.visibility === 'public' && !toolIds.has(project.id) && order.includes(project.status))
-  .sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status))
-  .map(project => {
-    const product = products.find(candidate => candidate.projectId === project.id);
-    const article = project.articles.find(slug => posts.some(post => post.slug === slug));
-    const href = l(product ? `/projects/${product.slug}` : article ? `/blog/${article}` : '/projects');
+// 其他有介紹頁的作品,封存的排最後並改成虛線框
+const statusOf = (projectId: string) => projects.find(project => project.id === projectId)?.status ?? 'maintained';
+const cards = products
+  .filter(product => product.slug !== heroProduct.slug)
+  .sort((a, b) => Number(statusOf(a.projectId) === 'archived') - Number(statusOf(b.projectId) === 'archived'))
+  .map(product => {
+    const project = projects.find(candidate => candidate.id === product.projectId);
+    const index = product.stats.findIndex(stat => stat.source === 'downloads' || stat.source === 'manual');
+    const stat = index >= 0 ? resolveStats(product, lang)[index] : undefined;
+    const archived = statusOf(product.projectId) === 'archived';
     return {
-      name: product?.name ?? project.title,
-      description: project.description,
-      status: { label: ui[lang].status[project.status], color: statusColor[project.status] },
-      href,
-      cta: product ? ui[lang].seeProduct : article ? t.read : t.view,
+      href: l(`/projects/${product.slug}`),
+      name: product.name,
+      accent: product.accent,
+      kind: archived ? t.archived : t.kinds[product.slug] ?? ui[lang].productNotes[product.slug] ?? '',
+      description: project?.description ?? product.hero.lede,
+      stat: stat?.value ? stat : undefined,
+      archived,
     };
   });
 
-const recentActivity = [...activity].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
-const recentPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
-
-// 首屏三個數字依 source/key 從產品資料找,不靠 stats 的排列順序;找不到就顯示「待更新」
-// 人工數字(Chrome 每週使用者)要帶 asOf 日期,所以用資料裡解析好的標籤補在後面
-function figure(slug: string, match: (stat: { source: string; key?: string }) => boolean, label: string, dated = false) {
-  const product = products.find(candidate => candidate.slug === slug);
-  if (!product) return { num: null, label };
-  const index = product.stats.findIndex(match);
-  const stat = index >= 0 ? resolveStats(product, lang)[index] : undefined;
-  return { num: stat?.value ?? null, label: dated && stat ? `${product.name} ${stat.label}` : label };
-}
-const figures = [
-  figure('pobtools', stat => stat.source === 'downloads' && stat.key === 'full', t.figureDownloads),
-  figure('poe-market-zh', stat => stat.source === 'manual' && stat.key === 'users', t.figureUsers, true),
-  figure('pobtools', stat => stat.source === 'releases', t.figureReleases),
-];
+// 活動紀錄的專案名有時寫成「AI Music / Kumori Music」,用包含關係對回產品色
+const accentOf = (name: string) => products.find(product => name.includes(product.name))?.accent ?? 'var(--accent)';
+const sortedActivity = [...activity].sort((a, b) => b.date.localeCompare(a.date));
+const recent = sortedActivity.slice(0, 5).map(entry => ({ ...entry, accent: accentOf(entry.project) }));
+const recentPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+const mailHref = resumeFor(lang).resume.contact.find(item => item.href.startsWith('mailto:'))?.href ?? l('/contact');
 ---
 
 <section class="hero">
-  <div class="wrap hero-grid home-hero">
+  <div class="wrap home-hero">
     <div>
       <p class="kick">{t.kick}</p>
-      <h1 class="h1" style="font-size: 48px; line-height: 1.22">{t.title}</h1>
+      <h1 class="h1 home-title">{t.title}</h1>
       <p class="lede">{t.lede}</p>
       <div class="btns">
-        <a class="btn btn-main" href={l('/projects/exile-appraiser')}>{t.download}</a>
-        <a class="btn btn-sub" href="#projects">{t.seeProjects}</a>
-      </div>
-      <div class="figures">
-        {figures.map(figure => <div><div class="figure-num">{figure.num ?? ui[lang].pending}</div><div class="figure-label">{figure.label}</div></div>)}
+        <a class="btn btn-main" href="#work">{t.seeWork}</a>
+        <a class="btn btn-sub" href="#collab">{t.collab}</a>
       </div>
     </div>
-    <ReleaseCard
-      lang={lang}
-      name={heroProduct?.name ?? heroProject.title}
-      release={heroRelease}
-      limit={2}
-      footLeft={t.releaseFoot}
-      footHref={heroProduct ? l(`/projects/${heroProduct.slug}`) : heroRelease.url}
-      footLabel={t.releaseLink}
-    />
+    <div class="recent box">
+      <div class="recent-head"><strong>{t.recentTitle}</strong><a class="more" href={l('/activity')}>{t.activityAll}</a></div>
+      <ul>
+        {recent.map(entry => (
+          <li>
+            <time datetime={entry.date}>{entry.date.slice(5)}</time>
+            <div lang="zh-Hant"><span class="recent-proj" style={`color: ${entry.accent}`}>{entry.project}</span><p>{entry.summary}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 </section>
 
-<section id="tools" class="sec alt">
+<section id="work" class="sec alt">
   <div class="wrap">
-    <h2 class="h2">{t.toolsTitle}</h2>
-    <div class="head-row" style="margin-top: 12px; margin-bottom: 48px">
-      <p class="body" style="font-size: 17px">{t.toolsBody}</p>
-      <a class="more" href={l('/downloads')}>{t.daily}</a>
-    </div>
-    <div class="grid g3">
-      {tools.map(tool => (
-        <a class="card tool-card" href={tool.href} style={`--p-accent: ${tool.accent}`}>
-          <div style="display: flex; justify-content: space-between; align-items: center">
-            <span class="chip mono" style="color: var(--p-accent)">{tool.kind}</span>
-            <span class="mono note">{tool.version}</span>
-          </div>
-          <h3 class="h3">{tool.name}</h3>
-          <p class="body">{tool.description}</p>
-          <div class="tool-foot">
-            <div><div class="mono" style="font-size: 22px; font-weight: 600">{tool.num}</div><div class="note" style="font-size: 12px">{tool.numLabel}</div></div>
-            <span class="more">{ui[lang].seeProduct}</span>
-          </div>
+    <div class="head-row"><h2 class="h2">{t.workTitle}</h2><a class="more" href={l('/projects')}>{t.allProjects}</a></div>
+    <a class="card feature-card" href={l(`/projects/${heroProduct.slug}`)} style={`--p-accent: ${heroProduct.accent}`}>
+      <div class="feature-text">
+        <span class="ptag dot">{heroProduct.hero.kicker}</span>
+        <h3 class="feature-name">{heroProduct.name}</h3>
+        <p class="body">{heroProject.description}</p>
+        <span class="mono note">{t.latest} {heroRelease.tag}</span>
+        <span class="more">{t.details}</span>
+      </div>
+      {heroImage && <figure class="shot"><Image src={heroImage} alt={heroProduct.hero.imageAlt ?? heroProduct.name} widths={[640, 1280]} sizes="(max-width: 900px) 100vw, 620px" /></figure>}
+    </a>
+    <div class="grid g4 work-grid">
+      {cards.map(card => (
+        <a class:list={['card', 'work-card', { archived: card.archived }]} href={card.href} style={`--p-accent: ${card.accent}`}>
+          <span class:list={['ptag', { dot: !card.archived }]}>{card.kind}</span>
+          <strong class="work-name">{card.name}</strong>
+          <span class="body">{card.description}</span>
+          {card.stat && <span class="work-stat"><strong class="mono">{card.stat.value}</strong> {card.stat.label}</span>}
         </a>
       ))}
     </div>
   </div>
 </section>
 
-<section id="projects" class="sec">
-  <div class="wrap">
-    <div class="head-row"><h2 class="h2">{t.otherTitle}</h2><a class="more" href={l('/projects')}>{t.seeProjects}</a></div>
-    <ul class="rows">
-      {others.map(project => (
-        <li>
-          <span class="status" style={`color: ${project.status.color}`}>● {project.status.label}</span>
-          <span class="name">{project.name}</span>
-          <span class="body">{project.description}</span>
-          <a class="go more" href={project.href} style="color: var(--ink)">{project.cta}</a>
-        </li>
-      ))}
-    </ul>
+<section class="sec">
+  <div class="wrap home-split">
+    <div>
+      <div class="head-row"><h2 class="h2">{t.logTitle}</h2><a class="more" href={l('/activity')}>{t.logAll}</a></div>
+      <ActivityHeatmap lang={lang} entries={activity} showPeak />
+    </div>
+    <div>
+      <div class="head-row"><h2 class="h2">{t.postsTitle}</h2><a class="more" href={l('/blog')}>{t.postsAll}</a></div>
+      <ul class="post-list">
+        {recentPosts.map(post => (
+          <li><a href={l(`/blog/${post.slug}`)}><time class="mono note" datetime={post.date}>{post.date.slice(5)}</time><span>{post.title}</span></a></li>
+        ))}
+      </ul>
+    </div>
   </div>
 </section>
 
 <section class="sec sunk">
   <div class="wrap">
-    <div class="head-row">
-      <h2 class="h2">{t.activityTitle}</h2>
-      <a class="more" href={l('/activity')}>{t.activityAll}</a>
-    </div>
-    {t.activityNote && <p class="note" style="margin-bottom: 20px">{t.activityNote}</p>}
-    <ul class="log">
-      {recentActivity.map(entry => (
-        <li><time datetime={entry.date}>{entry.date.slice(5)}</time><div lang="zh-Hant"><div class="project">{entry.project}</div><p>{entry.summary}</p></div></li>
+    <h2 class="h2">{t.sitesTitle}</h2>
+    <p class="sub">{t.sitesBody}</p>
+    <div class="grid g3" style="margin-top: 32px">
+      {externalSites[lang].map(site => (
+        <a class="card ext-card" href={site.href} target="_blank" rel="noopener noreferrer">
+          <strong>{site.name}</strong>
+          <span class="mono">{site.host}</span>
+          <span class="body">{site.note}</span>
+        </a>
       ))}
-    </ul>
+    </div>
   </div>
 </section>
 
-<section class="sec">
-  <div class="wrap">
-    <div class="head-row"><h2 class="h2">{t.postsTitle}</h2><a class="more" href={l('/blog')}>{t.postsAll}</a></div>
-    <div class="grid g3">
-      {recentPosts.map(post => (
-        <a class="card" href={l(`/blog/${post.slug}`)}>
-          <span class="ptag" style="font-weight: 600">{t.types[post.type ?? 'engineering']}{post.project ? ` · ${post.project}` : ''}</span>
-          <h3 class="h3" style="margin-top: 14px; font-size: 19px; line-height: 1.55">{post.title}</h3>
-        </a>
-      ))}
+<section id="collab" class="sec">
+  <div class="wrap collab">
+    <div>
+      <h2 class="h2">{t.collabTitle}</h2>
+      <p class="sub">{t.collabBody}</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn-main" href={mailHref}>{t.mail}</a>
+      <a class="btn btn-sub" href={l('/contact')}>{t.contact}</a>
     </div>
   </div>
 </section>

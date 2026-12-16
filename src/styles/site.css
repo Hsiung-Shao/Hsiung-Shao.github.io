@@ -119,15 +119,21 @@ a.card:hover { transform: translateY(-2px); border-color: #5a554b; color: inheri
 .nav-mobile a { padding: 14px 4px; font-size: 20px; font-weight: 700; border-bottom: 1px solid var(--line); }
 
 /* 頁尾 */
-.site-footer { border-top: 1px solid var(--line); padding-block: 40px; font-size: 14px; color: var(--quiet); }
-.site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; }
-.foot-links { display: flex; flex-wrap: wrap; gap: 20px; }
-.foot-note { width: 100%; margin: 0; font-size: 13px; color: var(--faint); }
+.site-footer { border-top: 1px solid var(--line); background: var(--sunk); padding-block: 56px 36px; font-size: 14px; color: var(--quiet); }
+.foot-cols { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 32px 48px; }
+.foot-col { display: flex; flex-direction: column; gap: 10px; }
+.foot-col h2 { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.foot-col a { color: var(--muted); }
+.foot-col small { display: block; font-family: var(--mono-font); font-size: 12px; color: var(--faint); }
+.foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 32px; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); }
+.foot-note { margin: 0; font-size: 13px; color: var(--faint); }
+/* 外部站連結:和站內連結隔一條線,帶箭頭 */
+.site .nav-ext { display: inline-flex; align-items: center; gap: 5px; padding-left: 24px; border-left: 1px solid var(--line-strong); color: var(--muted); white-space: nowrap; }
 
 /* 首屏 */
 .hero { padding-block: 88px 96px; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
-.home-hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.home-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 .figures { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 44px; }
 .figure-num { font-family: var(--mono-font); font-size: 30px; font-weight: 600; }
 .figure-label { margin-top: 4px; font-size: 13px; color: var(--quiet); }
@@ -211,20 +217,54 @@ summary.release-head::-webkit-details-marker { display: none; }
 .closing .btns { margin-top: 0; }
 
 /* 首頁 */
-.rows { margin: 0; padding: 0; list-style: none; }
-.rows li { display: grid; grid-template-columns: 110px 200px minmax(0, 1fr) 120px; gap: 20px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--line); }
-.rows .status { font-family: var(--mono-font); font-size: 12px; font-weight: 600; }
-.rows .name { font-size: 18px; font-weight: 700; }
-.rows .go { text-align: right; }
-.log { margin: 0; padding: 0; list-style: none; }
-.log li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 24px; padding: 20px 0; border-top: 1px solid var(--line); }
-.log time { font-family: var(--mono-font); font-size: 13px; color: var(--quiet); }
-.log .project { margin-bottom: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
-.log p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--body); }
-.tool-card { display: flex; flex-direction: column; min-height: 330px; }
-.tool-card .h3 { margin: 24px 0 10px; font-size: 24px; font-weight: 900; }
-.tool-card .body { flex-grow: 1; }
-.tool-foot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.home-title { font-size: 50px; line-height: 1.25; }
+.recent { padding: 22px 24px; }
+.recent-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.recent ul { list-style: none; }
+.recent li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.recent li:last-child { border-bottom: 0; padding-bottom: 0; }
+.recent time { font-family: var(--mono-font); font-size: 13px; color: var(--quiet); }
+.recent-proj { font-size: 13px; font-weight: 700; }
+/* 摘要原文 40-80 字,側欄只留兩行 */
+.recent p { margin-top: 2px; font-size: 14px; line-height: 1.65; color: var(--body); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ptag.dot::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 2px; background: currentColor; vertical-align: 1px; }
+.feature-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px; align-items: center; padding: 36px; }
+.feature-text { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.feature-name { margin: 0; font-size: 34px; font-weight: 900; }
+.work-grid { margin-top: 20px; }
+.work-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; }
+.work-card .body { flex-grow: 1; font-size: 14px; }
+.work-name { font-size: 18px; }
+.work-card.archived { border-style: dashed; background: transparent; }
+.work-card.archived .ptag { color: var(--quiet); }
+.work-stat { padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--quiet); }
+.work-stat strong { font-size: 18px; color: var(--ink); }
+.home-split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+.post-list { list-style: none; }
+.post-list a { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); font-size: 16px; font-weight: 700; line-height: 1.55; }
+.ext-card { display: flex; flex-direction: column; gap: 6px; }
+.ext-card strong { font-size: 18px; }
+.ext-card .mono { font-size: 13px; color: var(--accent); }
+.ext-card .body { margin-top: 6px; font-size: 14px; }
+.collab { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px 48px; }
+.collab > div:first-child { flex: 1 1 520px; }
+.collab .btns { margin-top: 0; }
+
+/* 活動熱度圖:色階 0、1-2、3-6、7-12、13 以上 */
+.heat { margin: 0; }
+.act-head { display: grid; grid-template-columns: auto minmax(0, 520px); justify-content: space-between; align-items: end; gap: 32px 56px; }
+.act-head .heat .body { font-size: 13px; color: var(--quiet); }
+.heat-grid { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 4px; margin-top: 18px; }
+.heat-grid span, .heat-legend span { aspect-ratio: 1 / 1; border-radius: 3px; }
+.heat-legend { display: flex; align-items: center; gap: 4px; margin-top: 12px; }
+.heat-legend span { width: 12px; }
+.heat-legend span:first-child { margin-left: 4px; }
+.heat-legend span:last-child { margin-right: 4px; }
+.heat-l0 { background: var(--line); }
+.heat-l1 { background: #4a2e1f; }
+.heat-l2 { background: #7a4325; }
+.heat-l3 { background: #b85e32; }
+.heat-l4 { background: var(--accent); }
 
 /* 下載數 */
 .series { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 26px; }
@@ -386,16 +426,23 @@ html[lang="en"] .prose { overflow-wrap: break-word; }
   .hero { padding-block: 56px 64px; }
   .h1 { font-size: 38px; }
   .h2 { font-size: 28px; }
-  .hero-grid, .feat, .split, .g2, .g3 { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .hero-grid, .home-hero, .feat, .split, .g2, .g3 { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .g4, .songs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .feat { padding-block: 48px; }
   .feat.flip .feat-text { order: 0; }
-  .rows li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .rows .go { text-align: left; }
-  .log li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .nav-links, .nav-cta { display: none; }
+  .home-title { font-size: clamp(26px, 7.4vw, 36px); }
+  .feature-card, .home-split, .act-head { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .feature-card { padding: 24px; }
+  .feature-name { font-size: 28px; }
+  .foot-cols { grid-template-columns: 1fr 1fr; }
+  .foot-ext { grid-column: 1 / -1; }
   .nav-toggle { display: block; }
   .btns .btn { flex: 1 1 100%; justify-content: center; }
+}
+/* 中等寬度放不下外部連結,手機選單裡還有 */
+@media (max-width: 1100px) {
+  .site .nav-ext { display: none; }
 }
 @media (max-width: 480px) {
   .g4, .songs { grid-template-columns: minmax(0, 1fr); }

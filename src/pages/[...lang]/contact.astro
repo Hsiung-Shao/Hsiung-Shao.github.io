@@ -10,6 +10,9 @@ const zh = {
   title: '聯絡熊少愆', heading: '聯絡我',
   lede: '工作機會、合作或想問的事，Email 最好。工具壞掉的話直接到該工具的 GitHub 開 issue，我比較不會漏看。',
   notes: ['工作機會、合作，或需要說明背景的問題', '原始碼和各工具的 issue', '社群和即時聊天', '近況和簡短的交流'],
+  collabTitle: '談合作',
+  collabBody: '小型工具、資料整理、內部系統或網站都可以聊。範圍、時程和驗收方式會先一起談清楚再開始。寄信時寫一下想做什麼、現在怎麼做、希望什麼時候用到。',
+  collabCta: '寄信談合作',
   reportTitle: '回報工具的問題',
   reportSub: '附上錯誤訊息、怎麼重現、用的是哪個版本，會比只說「不能用」快很多。截圖前記得把帳號名稱之類的私人資料遮掉。',
   ways: { pobtools: 'GitHub Issues 或 Discord', 'poe-market-zh': 'GitHub Issues', 'exile-appraiser': '程式內的回報按鈕或 GitHub Issues', 'multistream-hub': '網站右下角的回饋按鈕' } as Record<string, string>,
@@ -18,6 +21,9 @@ const en: typeof zh = {
   title: 'Contact Hsiung Shao', heading: 'Contact me',
   lede: "Email is best for job offers, collaboration or questions. If a tool is broken, open an issue on that tool's GitHub so I don't miss it.",
   notes: ['Job offers, collaboration or questions that need background', 'Source code and issues for each tool', 'Community and live chat', 'Updates and short messages'],
+  collabTitle: 'Work with me',
+  collabBody: 'Small tools, data cleanup, internal systems or websites are all open for discussion. We agree on scope, schedule and how the work is accepted before starting. In your email, say what you want to build, how you do it today and when you need it.',
+  collabCta: 'Email me about a project',
   reportTitle: 'Reporting a problem',
   reportSub: 'Include the error message, how to reproduce it and the version you use. It is much faster than "it does not work". Hide private details such as account names before taking screenshots.',
   ways: { pobtools: 'GitHub Issues or Discord', 'poe-market-zh': 'GitHub Issues', 'exile-appraiser': 'In-app report button or GitHub Issues', 'multistream-hub': 'Feedback button at the bottom right of the site' },
@@ -60,7 +66,17 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
     </div>
   </section>
 
-  <section class="sec alt">
+  <section id="collab" class="sec alt">
+    <div class="wrap collab">
+      <div>
+        <h2 class="h2" style="font-size: 28px">{t.collabTitle}</h2>
+        <p class="sub" style="font-size: 15px">{t.collabBody}</p>
+      </div>
+      <div class="btns"><a class="btn btn-main" href={channels[0].href}>{t.collabCta}</a></div>
+    </div>
+  </section>
+
+  <section class="sec">
     <div class="wrap split">
       <div>
         <h2 class="h2" style="font-size: 28px">{t.reportTitle}</h2>

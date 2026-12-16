@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import FilterScript from '../../components/FilterScript.astro';
+import ActivityHeatmap from '../../components/ActivityHeatmap.astro';
 import { activity } from '../../data/activity';
 import { productsFor } from '../../data/products';
 import { langPaths, siteName, type Lang } from '../../i18n';
@@ -62,10 +63,13 @@ const thisMonth = latest ? grouped.get(latest.slice(0, 7))?.length ?? 0 : 0;
     <div class="wrap">
       <h1 class="h1">{t.title}</h1>
       <p class="lede" style="max-width: 44em">{t.lede}</p>
-      <div class="figures">
-        <div><div class="figure-num">{sorted.length}</div><div class="figure-label">{t.since(firstMonth)}</div></div>
-        {latest && <div><div class="figure-num">{thisMonth}</div><div class="figure-label">{t.inMonth(Number(latest.slice(5, 7)))}</div></div>}
-        {latest && <div><div class="figure-num">{latest.slice(5)}</div><div class="figure-label">{t.latest}</div></div>}
+      <div class="act-head">
+        <div class="figures">
+          <div><div class="figure-num">{sorted.length}</div><div class="figure-label">{t.since(firstMonth)}</div></div>
+          {latest && <div><div class="figure-num">{thisMonth}</div><div class="figure-label">{t.inMonth(Number(latest.slice(5, 7)))}</div></div>}
+          {latest && <div><div class="figure-num">{latest.slice(5)}</div><div class="figure-label">{t.latest}</div></div>}
+        </div>
+        {sorted.length > 0 && <ActivityHeatmap lang={lang} entries={activity} />}
       </div>
     </div>
   </section>

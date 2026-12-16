@@ -1,7 +1,7 @@
 ---
 import { productsFor } from '../data/products';
 import { projectsFor } from '../data/projects';
-import { localePath, siteName, ui, type Lang } from '../i18n';
+import { FILTER_URL, localePath, siteName, ui, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -15,7 +15,7 @@ const zh = {
   seeAll: (count: number) => `看全部 ${count} 個專案 →`,
   downloads: '下載數', blog: '文章', about: '關於我', support: '贊助',
   allProjects: '全部專案', activity: '活動紀錄', now: '現在在做什麼', resume: '履歷', contact: '聯絡',
-  cta: '下載工具', open: '開啟選單', close: '關閉選單',
+  cta: '談合作', filter: '過濾器編輯器', filterName: 'PoE 掉落過濾器編輯器（另開新分頁）', open: '開啟選單', close: '關閉選單',
   // 切換鈕用目標語言寫
   switchText: 'EN', switchName: 'English version', switchLang: 'en',
 };
@@ -24,7 +24,7 @@ const en: typeof zh = {
   seeAll: count => `All ${count} projects →`,
   downloads: 'Downloads', blog: 'Articles', about: 'About', support: 'Support',
   allProjects: 'All projects', activity: 'Activity', now: 'Now', resume: 'Resume', contact: 'Contact',
-  cta: 'Get the tools', open: 'Open menu', close: 'Close menu',
+  cta: 'Work with me', filter: 'Filter editor', filterName: 'PoE loot filter editor (opens in a new tab)', open: 'Open menu', close: 'Close menu',
   switchText: '中文', switchName: '中文版', switchLang: 'zh-Hant',
 };
 const t = lang === 'en' ? en : zh;
@@ -69,10 +69,11 @@ const inProjects = inSection(l('/projects'));
         </div>
       </details>
       {links.map(link => <a href={link.href} class:list={{ on: inSection(link.href) }} aria-current={isCurrent(link.href) ? 'page' : undefined}>{link.label}</a>)}
+      <a class="nav-ext" href={FILTER_URL} target="_blank" rel="noopener" aria-label={t.filterName}>{t.filter}<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" /></svg></a>
     </nav>
     <div class="nav-actions">
       <a class="nav-lang" href={switchHref} lang={t.switchLang} hreflang={t.switchLang} aria-label={t.switchName}>{t.switchText}</a>
-      <a class="btn btn-main btn-sm nav-cta" href={l('/#tools')}>{t.cta}</a>
+      <a class="btn btn-main btn-sm nav-cta" href={l('/contact')}>{t.cta}</a>
       <button id="nav-toggle" class="nav-toggle" type="button" aria-label={t.open} data-label-open={t.open} data-label-close={t.close} aria-expanded="false" aria-controls="nav-mobile">
         <span></span><span></span><span></span>
       </button>
@@ -82,6 +83,7 @@ const inProjects = inSection(l('/projects'));
 <!-- 放在 header 外面:header 的 backdrop-filter 會讓裡面的 position: fixed 改以 header 為基準,選單會變成 0 高 -->
 <nav id="nav-mobile" class="nav-mobile" aria-label={t.mobileNav}>
   {[...projectLinks, ...links, ...mobileExtra].map(link => <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>{link.label}</a>)}
+  <a href={FILTER_URL} target="_blank" rel="noopener">{t.filter} ↗</a>
 </nav>
 
 <script>

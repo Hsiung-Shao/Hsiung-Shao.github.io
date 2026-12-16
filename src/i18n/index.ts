@@ -49,6 +49,21 @@ const en: typeof zh = {
 
 export const ui: Record<Lang, typeof zh> = { zh, en };
 
+/** 不在本站的獨立網站,頁首、頁尾與首頁共用。過濾器編輯器是本網域的子網域 */
+export const FILTER_URL = 'https://filter.hsiungshao.com/';
+export const externalSites: Record<Lang, { name: string; host: string; href: string; note: string }[]> = {
+  zh: [
+    { name: 'PoE 掉落過濾器編輯器', host: 'filter.hsiungshao.com', href: FILTER_URL, note: '在瀏覽器裡編輯 PoE 的物品過濾器' },
+    { name: 'MultiStream Hub', host: 'multistreaming.org', href: 'https://multistreaming.org/', note: 'Twitch 和 YouTube 直播排在同一頁看' },
+    { name: 'Kumori Music', host: 'YouTube @KumoriMusic08', href: 'https://www.youtube.com/@KumoriMusic08', note: '動畫風的原創歌，日文歌詞' },
+  ],
+  en: [
+    { name: 'PoE loot filter editor', host: 'filter.hsiungshao.com', href: FILTER_URL, note: 'Edit Path of Exile item filters in the browser' },
+    { name: 'MultiStream Hub', host: 'multistreaming.org', href: 'https://multistreaming.org/', note: 'Watch Twitch and YouTube streams on one page' },
+    { name: 'Kumori Music', host: 'YouTube @KumoriMusic08', href: 'https://www.youtube.com/@KumoriMusic08', note: 'Original anime-style songs with Japanese lyrics' },
+  ],
+};
+
 const releaseHeadings: Record<string, string> = { 修正: 'Fixed', 新增: 'Added', 調整: 'Changed' };
 /** 版本說明內文維持原文,只翻固定的段落標題 */
 export const releaseHeading = (title: string, lang: Lang) => (lang === 'en' ? releaseHeadings[title] ?? title : title);

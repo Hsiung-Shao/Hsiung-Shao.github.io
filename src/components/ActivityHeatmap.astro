@@ -1,0 +1,41 @@
+---
+import { weeklyCounts, type ActivityEntry } from '../data/activity';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  entries: ActivityEntry[];
+  /** 首頁要寫出最多的一週,活動紀錄頁只要圖 */
+  showPeak?: boolean;
+}
+
+const { lang, entries, showPeak = false } = Astro.props;
+const { year, weeks, total, peak } = weeklyCounts(entries);
+const md = (date: string) => `${Number(date.slice(5, 7))}/${Number(date.slice(8, 10))}`;
+const zh = {
+  label: `${year} 年每週活動紀錄則數`,
+  caption: `${year} 年每週寫進活動紀錄的則數，一格一週，共 ${total} 則。`,
+  peak: peak ? `最多的一週是 ${md(peak.start)} 到 ${md(peak.end)}（${peak.count} 則）。` : '',
+  cell: (start: string, count: number) => `${md(start)} 起的一週：${count} 則`,
+  low: '0 則', high: '13 則以上',
+};
+const en: typeof zh = {
+  label: `Activity entries per week in ${year}`,
+  caption: `Activity entries per week in ${year}, one cell per week, ${total} in total.`,
+  peak: peak ? `The busiest week was ${md(peak.start)} to ${md(peak.end)} (${peak.count} entries).` : '',
+  cell: (start, count) => `Week of ${md(start)}: ${count}`,
+  low: '0', high: '13+',
+};
+const t = lang === 'en' ? en : zh;
+// 色階和設計稿一致:0、1-2、3-6、7-12、13 以上
+const level = (count: number) => (count === 0 ? 0 : count <= 2 ? 1 : count <= 6 ? 2 : count <= 12 ? 3 : 4);
+const weekStart = (index: number) => new Date(Date.UTC(year, 0, 1 + index * 7)).toISOString().slice(0, 10);
+---
+
+<figure class="heat">
+  <figcaption class="body">{t.caption}{showPeak && t.peak}</figcaption>
+  <div class="heat-grid" role="img" aria-label={t.label}>
+    {weeks.map((count, index) => <span class={`heat-l${level(count)}`} title={t.cell(weekStart(index), count)}></span>)}
+  </div>
+  <div class="heat-legend note" aria-hidden="true">{t.low}{[0, 1, 2, 3, 4].map(n => <span class={`heat-l${n}`}></span>)}{t.high}</div>
+</figure>
