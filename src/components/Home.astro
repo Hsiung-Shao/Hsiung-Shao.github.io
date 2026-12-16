@@ -21,7 +21,7 @@ const zh = {
   recentTitle: '最近更新', activityAll: '活動紀錄',
   workTitle: '作品', allProjects: '全部專案', details: '介紹與下載', latest: '最新版',
   archived: '已停止更新',
-  kinds: { 'exile-appraiser': '遊戲內查價', 'poe-market-zh': '擴充功能', 'multistream-hub': '網站', 'kumori-music': 'YouTube 頻道', pobtools: '桌面程式' } as Record<string, string>,
+  kinds: { 'exile-appraiser': '遊戲內查價', 'poe-market-zh': '擴充功能', 'multistream-hub': '網站', 'kumori-music': 'YouTube 頻道', 'poe-loot-filter': '網站 · 測試版', pobtools: '桌面程式' } as Record<string, string>,
   logTitle: '活動紀錄', logAll: '看全部紀錄',
   postsTitle: '文章', postsAll: '看全部文章',
   sitesTitle: '獨立網站', sitesBody: '這幾個不在本站，各有自己的網址。',
@@ -37,7 +37,7 @@ const en: typeof zh = {
   recentTitle: 'Recent updates', activityAll: 'Activity',
   workTitle: 'Projects', allProjects: 'All projects', details: 'Details and download', latest: 'Latest',
   archived: 'No longer updated',
-  kinds: { 'exile-appraiser': 'In-game price check', 'poe-market-zh': 'Browser extension', 'multistream-hub': 'Website', 'kumori-music': 'YouTube channel', pobtools: 'Desktop app' },
+  kinds: { 'exile-appraiser': 'In-game price check', 'poe-market-zh': 'Browser extension', 'multistream-hub': 'Website', 'kumori-music': 'YouTube channel', 'poe-loot-filter': 'Website · beta', pobtools: 'Desktop app' },
   logTitle: 'Activity', logAll: 'All activity',
   postsTitle: 'Articles', postsAll: 'All articles',
   sitesTitle: 'Standalone sites', sitesBody: 'These live outside this site, each at its own address.',
@@ -127,7 +127,7 @@ const mailHref = resumeFor(lang).resume.contact.find(item => item.href.startsWit
       </div>
       {heroImage && <figure class="shot"><Image src={heroImage} alt={heroProduct.hero.imageAlt ?? heroProduct.name} widths={[640, 1280]} sizes="(max-width: 900px) 100vw, 620px" /></figure>}
     </a>
-    <div class="grid g4 work-grid">
+    <div class="grid work-grid">
       {cards.map(card => (
         <a class:list={['card', 'work-card', { archived: card.archived }]} href={card.href} style={`--p-accent: ${card.accent}`}>
           <span class:list={['ptag', { dot: !card.archived }]}>{card.kind}</span>

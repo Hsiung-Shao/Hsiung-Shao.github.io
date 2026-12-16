@@ -460,6 +460,78 @@
     "disclaimer": "非官方粉絲工具，與 Grinding Gear Games 無關。"
   },
   {
+    "slug": "poe-loot-filter",
+    "projectId": "poe-loot-filter",
+    "name": "PoE 掉落過濾器編輯器",
+    "accent": "#a98be8",
+    "hero": {
+      "kicker": "filter.hsiungshao.com · PoE1 / PoE2 · 測試版",
+      "title": "掉落過濾器，\n用中文介面調",
+      "lede": "以 NeverSink 的過濾器為底，分級跟著官方交易所的物價走。分類、底材、配色和嚴格度都能點著調，調好複製全文或下載 .filter 檔。不用登入，設定存在瀏覽器。",
+      "chips": ["PoE1 · PoE2", "免登入", "物價分級", "可匯入原本的 .filter"],
+      "image": "poe-loot-filter/drop-preview.png",
+      "imageAlt": "掉落模擬畫面，一批物品標籤照過濾器的外觀顯示，右側是金光戒指在各稀有度的樣子",
+      "wide": true
+    },
+    "ctas": [
+      { "label": "打開過濾器編輯器", "href": "https://filter.hsiungshao.com/", "primary": true }
+    ],
+    "stats": [],
+    "sections": [
+      {
+        "id": "colors",
+        "kicker": "配色",
+        "title": "四種配色，\n一眼分出高低",
+        "body": "清楚分級、NeverSink 原版、色弱友善、暗色低調。色弱友善靠明暗、圖示形狀和大小區分，不只靠顏色。改過的階級會保留。",
+        "image": "poe-loot-filter/colors.png",
+        "imageAlt": "配色選單，四種配色各自示範 T1 到 T6 物品的外觀"
+      },
+      {
+        "id": "bases",
+        "kicker": "底材分級",
+        "title": "底材換到別的階級，\n相關規則一起改",
+        "body": "武器與防具、飾品、傳奇各有一個看板。移動一個底材，所有共用這份名單的規則都會跟著改。",
+        "image": "poe-loot-filter/base-tiers.png",
+        "imageAlt": "傳奇底材分級看板，T1、可能極高價、T2 各列出底材"
+      },
+      {
+        "id": "rules",
+        "kicker": "自訂規則",
+        "title": "用表單建規則，\n優先於分級",
+        "body": "選類別、底材、稀有度、數值與狀態，可以排序、複製、停用。進階區可以手寫過濾器語法，或載入 .filter。",
+        "image": "poe-loot-filter/custom-rules.png",
+        "imageAlt": "自訂規則清單與右側的規則表單"
+      },
+      {
+        "id": "features",
+        "title": "其他功能",
+        "cards": [
+          { "tag": "物價", "title": "分級跟著物價", "body": "全站共用一份依官方交易所成交價算出的分級表，你的修改優先。物價更新後要不要套用，由你決定。" },
+          { "tag": "預覽", "title": "掉落模擬", "body": "選劇情期、地圖期或高等模擬一批掉落，點標籤就看得到它套用哪條規則。掉落比例是示意，不代表實際機率。" },
+          { "tag": "嚴格度", "title": "七段嚴格度", "body": "每段都有中文名稱，可以用掉落模擬比較各段會顯示多少。" },
+          { "tag": "管理", "title": "多份過濾器", "body": "新增、複製、刪除，匯出時自動存版本，最多 20 個，也能用 JSON 備份。" },
+          { "tag": "匯入", "title": "沿用原本的過濾器", "body": "已經有在用的 .filter 可以匯入當底，規則與外觀都會保留，檔案不會上傳。" }
+        ]
+      },
+      {
+        "id": "how",
+        "title": "怎麼用",
+        "steps": [
+          "打開 filter.hsiungshao.com，左上選 PoE1 或 PoE2",
+          "第一次會問你玩到哪裡、喜歡哪種配色，也可以匯入原本的 .filter",
+          "在分類設定和自訂規則調整，用掉落模擬確認效果",
+          "按右上「匯出」，複製全文或下載檔案"
+        ]
+      }
+    ],
+    "limits": [
+      "目前是測試版，匯出的過濾器還沒在遊戲內完整驗證，使用前先保留原本的過濾器。",
+      "設定存在目前的瀏覽器，換電腦前先用 JSON 備份。"
+    ],
+    "closing": "打開就能用，不用登入",
+    "disclaimer": "以 NeverSink's Filter（MIT）為基礎。非官方粉絲工具，與 Grinding Gear Games 無關。"
+  },
+  {
     "slug": "multistream-hub",
     "projectId": "multistream-hub",
     "name": "MultiStream Hub",

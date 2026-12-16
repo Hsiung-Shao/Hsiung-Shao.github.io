@@ -83,8 +83,9 @@ npm run record-history   # 把今天的下載數寫進 src/data/download-history
 - `src/data/now.json` — 目前動態,版面上限 6 個專案
 - `src/data/poe-tools.json` — `/downloads` 頁列哪些工具、各自的下載數口徑(資產檔名 regex)與手動數字。
   Chrome 每週使用者數沒有 API,由人工填 `manual.users.value` + `asOf`;`null` 時頁面顯示「待更新」
-- `src/data/products.json` — `/projects/<slug>` 五個介紹頁(PobTools、Poe Market zh、ExileAppraiser、
-  MultiStream Hub、Kumori Music)的文案、統計口徑、截圖路徑,Kumori 另有 `songs`(縮圖從 YouTube 載)。
+- `src/data/products.json` — `/projects/<slug>` 六個介紹頁(PobTools、Poe Market zh、ExileAppraiser、
+  PoE 掉落過濾器編輯器、MultiStream Hub、Kumori Music)的文案、統計口徑、截圖路徑,Kumori 另有 `songs`(縮圖從 YouTube 載)。
+  過濾器編輯器的 repo 是私有的(本機 `D:\codeproject\FilterBlade`),介紹頁只連到 filter.hsiungshao.com,截圖取自該 repo 的 `out/phase1/`。
   截圖放 `src/assets/products/<slug>/`,副檔名只能是小寫 png/jpg/webp(要和 `src/data/products.ts` 的 glob 一致)。
   段落型別由欄位決定:有 `image` 是圖文交錯、`cards` 卡片格、`table` 表格、`steps` 安裝步驟、`bullets` 條列。
   介紹的內容要跟各 repo 的 README 與版本紀錄同步,過期會誤導使用者(2026-11 改版時三頁都落後好幾版)

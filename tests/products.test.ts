@@ -161,16 +161,16 @@ describe('產品頁資料驗證', () => {
     });
   });
 
-  it('正式資料五筆全部通過', () => {
+  it('正式資料六筆全部通過', () => {
     const products = JSON.parse(readFileSync(resolve(root, 'src/data/products.json'), 'utf8'));
     const poeTools = JSON.parse(readFileSync(resolve(root, 'src/data/poe-tools.json'), 'utf8'));
     const realProjects = JSON.parse(readFileSync(resolve(root, 'src/data/projects.json'), 'utf8'));
     const imageExists = (relPath: string) => existsSync(resolve(root, 'src/assets/products', relPath));
 
     expect(Array.isArray(products)).toBe(true);
-    expect(products).toHaveLength(5);
+    expect(products).toHaveLength(6);
     expect(new Set(products.map((p: { slug: string }) => p.slug))).toEqual(
-      new Set(['pobtools', 'poe-market-zh', 'exile-appraiser', 'multistream-hub', 'kumori-music']),
+      new Set(['pobtools', 'poe-market-zh', 'exile-appraiser', 'multistream-hub', 'kumori-music', 'poe-loot-filter']),
     );
     expect(
       validateProducts(products, { tools: poeTools.tools, projects: realProjects, imageExists }),

@@ -25,6 +25,7 @@ const zh = {
     'exile-appraiser': '遊戲內查價',
     'multistream-hub': '多直播同時觀看',
     'kumori-music': 'AI 原創動畫風歌曲',
+    'poe-loot-filter': '掉落過濾器網頁編輯器',
   } as Record<string, string>,
   /** GitHub release 版本說明本身是中文,中文版不用另外註明 */
   releaseNotesNote: '',
@@ -43,6 +44,7 @@ const en: typeof zh = {
     'exile-appraiser': 'In-game price check',
     'multistream-hub': 'Watch several streams at once',
     'kumori-music': 'AI-assisted original anime-style songs',
+    'poe-loot-filter': 'Loot filter editor in the browser',
   },
   releaseNotesNote: 'Release notes are written in Traditional Chinese.',
 };

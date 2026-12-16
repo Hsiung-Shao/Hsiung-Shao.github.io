@@ -345,6 +345,64 @@
     "closing": "Next time you pick something up, one key tells you its price",
     "disclaimer": "Unofficial fan tool, not affiliated with Grinding Gear Games."
   },
+  "poe-loot-filter": {
+    "name": "PoE loot filter editor",
+    "hero": {
+      "kicker": "filter.hsiungshao.com · PoE1 / PoE2 · beta",
+      "title": "Tune your loot filter\nin a Chinese interface",
+      "lede": "It starts from NeverSink's filter and sets tiers from official currency exchange prices. Categories, base types, colors and strictness can all be adjusted by clicking, then copied as text or downloaded as a .filter file. No sign-in is needed and settings stay in the browser.",
+      "chips": ["PoE1 · PoE2", "No sign-in", "Price-based tiers", "Import your current .filter"],
+      "imageAlt": "Drop preview with item labels styled by the filter, and a Gold Ring shown at each rarity on the right"
+    },
+    "ctas": [
+      { "label": "Open the filter editor" }
+    ],
+    "sections": [
+      {
+        "kicker": "Colors",
+        "title": "Four color schemes\nthat show value at a glance",
+        "body": "Clear tiers, NeverSink original, colorblind friendly and muted dark. The colorblind scheme also uses brightness, icon shape and size, not color alone. Tiers you changed are kept.",
+        "imageAlt": "Color scheme menu showing T1 to T6 items in each of the four schemes"
+      },
+      {
+        "kicker": "Base type tiers",
+        "title": "Move a base type to another tier\nand its rules follow",
+        "body": "Weapons and armour, jewellery and uniques each have a board. Moving one base type updates every rule that shares that list.",
+        "imageAlt": "Unique base type board listing bases under T1, possibly very valuable and T2"
+      },
+      {
+        "kicker": "Custom rules",
+        "title": "Build rules with a form,\nahead of the tiers",
+        "body": "Pick classes, base types, rarity, values and states, then reorder, copy or disable rules. The advanced section lets you write filter syntax by hand or load a .filter.",
+        "imageAlt": "Custom rule list with the rule form on the right"
+      },
+      {
+        "title": "More features",
+        "cards": [
+          { "tag": "Prices", "title": "Tiers follow prices", "body": "One shared tier list computed from official currency exchange prices, with your own changes on top. You decide when to apply a price update." },
+          { "tag": "Preview", "title": "Drop preview", "body": "Simulate a batch of drops for campaign, early maps or high level, and click a label to see which rule applies. The drop mix is illustrative, not real drop rates." },
+          { "tag": "Strictness", "title": "Seven strictness levels", "body": "Each level has a plain name, and the drop preview compares how much each one shows." },
+          { "tag": "Manage", "title": "Multiple filters", "body": "Create, copy and delete filters. Each export saves a version, up to 20, and you can back up to JSON." },
+          { "tag": "Import", "title": "Keep your current filter", "body": "Import the .filter you already use as the base. Its rules and styles are kept and the file is not uploaded." }
+        ]
+      },
+      {
+        "title": "How to use it",
+        "steps": [
+          "Open filter.hsiungshao.com and pick PoE1 or PoE2 at the top left",
+          "On first visit it asks how far you are and which colors you like, or you can import your current .filter",
+          "Adjust categories and custom rules, and check the result in the drop preview",
+          "Press Export at the top right, then copy the text or download the file"
+        ]
+      }
+    ],
+    "limits": [
+      "This is a beta. Exported filters have not been fully tested in game yet, so keep your current filter.",
+      "Settings are stored in the current browser. Back up to JSON before switching computers."
+    ],
+    "closing": "Open it and start, no sign-in",
+    "disclaimer": "Based on NeverSink's Filter (MIT). An unofficial fan tool, not affiliated with Grinding Gear Games."
+  },
   "multistream-hub": {
     "hero": {
       "kicker": "multistreaming.org · no sign-up · free",

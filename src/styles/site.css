@@ -231,7 +231,7 @@ summary.release-head::-webkit-details-marker { display: none; }
 .feature-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px; align-items: center; padding: 36px; }
 .feature-text { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
 .feature-name { margin: 0; font-size: 34px; font-weight: 900; }
-.work-grid { margin-top: 20px; }
+.work-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 20px; }
 .work-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; }
 .work-card .body { flex-grow: 1; font-size: 14px; }
 .work-name { font-size: 18px; }
