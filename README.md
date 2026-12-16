@@ -2,7 +2,7 @@
 
 熊少愆的個人網站：Path of Exile 繁中工具、多平台直播觀看網站、AI 音樂，還有寫這些東西時的筆記。用 Astro 靜態輸出，部署在 GitHub Pages。
 
-**Live:** https://hsiung-shao.github.io
+**Live:** https://hsiungshao.com（舊網址 hsiung-shao.github.io 會自動轉址）
 
 ## Tech Stack
 

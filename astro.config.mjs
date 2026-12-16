@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://hsiung-shao.github.io',
+  site: 'https://hsiungshao.com',
   // 2026-11 改版:產品頁統一放 /projects/<slug>,下載數頁改名 /downloads,概念頁刪除。舊網址導到新頁
   redirects: {
     '/poe': '/downloads',
