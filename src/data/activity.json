@@ -1374,5 +1374,21 @@
     "summary": "修正升級 Vite 8 後正式建置的後台一載入就報錯、整頁打不開：圖表分包與後台頁互相引用，改讓只有後台用的圖表庫跟著後台頁打包，並在建置時偵測 chunk 循環引用，有就直接失敗。",
     "tags": ["bugfix", "build", "Vite"],
     "commits": ["55a0350"]
+  },
+  {
+    "date": "2026-12-16",
+    "project": "個人網站",
+    "tier": "personal",
+    "summary": "首頁改成作品集版面：最近更新、作品大卡、活動熱度圖、獨立網站與談合作；活動紀錄頁加每週熱度圖，頁首頁尾集中列出外部網站，並新增 PoE 掉落過濾器編輯器的中英文介紹頁與截圖。",
+    "tags": ["feature", "ui", "content"],
+    "commits": ["3ae5c72", "196705d"]
+  },
+  {
+    "date": "2026-12-16",
+    "project": "個人網站",
+    "tier": "personal",
+    "summary": "網站改用個人網域 hsiungshao.com，舊的 github.io 網址由 GitHub 自動轉址；新增中英文互標 hreflang 的 sitemap 與 robots.txt，供搜尋引擎提交。",
+    "tags": ["seo", "maintenance"],
+    "commits": ["cb06cc0", "ca149f7"]
   }
 ]
